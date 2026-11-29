@@ -52,11 +52,8 @@ topics.parallel.square
 topics.parallel.sum
 topics.parallel.utils
 topics.sorting.bubble
-topics.sorting.heapsort
 topics.sorting.insertion
 topics.sorting.mergesort
 topics.sorting.quicksort
-topics.sorting.radix
 topics.sorting.selection
-topics.sorting.shellsort
 topics.sorting.utils
