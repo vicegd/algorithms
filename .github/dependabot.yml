@@ -1,12 +1,25 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+# Dependabot: weekly updates of the Maven dependencies and the GitHub Actions.
+# Related updates arrive in a single pull request, so that modules that must
+# share a version (JUnit, SLF4J) are always updated together.
 
 version: 2
 updates:
   - package-ecosystem: "maven"
-    directory: "/" # Location of package manifests
+    directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      junit:
+        patterns: ["org.junit*"]
+      slf4j:
+        patterns: ["org.slf4j*"]
+      maven-plugins:
+        patterns: ["org.apache.maven.plugins*", "org.jacoco*"]
 
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]

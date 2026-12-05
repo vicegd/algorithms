@@ -1,5 +1,7 @@
 # Algorithms: An Educational Repository
 
+[![CI](https://github.com/vicegd/algorithms/actions/workflows/ci.yml/badge.svg)](https://github.com/vicegd/algorithms/actions/workflows/ci.yml) [![Javadoc](https://github.com/vicegd/algorithms/actions/workflows/javadoc.yml/badge.svg)](https://vicegd.github.io/algorithms/) ![Java 25](https://img.shields.io/badge/Java-25-blue) ![JUnit 6](https://img.shields.io/badge/JUnit-6-green)
+
 A collection of **algorithm implementations** covering fundamental computer science concepts. This project is designed as an educational resource for students learning algorithmic problem-solving through practical code examples.
 
 **Course:** Algorithmics | **Institution:** [School of Computer Science](https://ingenieriainformatica.uniovi.es/) | [University of Oviedo](http://www.uniovi.es)
@@ -11,7 +13,7 @@ A collection of **algorithm implementations** covering fundamental computer scie
 ### Prerequisites
 - **Java 25+** (project compiles with Java 25)
 - **Maven 3.6+** (tested with 3.9+, uses plugins requiring 3.6+)
-- **JUnit 5.10+** (managed automatically by Maven)
+- **JUnit 6** (managed automatically by Maven)
 - Git (optional)
 
 ### Installation, Setup & Testing
@@ -35,8 +37,7 @@ mvn test -Dtest=YourTestClassName
 # Run tests for specific topic
 mvn test -Dtest="topics/sorting/**/*Test"
 
-# Run with coverage report (generated at target/site/jacoco/index.html)
-mvn test jacoco:report
+# Tests also write the JaCoCo coverage report to target/site/jacoco/index.html
 ```
 
 ### Project Structure

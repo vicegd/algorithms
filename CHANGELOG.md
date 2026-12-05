@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.0.3] - 2026-12-05
+### 🔧 Maintenance
+* **Dependencies:** JUnit Jupiter 6.1.0, Maven Surefire 3.5.6 and SLF4J 2.0.18 (API and reload4j binding updated together). Replaces Dependabot pull requests #8, #14, #15, #16 and #17.
+* **Dependabot:** Related updates (JUnit, SLF4J, Maven plugins) are grouped into a single pull request, and GitHub Actions are now updated too.
+* **README:** CI and Javadoc badges; JaCoCo already writes the coverage report during `mvn test`.
+* **Logging:** `log4j.properties` documents that it is read by reload4j through SLF4J (no dependency on Log4j 1.x).
+
 ## [1.0.2] - 2026-12-05
 ### 🧹 Cleanup and Consistency
 * **Course Alignment:** Removed Shellsort, Heapsort and Radix Sort (no longer part of the course) and the unused `Util.findPosMax`.

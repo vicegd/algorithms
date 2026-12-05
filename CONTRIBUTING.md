@@ -75,7 +75,7 @@ Clear explanations are just as important as clean code. You can contribute by:
 Help us make sure our algorithm implementations are completely bulletproof:
 
 - Add unit tests covering tricky edge cases (e.g., empty arrays, single-element structures, negative values).
-- Update legacy test classes to use modern JUnit 5 assertions.
+- Update legacy test classes to use modern JUnit Jupiter assertions.
 
 ### 4. Add New Algorithms 🆕
 
@@ -215,7 +215,7 @@ Provide a concise overview of the changes introduced and the problem they solve.
 
 ## 🧪 Testing Requirements
 
-We use **JUnit 5 (Jupiter)** exclusively for all validation suites.
+We use **JUnit Jupiter (JUnit 6)** exclusively for all validation suites.
 
 ### Performance & Memory Guardrails
 
