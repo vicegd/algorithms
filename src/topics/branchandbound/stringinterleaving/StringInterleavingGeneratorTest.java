@@ -8,17 +8,17 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for State Space Search (B&B Architecture)</h1>
+ * <h2>Validation Suite for State Space Search (B&amp;B Architecture)</h2>
  * <p>
  * Proves that bypassing the pruning limit correctly allows the algorithm to 
- * exhaustively find all mathematical permutations.
+ * exhaustively find all permutations.
  * </p>
  *
  * @author vicegd
  */
 @DisplayName("String Interleaving Generator (Branch & Bound Arch)")
-class StringInterleavingBBTest {
-    private static final Logger log = LoggerFactory.getLogger(StringInterleavingBBTest.class);
+class StringInterleavingGeneratorTest {
+    private static final Logger log = LoggerFactory.getLogger(StringInterleavingGeneratorTest.class);
 
     @Test
     @DisplayName("Should explore all branches and find exactly 2002 permutations without pruning")
@@ -26,11 +26,8 @@ class StringInterleavingBBTest {
         String a = "HELLO";
         String b = "EVERYBODY";
         
-        // Note: You would instantiate your HeapRepeatedNodes here
-        // Heap customHeap = new HeapRepeatedNodes();
-        
-        // Mocking the heap for the test context
-        StringInterleavingGenerator engine = new StringInterleavingGenerator(a, b, null /* replace with customHeap */);
+        // null: use the default heap
+        StringInterleavingGenerator engine = new StringInterleavingGenerator(a, b, null);
         
         log.trace("Starting State Space Search. Pruning is DISABLED.");
         engine.branchAndBound(engine.getRootNode());
