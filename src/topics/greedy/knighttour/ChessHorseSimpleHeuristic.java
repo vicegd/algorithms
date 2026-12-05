@@ -4,7 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Knight's Tour</h1>
+ * <h2>Knight's Tour</h2>
  * <p>
  * Attempts to move a knight across every square of a chessboard exactly once.
  * Unlike Warnsdorff's Rule, this implementation uses a "Naive Heuristic": 
@@ -12,7 +12,7 @@ import org.slf4j.LoggerFactory;
  * without looking ahead or weighing its options.
  * </p>
  *
- * <h2>Educational Purpose</h2>
+ * <h3>Educational Purpose</h3>
  * <p>
  * This class serves as a counter-example to demonstrate that a Greedy Algorithm 
  * is only as good as its heuristic. Because it blindly takes the first valid move, 

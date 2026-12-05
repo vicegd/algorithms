@@ -4,7 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>0/1 Knapsack</h1>
+ * <h2>0/1 Knapsack</h2>
  * <p>
  * Evaluates a set of items, each with a specific weight and value, to determine 
  * the combination that maximizes the total value without exceeding the weight 
@@ -12,7 +12,7 @@ import org.slf4j.LoggerFactory;
  * entirely or left entirely (no fractions).
  * </p>
  *
- * <h2>Dynamic Programming Transition Matrix (2D)</h2>
+ * <h3>Dynamic Programming Transition Matrix (2D)</h3>
  * <p>
  * This implementation constructs a 2D matrix of size <code>N &times; (W+1)</code>.
  * Row <code>0</code> represents having only the first item available (base case).
@@ -23,15 +23,15 @@ import org.slf4j.LoggerFactory;
  * <li><strong>Take the item:</strong> Add the item's value to the maximum value found in the row above, shifted left by the item's weight: <code>ItemValue + dp[i-1][w - ItemWeight]</code>.</li>
  * </ol>
  *
- * <h2>Important Note on Input Data</h2>
+ * <h3>Important Note on Input Data</h3>
  * <p>
  * In this specific educational implementation, the <code>benefits</code> array represents 
- * the <strong>value per unit of weight (Value/Kg)</strong>, not the absolute value. 
+ * the <strong>value per unit of weight (Value/Kg)</strong>, not the total value. 
  * Therefore, the total value of an item is calculated as: 
  * <code>itemValue = benefits[i] * weights[i]</code>.
  * </p>
  *
- * <h2>Complexity Analysis</h2>
+ * <h3>Complexity Analysis</h3>
  * <ul>
  * <li><strong>Time Complexity:</strong> <code>O(N &times; W)</code> - Where N is items and W is max capacity.</li>
  * <li><strong>Space Complexity:</strong> <code>O(N &times; W)</code> - Maintains the full historical state matrix for pedagogical clarity.</li>
@@ -45,9 +45,9 @@ public class Knapsack01 {
     /**
      * Solves the 0/1 Knapsack problem using a 2D DP Matrix.
      *
-     * @param maxWeight The absolute weight limit of the knapsack.
+     * @param maxWeight The weight limit of the knapsack.
      * @param benefits  The value per Kg for each item.
-     * @param weights   The absolute weight of each item.
+     * @param weights   The weight of each item.
      * @return The maximum possible total value.
      */
     public float knapsack01(int maxWeight, float[] benefits, int[] weights) {

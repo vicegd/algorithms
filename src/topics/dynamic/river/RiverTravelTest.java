@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 /**
- * <h1>Validation Suite for River Travel (DP)</h1>
+ * <h2>Validation Suite for River Travel (DP)</h2>
  * <p>
  * Ensures the algorithm correctly identifies cheaper multi-stop routes 
  * over direct travel routes in a Directed Acyclic Graph representation.
@@ -42,7 +42,7 @@ class RiverTravelTest {
 
         int[][] result = travel.calculateMinimumCosts(tariff);
 
-        // assertArrayEquals natively compares multi-dimensional arrays in JUnit 5
+        // assertArrayEquals compares multi-dimensional arrays in JUnit 5
         assertArrayEquals(expected, result, "Failed to calculate the correct minimum cost matrix for Case 1.");
     }
 

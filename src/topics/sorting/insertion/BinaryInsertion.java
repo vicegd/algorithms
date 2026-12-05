@@ -3,7 +3,7 @@ package topics.sorting.insertion;
 import topics.sorting.utils.SortingAlgorithm;
 
 /**
- * <h1>Binary Insertion Sort</h1>
+ * <h2>Binary Insertion Sort</h2>
  * <p>
  * An educational optimization of the standard Direct Insertion Sort. 
  * Instead of sequentially scanning backwards to find the correct insertion 
@@ -11,7 +11,7 @@ import topics.sorting.utils.SortingAlgorithm;
  * upon the already sorted sub-array.
  * </p>
  *
- * <h2>Algorithm Steps</h2>
+ * <h3>Algorithm Steps</h3>
  * <ol>
  * <li>Assume the first element (index 0) is sorted.</li>
  * <li>Pick the next element as the <code>key</code>.</li>
@@ -20,9 +20,9 @@ import topics.sorting.utils.SortingAlgorithm;
  * <li>Place the key into the newly vacated position.</li>
  * </ol>
  *
- * <h2>Complexity Analysis</h2>
+ * <h3>Complexity Analysis</h3>
  * <ul>
- * <li><strong>Time Complexity (Comparisons):</strong> <code>O(N log N)</code> - Binary search drastically reduces the number of comparisons.</li>
+ * <li><strong>Time Complexity (Comparisons):</strong> <code>O(N log N)</code> - Binary search reduces the number of comparisons.</li>
  * <li><strong>Time Complexity (Swaps/Shifts):</strong> <code>O(N&sup2;)</code> - Moving elements in an array still requires linear shifting, dominating the overall time complexity in average/worst cases.</li>
  * <li><strong>Space Complexity:</strong> <code>O(1)</code> - Sorts entirely in-place.</li>
  * <li><strong>Stability:</strong> Yes - Because the binary search condition <code>(key &lt; elements[center])</code> forces the algorithm to place equal elements to the right of existing ones.</li>
@@ -62,7 +62,7 @@ public class BinaryInsertion implements SortingAlgorithm {
                 elements[j + 1] = elements[j];
             }
 
-            // Phase 3: Insert the key into its mathematical position
+            // Phase 3: Insert the key into its position
             elements[left] = key;
         }
     }

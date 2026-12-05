@@ -14,7 +14,7 @@ import java.util.concurrent.ForkJoinPool;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Parallel Array Transformation</h1>
+ * <h2>Validation Suite for Parallel Array Transformation</h2>
  * <p>
  * Benchmarks the {@link RecursiveActionComparison} under varying degrees of 
  * parallelism and granularity thresholds to empirically demonstrate Fork/Join scaling.
@@ -31,7 +31,7 @@ class RecursiveActionComparisonTest {
     private static int[] sourceData;
     
     /**
-     * Initializes the massive dataset once to avoid penalizing individual tests 
+     * Initializes the large dataset once to avoid penalizing individual tests 
      * with random number generation overhead.
      */
     @BeforeAll
@@ -80,7 +80,7 @@ class RecursiveActionComparisonTest {
     }
     
     /**
-     * Helper method to orchestrate the benchmark securely.
+     * Helper method that runs the benchmark.
      *
      * @param parallelismLevel The number of threads the ForkJoinPool will utilize.
      * @param threshold        The chunk size at which recursion stops.
@@ -103,7 +103,7 @@ class RecursiveActionComparisonTest {
         
         log.trace("Elapsed time: {} ms", Duration.between(start, end).toMillis());
         
-        // Assert mathematical correctness without crashing memory with string builders
+        // Check the results
         for (int i = 0; i < dataClone.length; i++) {
             int expectedCubeRoot = (int) Math.cbrt(sourceData[i]);
             assertEquals(expectedCubeRoot, dataClone[i], 

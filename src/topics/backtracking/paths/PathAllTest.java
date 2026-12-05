@@ -27,7 +27,7 @@ class PathAllTest {
         
         engine.backtracking();
         
-        // This is a massive combinatorial explosion due to cyclic permutations!
+        // This is a combinatorial explosion due to cyclic permutations!
         assertEquals(310422, engine.getNumberSolutions(), "Combinatorial path logic failed.");
     }
 }

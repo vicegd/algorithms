@@ -4,26 +4,26 @@ import topics.sorting.utils.SortingAlgorithm;
 import topics.sorting.utils.Util;
 
 /**
- * <h1>Bubble Sort (Left-Bubbling)</h1>
+ * <h2>Bubble Sort (Left-Bubbling)</h2>
  * <p>
  * Educational sorting implementation without early-termination optimizations.
  * This specific variant iterates backwards, causing the smallest elements to 
  * "bubble" up to the beginning (left side) of the array with each pass.
  * </p>
  *
- * <h2>Algorithm Steps</h2>
+ * <h3>Algorithm Steps</h3>
  * <ol>
  * <li>Establish a boundary for the sorted portion at the beginning of the array.</li>
  * <li>Start at the very end of the array and iterate backwards to the sorted boundary.</li>
  * <li>Compare the current element with the element immediately before it.</li>
  * <li>If they are out of order (previous > current), swap them.</li>
- * <li>After each full pass, the absolute minimum of the unsorted portion is guaranteed to be placed at the sorted boundary.</li>
- * <li>Repeat strictly <code>N-1</code> times.</li>
+ * <li>After each full pass, the minimum of the unsorted portion is guaranteed to be placed at the sorted boundary.</li>
+ * <li>Repeat <code>N-1</code> times.</li>
  * </ol>
  *
- * <h2>Complexity Analysis</h2>
+ * <h3>Complexity Analysis</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(N&sup2;)</code> strictly in all cases (Best, Average, and Worst) because the early-termination flag is deliberately omitted.</li>
+ * <li><strong>Time Complexity:</strong> <code>O(N&sup2;)</code> in all cases (Best, Average, and Worst) because the early-termination flag is deliberately omitted.</li>
  * <li><strong>Space Complexity:</strong> <code>O(1)</code> - Sorts entirely in-place.</li>
  * <li><strong>Stability:</strong> Yes - Maintains relative order of equal elements.</li>
  * </ul>

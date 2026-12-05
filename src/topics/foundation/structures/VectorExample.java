@@ -3,19 +3,19 @@ package topics.foundation.structures;
 import java.util.Vector;
 
 /**
- * <h1>Legacy Thread-Safe Vector Demonstration</h1>
+ * <h2>Legacy Thread-Safe Vector Demonstration</h2>
  * <p>
  * Demonstrates the structural operations of a <code>Vector</code>, a legacy 
  * collection acting as a synchronized, dynamically resizing array. 
  * </p>
  * <p>
- * <strong>Architectural Note:</strong> Because all of its core mathematical operations 
+ * <strong>Architectural Note:</strong> Because all of its main operations 
  * are globally synchronized, <code>Vector</code> incurs a notable thread-locking 
  * performance overhead. Modern architectural standards heavily favor unsynchronized 
  * dynamic arrays for single-threaded contexts, or specialized concurrent structures 
  * for multi-threaded environments.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
  * <li><strong>Time Complexity:</strong> 
  * <ul>

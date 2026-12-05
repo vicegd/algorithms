@@ -12,9 +12,9 @@ import java.time.Instant;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Naive Fibonacci</h1>
+ * <h2>Validation Suite for Naive Fibonacci</h2>
  * <p>
- * Demonstrates both the functional accuracy and the severe performance 
+ * Demonstrates both the functional accuracy and the poor performance 
  * degradation of an O(2^N) algorithm. Benchmarking utilizes modern Java Time API.
  * </p>
  *
@@ -57,12 +57,12 @@ class FibonacciAlgorithmTest {
         log.trace("Computed Result: {}", result);
         log.trace("Elapsed time: {} ms", Duration.between(start, end).toMillis()); 
         
-        assertEquals(832040L, result, "Fibonacci(30) must strictly equal 832,040");
+        assertEquals(832040L, result, "Fibonacci(30) must equal 832,040");
     }
   
     /**
      * <p><strong>Scenario:</strong> Computes Fibonacci for N=50.</p>
-     * <p><strong>Purpose:</strong> Demonstrates the severe bottleneck of exponential complexity. 
+     * <p><strong>Purpose:</strong> Shows the cost of exponential complexity. 
      * <em>Warning: This test will block the CPU for a significant duration on a single thread. 
      * In an automated CI/CD environment, consider adding @Disabled to prevent pipeline freezing.</em></p>
      */
@@ -81,6 +81,6 @@ class FibonacciAlgorithmTest {
                   Duration.between(start, end).toMillis(), 
                   Duration.between(start, end).getSeconds()); 
         
-        assertEquals(12586269025L, result, "Fibonacci(50) must strictly equal 12,586,269,025");
+        assertEquals(12586269025L, result, "Fibonacci(50) must equal 12,586,269,025");
     }
 }

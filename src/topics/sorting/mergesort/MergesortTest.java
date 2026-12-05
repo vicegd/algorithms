@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Mergesort</h1>
+ * <h2>Validation Suite for Mergesort</h2>
  * <p>
  * Verifies the recursive partitioning and O(N) linear merging capabilities 
  * of the algorithm using JUnit 5.
@@ -39,7 +39,7 @@ class MergesortTest {
     }
 
     /**
-     * <p><strong>Scenario:</strong> A large array consisting of exactly 1,000 elements strictly in reverse order.</p>
+     * <p><strong>Scenario:</strong> A large array consisting of exactly 1,000 elements in reverse order.</p>
      * <p><strong>Observation:</strong> Evaluates the algorithm's performance when encountering the theoretical worst-case structural alignment for many algorithms.</p>
      */
     @Test
@@ -55,7 +55,7 @@ class MergesortTest {
         // Trace is set to false here to prevent generating 1000 lines of console logs
         sorting.sort(elements);
         
-        // Validate strict ascending order mathematically
+        // Check that the result is in ascending order
         for (int i = 0; i < size; i++) {
             assertEquals(i, elements[i], "Element at index " + i + " is out of order after Mergesort.");
         }

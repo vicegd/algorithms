@@ -7,9 +7,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Vector Summation Paradigms</h1>
+ * <h2>Validation Suite for Vector Summation Paradigms</h2>
  * <p>
- * Verifies structural calculations produce mathematical parity across all 
+ * Checks that all the versions give the same result for all 
  * three operational variants.
  * </p>
  *

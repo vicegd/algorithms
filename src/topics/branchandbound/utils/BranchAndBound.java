@@ -5,7 +5,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Branch and Bound Execution Engine</h1>
+ * <h2>Branch and Bound Execution Engine</h2>
  * <p>
  * An abstract base class that provides the core algorithmic framework for solving 
  * combinatorial optimization problems using the <strong>Branch and Bound</strong> paradigm.
@@ -37,7 +37,7 @@ public abstract class BranchAndBound {
     protected Node rootNode; 
     
     /**
-     * The global upper bound metric used to prune paths mathematically incapable 
+     * The global upper bound metric used to prune paths unable 
      * of yielding a better outcome than the currently discovered optimal solution.
      */
     protected int globalUpperBound; 
@@ -57,7 +57,7 @@ public abstract class BranchAndBound {
      * branches that violate the bounding constraints.
      * </p>
      *
-     * @param initialNode The starting mathematical state of the problem environment.
+     * @param initialNode The initial state of the problem.
      */
     public void branchAndBound(Node initialNode) { 
         nodeHeap.insert(initialNode);
@@ -94,7 +94,7 @@ public abstract class BranchAndBound {
     }
     
     /**
-     * Retrieves the node encapsulating the mathematically optimal path or configuration.
+     * Retrieves the node encapsulating the optimal path or configuration.
      *
      * @return The best discovered node, or <code>null</code> if no valid solution exists.
      */
@@ -103,7 +103,7 @@ public abstract class BranchAndBound {
     }
 
     /**
-     * Extracts and logs the complete topological lineage of the optimal path, 
+     * Extracts and logs the complete chain of nodes of the optimal path, 
      * detailing every state transition from the root node to the final solution leaf.
      */
     public void printSolutionTrace() {

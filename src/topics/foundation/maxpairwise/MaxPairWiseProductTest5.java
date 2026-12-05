@@ -9,9 +9,9 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Performance Validation Suite for Maximum Pairwise Product</h1>
+ * <h2>Performance Validation Suite for Maximum Pairwise Product</h2>
  * <p>
- * Verifies the mathematical integrity of the ascending-sort pairwise product. 
+ * Verifies the correctness of the ascending-sort pairwise product. 
  * This test continues the benchmarking methodology, evaluating both execution 
  * time and JVM heap memory consumption to demonstrate efficiency.
  * </p>

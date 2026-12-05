@@ -3,7 +3,7 @@ package topics.foundation.structures;
 import java.util.LinkedHashSet;
 
 /**
- * <h1>LinkedHashSet Demonstration</h1>
+ * <h2>LinkedHashSet Demonstration</h2>
  * <p>
  * Demonstrates fundamental operations on a <code>LinkedHashSet</code>.
  * Unlike a standard <code>HashSet</code>, this collection maintains a doubly-linked 
@@ -11,11 +11,11 @@ import java.util.LinkedHashSet;
  * the exact sequence in which elements were inserted, guaranteeing a predictable 
  * iteration order.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
  * <li><strong>Time Complexity:</strong> <code>O(1)</code> amortized for <code>add</code>, 
  * <code>remove</code>, and <code>contains</code> operations. Iteration is linear <code>O(N)</code> 
- * based strictly on the size of the set, avoiding the capacity-based iteration penalty 
+ * based only on the size of the set, avoiding the capacity-based iteration penalty 
  * of a standard <code>HashSet</code>.</li>
  * <li><strong>Space Complexity:</strong> <code>O(N)</code> required to store the elements, 
  * the underlying hash buckets, and the additional doubly-linked list pointers.</li>

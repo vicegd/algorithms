@@ -4,16 +4,16 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Knight's Tour (First Solution)</h1>
+ * <h2>Knight's Tour (First Solution)</h2>
  * <p>
  * This class calculates a single valid path that a Knight can take to visit 
  * every square on an <i>N &times; N</i> chessboard exactly once. It employs a 
- * <strong>Backtracking</strong> algorithm designed to halt the execution tree 
- * immediately upon discovering the first valid topological path.
+ * <strong>Backtracking</strong> algorithm that stops as soon as
+ * it finds the first valid path.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(8<sup>N&sup2;</sup>)</code> - The theoretical worst-case explores 8 branching possibilities at each depth level. However, the early termination mechanism drastically reduces the practical execution time if a solution exists.</li>
+ * <li><strong>Time Complexity:</strong> <code>O(8<sup>N&sup2;</sup>)</code> - The theoretical worst-case explores 8 branching possibilities at each depth level. However, stopping at the first solution greatly reduces the practical execution time if a solution exists.</li>
  * <li><strong>Space Complexity:</strong> <code>O(N&sup2;)</code> - Required for storing the board matrix and the maximum depth of the JVM call stack.</li>
  * </ul>
  *
@@ -23,7 +23,7 @@ public class ChessHorseOne {
     private static final Logger log = LoggerFactory.getLogger(ChessHorseOne.class);
 
     /**
-     * Represents a 2D mathematical displacement vector for a knight's move.
+     * Represents a 2D displacement for a knight's move.
      * @param dx The displacement along the x-axis.
      * @param dy The displacement along the y-axis.
      */

@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Agent-Task Assignment Problems</h1>
+ * <h2>Validation Suite for Agent-Task Assignment Problems</h2>
  * <p>
  * Validates the operational divergence between row-minima and column-minima greedy logic, 
  * proving sub-optimality bounds using classical academic vectors.
@@ -24,7 +24,7 @@ class AgentsTasksTest {
 
     @BeforeAll
     static void setup() {
-        log.trace("Initializing Assignment Problem Asset Benchmarks");
+        log.trace("Initializing the agent-task assignment tests");
         
         // Classic 4x4 matrix from academic test cases
         standardCosts = new int[][]{

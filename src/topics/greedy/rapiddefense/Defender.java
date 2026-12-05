@@ -1,7 +1,7 @@
 package topics.greedy.rapiddefense;
 
 /**
- * <h1>Defender Team Model</h1>
+ * <h2>Defender Team Model</h2>
  * <p>
  * Represents a defense unit available for deployment in the Rapid Defense greedy problem.
  * Implements {@link Comparable} so teams can be sorted in ascending order of troop capacity,

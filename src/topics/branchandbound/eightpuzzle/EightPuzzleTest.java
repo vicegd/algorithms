@@ -10,10 +10,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
- * <h1>Test Suite for the 8-Puzzle Solver</h1>
+ * <h2>Test Suite for the 8-Puzzle Solver</h2>
  * <p>
  * Validates the resolution algorithms, state pruning mechanisms, and bounding 
- * heuristics across solvable and mathematically unsolvable board configurations.
+ * heuristics across solvable and unsolvable board configurations.
  * </p>
  *
  * @author vicegd
@@ -56,7 +56,7 @@ class EightPuzzleTest {
     }
     
     /**
-     * <p><strong>Scenario:</strong> A highly scrambled board configuration.</p>
+     * <p><strong>Scenario:</strong> A very scrambled board.</p>
      * <p><strong>Expected Outcome:</strong> The Branch and Bound algorithm utilizing 
      * the Misplaced Tiles heuristic must successfully locate the final configuration.</p>
      */
@@ -92,7 +92,7 @@ class EightPuzzleTest {
     }
     
     /**
-     * <p><strong>Scenario:</strong> A mathematically scrambled board containing an odd 
+     * <p><strong>Scenario:</strong> A scrambled board containing an odd 
      * inversion parity, making it unsolvable.</p>
      * <p><strong>Expected Outcome:</strong> The pruning function must discard the entire 
      * execution tree. Attempting to extract the best node subsequently triggers a Null Pointer Exception.</p>

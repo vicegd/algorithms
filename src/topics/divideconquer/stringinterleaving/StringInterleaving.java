@@ -4,15 +4,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>String Interleaving</h1>
+ * <h2>String Interleaving</h2>
  * <p>
  * Checks if string C is formed by an interleaving of strings A and B by recursively 
  * breaking the problem down into smaller sub-problems (advancing character pointers).
  * </p>
  *
- * <h2>Pedagogical Value</h2>
+ * <h3>Pedagogical Value</h3>
  * <p>
- * This pure recursive approach acts as the mathematical bridge between Greedy and Dynamic Programming:
+ * This pure recursive approach is the link between Greedy and Dynamic Programming:
  * </p>
  * <ul>
  * <li>Unlike <strong>Greedy</strong>, it does not get trapped by ambiguity. If characters from A and B 
@@ -32,7 +32,7 @@ public class StringInterleaving {
     private static final Logger log = LoggerFactory.getLogger(StringInterleaving.class);
 
     /**
-     * Public wrapper method to initialize the recursion safely.
+     * Public method that starts the recursion.
      *
      * @param a The first source string.
      * @param b The second source string.
@@ -42,7 +42,7 @@ public class StringInterleaving {
     public boolean isInterleaved(String a, String b, String c) {
         if (a == null || b == null || c == null) return false;
 
-        // Fast-fail: If the total lengths don't match, an interleaving is mathematically impossible.
+        // Fast-fail: If the total lengths don't match, an interleaving is impossible.
         if (a.length() + b.length() != c.length()) {
             return false;
         }

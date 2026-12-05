@@ -1,7 +1,7 @@
 package topics.sorting.utils;
 
 /**
- * <h1>Sorting Utilities</h1>
+ * <h2>Sorting Utilities</h2>
  * <p>
  * A stateless collection of helper methods for array manipulation 
  * and element swapping.

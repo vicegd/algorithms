@@ -1,15 +1,14 @@
 package topics.foundation.maximum;
 
 /**
- * <h1>Maximum Value Extraction</h1>
+ * <h2>Maximum Value Extraction</h2>
  * <p>
- * Provides a sequential mathematical utility to identify the maximum 
- * element contained within a one-dimensional integer array.
+ * Finds the maximum element of an integer array with a single sequential pass.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(N)</code> - Requires a single linear traversal evaluating every element.</li>
- * <li><strong>Space Complexity:</strong> <code>O(1)</code> - The evaluation requires a strictly constant amount of auxiliary memory.</li>
+ * <li><strong>Time Complexity:</strong> <code>O(N)</code> - A single pass over all the elements.</li>
+ * <li><strong>Space Complexity:</strong> <code>O(1)</code> - Only a constant amount of extra memory.</li>
  * </ul>
  *
  * @author vicegd
@@ -17,19 +16,19 @@ package topics.foundation.maximum;
 public class GetMaximumFromList {
     
     /**
-     * Computes the maximum value within the provided sequence of integers.
+     * Returns the maximum value of an array.
      *
-     * @param numbers The integer array to be evaluated.
-     * @return The highest integer value found within the array.
+     * @param numbers The array.
+     * @return The largest value in the array.
      * @throws IllegalArgumentException if the provided array is null or empty.
      */
     public int max(int[] numbers) {
         if (numbers == null || numbers.length == 0) {
-            throw new IllegalArgumentException("The array must contain at least one element for extraction.");
+            throw new IllegalArgumentException("The array must contain at least one element.");
         }
         
-        // Initializes with the first element to strictly ensure mathematical 
-        // safety even if the array exclusively contains negative integers.
+        // Start with the first element (not 0), so the result is also correct
+        // when all the elements are negative.
         int maximumValue = numbers[0];
         
         for (int number : numbers) {

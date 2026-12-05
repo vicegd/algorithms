@@ -6,12 +6,12 @@ import org.slf4j.LoggerFactory;
 import topics.branchandbound.utils.Node;
 
 /**
- * <h1>Concurrent Worker Thread</h1>
+ * <h2>Concurrent Worker Thread</h2>
  * <p>
  * Represents an independent execution context within the multithreaded 
  * <strong>Branch and Bound</strong> algorithmic framework. Each worker actively 
- * competes to extract the most promising mathematical states from a shared 
- * priority queue, expands them, and evaluates the resulting topological branches.
+ * competes to extract the most promising states from a shared 
+ * priority queue, expands them, and evaluates the resulting branches.
  * </p>
  * <p>
  * The thread coordinates with its peers by referencing and updating a global 
@@ -19,10 +19,10 @@ import topics.branchandbound.utils.Node;
  * it claims a global lock to update the benchmark, immediately accelerating 
  * the pruning operations of all other active threads.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(1)</code> per state extraction and evaluation block. The aggregate lifecycle time depends entirely on the size of the unpruned state space distributed across the thread pool.</li>
- * <li><strong>Space Complexity:</strong> <code>O(1)</code> auxiliary space per thread. The worker operates strictly on references to the globally managed heap and does not construct isolated data structures beyond transient local variables.</li>
+ * <li><strong>Time Complexity:</strong> <code>O(log H)</code> to extract each node from a heap of <i>H</i> nodes, plus the cost of expanding it. The total time depends on how many nodes are not pruned.</li>
+ * <li><strong>Space Complexity:</strong> <code>O(1)</code> auxiliary space per thread. The worker only uses references to the shared heap and a few local variables.</li>
  * </ul>
  *
  * @author vicegd

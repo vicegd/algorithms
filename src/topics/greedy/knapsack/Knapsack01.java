@@ -5,23 +5,23 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>0/1 Knapsack</h1>
+ * <h2>0/1 Knapsack</h2>
  * <p>
  * Attempts to solve the 0/1 Knapsack problem (where items cannot be broken) 
  * using the Fractional Knapsack's greedy heuristic: prioritizing the highest 
  * Value-to-Weight ratio.
  * </p>
  *
- * <h2>Educational Purpose: The Greedy Failure</h2>
+ * <h3>Educational Purpose: The Greedy Failure</h3>
  * <p>
- * This class serves as mathematical proof that a Greedy algorithm <strong>CANNOT</strong> 
+ * This class shows that a Greedy algorithm <strong>CANNOT</strong> 
  * reliably solve the 0/1 Knapsack problem. Because items are indivisible, greedily 
  * picking high-ratio items often fills the knapsack awkwardly, leaving large gaps 
- * of unused capacity and resulting in a severely sub-optimal total value.
+ * of unused capacity and resulting in a clearly sub-optimal total value.
  * </p>
  * <p>
- * To see the correct, mathematically optimal solution for this problem, refer 
- * to the Dynamic Programming implementation: <code>topics.dynamic.Knapsack01</code>.
+ * To see the correct, optimal solution for this problem, refer 
+ * to the Dynamic Programming implementation: {@link topics.dynamic.knapsack.Knapsack01}.
  * </p>
  *
  * @author vicegd
@@ -33,8 +33,8 @@ public class Knapsack01 {
      * Attempts to pack the knapsack greedily.
      *
      * @param maxWeight The maximum weight capacity of the knapsack.
-     * @param weights   The absolute weight of each item.
-     * @param values    The absolute value of each item.
+     * @param weights   The weight of each item.
+     * @param values    The value of each item.
      * @return An integer array (0 or 1) representing whether each item was taken.
      */
     public int[] fillKnapsackGreedily(int maxWeight, int[] weights, int[] values) {

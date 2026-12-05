@@ -9,9 +9,9 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Performance Validation Suite for Maximum Pairwise Product</h1>
+ * <h2>Performance Validation Suite for Maximum Pairwise Product</h2>
  * <p>
- * Verifies both the mathematical integrity of the pairwise product and the 
+ * Verifies both the correctness of the pairwise product and the 
  * real-world wall-clock execution time. By measuring the duration, this test 
  * empirically demonstrates the scaling limitations of an <code>O(N&sup2;)</code> 
  * algorithm against file-based datasets.

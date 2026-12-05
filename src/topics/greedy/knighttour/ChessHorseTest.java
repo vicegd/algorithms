@@ -10,9 +10,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * <h1>Validation Suite for Knight's Tour (Greedy)</h1>
+ * <h2>Validation Suite for Knight's Tour (Greedy)</h2>
  * <p>
- * Evaluates Warnsdorff's heuristic on scenarios that are perfectly 
+ * Evaluates Warnsdorff's heuristic on scenarios that are 
  * solvable by the algorithm, and scenarios where the greedy trap triggers a dead end.
  * </p>
  *
@@ -36,7 +36,7 @@ class ChessHorseTest {
         ChessHorse chess = new ChessHorse(n);
         boolean result = chess.solveTour(initialPos); 
         
-        assertFalse(result, "Algorithm unexpectedly completed a mathematically unresolvable greedy path.");
+        assertFalse(result, "Algorithm unexpectedly completed a tour that the greedy heuristic cannot complete.");
     }
 
     @Test

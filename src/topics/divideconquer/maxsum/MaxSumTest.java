@@ -7,9 +7,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Maximum Subarray Sum</h1>
+ * <h2>Validation Suite for Maximum Subarray Sum</h2>
  * <p>
- * Ensures all three algorithmic paradigms produce mathematically identical 
+ * Ensures all three algorithmic paradigms produce identical 
  * results, including handling edge cases like all-negative arrays.
  * </p>
  *

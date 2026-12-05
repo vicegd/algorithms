@@ -1,11 +1,10 @@
 package topics.divideconquer.maxsum;
 
 /**
- * <h1>Maximum Subarray Sum</h1>
+ * <h2>Maximum Subarray Sum</h2>
  * <p>
- * Evaluates a sequence of numbers to find the contiguous sub-sequence that 
- * produces the largest possible sum. This class demonstrates the architectural 
- * evolution from a brute-force Cubic approach to a Logarithmic Divide &amp; Conquer approach.
+ * Finds the contiguous subsequence with the largest sum. The class goes from a
+ * cubic brute-force approach to an <code>O(N log N)</code> Divide &amp; Conquer approach.
  * </p>
  *
  * @author vicegd
@@ -13,7 +12,7 @@ package topics.divideconquer.maxsum;
 public class MaxSum {
 
     /**
-     * <h2>1. Naive Cubic Approach O(N&sup3;)</h2>
+     * <h4>1. Naive Cubic Approach O(N&sup3;)</h4>
      * <p>
      * Tests every possible combination of start and end indices (i and j), 
      * and uses a third nested loop (k) to calculate the sum from scratch every time.
@@ -31,7 +30,7 @@ public class MaxSum {
         for (int i = 0; i < n; i++) {
             for (int j = i; j < n; j++) {
                 int sum = 0;
-                // Recalculates the sum from scratch (The cubic bottleneck)
+                // Recomputes the sum from scratch (this is what makes it cubic)
                 for (int k = i; k <= j; k++) {
                     sum += v[k];
                 }
@@ -44,10 +43,10 @@ public class MaxSum {
     } 
 
     /**
-     * <h2>2. Optimized Quadratic Approach O(N&sup2;)</h2>
+     * <h4>2. Optimized Quadratic Approach O(N&sup2;)</h4>
      * <p>
      * Eliminates the third loop. It recognizes that the sum of array[i..j] 
-     * is simply array[i..j-1] + array[j]. It accumulates the sum dynamically.
+     * is the sum of array[i..j-1] plus array[j], so it keeps a running sum.
      * </p>
      *
      * @param v Array of integers.
@@ -62,7 +61,7 @@ public class MaxSum {
         for (int i = 0; i < n; i++) {
             int sum = 0;
             for (int j = i; j < n; j++) {
-                sum += v[j]; // Accumulates dynamically
+                sum += v[j]; // Running sum
                 if (sum > max) {
                     max = sum;
                 }
@@ -72,7 +71,7 @@ public class MaxSum {
     } 
 
     /**
-     * <h2>3. Divide &amp; Conquer Approach O(N log N)</h2>
+     * <h4>3. Divide &amp; Conquer Approach O(N log N)</h4>
      * <p>
      * Divides the array into two halves recursively. The maximum subarray must lie:
      * 1. Entirely in the left half.
@@ -93,8 +92,7 @@ public class MaxSum {
             return v[left]; // Base case: 1 element
         }
 
-        // Prevent Integer Overflow mathematically
-        // (left + right) / 2 can overflow if left and right are large, so we use:
+        // (left + right) / 2 could overflow for very large indices
         int center = left + (right - left) / 2;
         
         int maxLeft = maxSumByDivision(left, center, v);

@@ -1,15 +1,15 @@
 package topics.backtracking.tsp;
 
 /**
- * <h1>TSP Optimization with Pruning (Bounding)</h1>
+ * <h2>Traveling Salesman with Pruning</h2>
  * <p>
- * This class implements <b>Branch &amp; Bound</b> by pruning branches that exceed 
+ * This class adds <b>pruning</b> to the backtracking search: it discards branches that exceed 
  * the current {@code bestCost}.
  * </p>
- * <h2>Bounding Principle</h2>
+ * <h3>Pruning Rule</h3>
  * <p>
  * If {@code currentCost + edgeCost >= bestCost}, we stop exploring this path. 
- * This is the crucial heuristic that makes this algorithm usable for slightly larger N.
+ * This is the pruning that makes this algorithm usable for slightly larger N.
  * </p>
  */
 public class SalesmanPruning extends Salesman {

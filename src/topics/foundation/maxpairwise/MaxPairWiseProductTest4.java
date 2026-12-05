@@ -9,9 +9,9 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Performance Validation Suite for Maximum Pairwise Product</h1>
+ * <h2>Performance Validation Suite for Maximum Pairwise Product</h2>
  * <p>
- * Verifies the mathematical integrity of the sorting-based pairwise product. 
+ * Verifies the correctness of the sorting-based pairwise product. 
  * Furthermore, this test benchmarks both execution time and heap memory 
  * consumption, empirically demonstrating the superior <code>O(N log N)</code> 
  * scaling behavior over the brute-force approach.
@@ -50,7 +50,7 @@ class MaxPairWiseProductTest4 {
         Runtime runtime = Runtime.getRuntime();
         
         // Suggestion to run garbage collection before measuring for a cleaner delta, 
-        // though strictly optional for rough estimations.
+        // though optional for rough estimates.
         runtime.gc(); 
         long memoryUsedBytes = runtime.totalMemory() - runtime.freeMemory();
         long memoryUsedMb = memoryUsedBytes / (1024 * 1024);

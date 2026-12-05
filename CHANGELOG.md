@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.0.2] - 2026-12-05
+### 🧹 Cleanup and Consistency
+* **Course Alignment:** Removed Shellsort, Heapsort and Radix Sort (no longer part of the course) and the unused `Util.findPosMax`.
+* **Javadoc:** Heading levels are now valid (`<h2>`/`<h3>` for classes, `<h4>`/`<h5>` for methods), so `javadoc -Xdoclint:all` reports no errors. Rewrote descriptions in plainer English and corrected wrong statements (e.g., the coin change counter-example, the complexity of Maximum Subarray Sum, Quicksort's stack space, the matrix-power Fibonacci method, and backtracking with pruning, which was mislabelled as Branch & Bound).
+* **Branch & Bound:** Merged the duplicated `Game` class into `BoardState`, and made `Heap` detect repeated states in `O(1)` with a hash set (same behavior as before).
+* **Fixes:** `PermutationsTimes` now counts permutations with a `long` (an `int` overflows for n ≥ 13); renamed `StringInterleavingBBTest` to match its file name.
+* **README:** Updated the links to [learnalgorithms.dev](https://learnalgorithms.dev) and the lists of implementations.
+
+---
+
 ## [1.0.1] - 2026-11-20
 ### 🔧 Java 25, CI & Documentation Polish
 * **Java 25 Upgrade:** Updated Maven compiler source and target to Java 25 and added GitHub Actions CI (`ci.yml`) to verify unit tests and Javadoc generation on every push and pull request.

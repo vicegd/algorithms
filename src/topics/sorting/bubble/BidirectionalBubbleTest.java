@@ -8,10 +8,10 @@ import topics.sorting.utils.SortingAlgorithm;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 /**
- * <h1>Validation Suite for Bidirectional Bubble Sort</h1>
+ * <h2>Validation Suite for Bidirectional Bubble Sort</h2>
  * <p>
  * Verifies the alternating forward and backward sweeps, ensuring 
- * the mathematical accuracy and in-place stability of the algorithm.
+ * the correctness and in-place stability of the algorithm.
  * </p>
  *
  * @author vicegd

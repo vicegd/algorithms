@@ -3,12 +3,12 @@ package topics.foundation.structures;
 import java.util.ArrayList;
 
 /**
- * <h1>ArrayList Demonstration</h1>
+ * <h2>ArrayList Demonstration</h2>
  * <p>
  * Demonstrates fundamental structural operations on an <code>ArrayList</code>, 
  * including element addition, indexed insertion, and element removal by index or value.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
  * <li><strong>Time Complexity:</strong> 
  * <ul>

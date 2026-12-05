@@ -1,11 +1,11 @@
 package topics.divideconquer.vectorsum;
 
 /**
- * <h1>Vector Summation</h1>
+ * <h2>Vector Summation</h2>
  * <p>
- * Computes the total sum of elements within an integer array. This class acts 
- * as a pristine educational baseline to compare Iteration, Divide &amp; Conquer 
- * by Subtraction, and Divide &amp; Conquer by Division models.
+ * Computes the total sum of elements within an integer array. It compares
+ * an iterative version, Divide &amp; Conquer by subtraction and Divide &amp; Conquer
+ * by division.
  * </p>
  *
  * @author vicegd
@@ -13,7 +13,7 @@ package topics.divideconquer.vectorsum;
 public class VectorSum {
     
     /**
-     * <h2>1. Iterative Approach</h2>
+     * <h4>1. Iterative Approach</h4>
      * <p>Linear sequential scan over the collection utilizing a single register loop.</p>
      * <ul>
      * <li><strong>Time Complexity:</strong> <code>O(N)</code></li>
@@ -21,7 +21,7 @@ public class VectorSum {
      * </ul>
      *
      * @param v Array containing integers to accumulate.
-     * @return Absolute summation of all components.
+     * @return The sum of all the elements.
      */
     public int sumIterative(int[] v) {
         if (v == null) return 0;
@@ -35,7 +35,7 @@ public class VectorSum {
     }    
     
     /**
-     * <h2>2. Divide &amp; Conquer by Subtraction</h2>
+     * <h4>2. Divide &amp; Conquer by Subtraction</h4>
      * <p>
      * Evaluates the array by peeling away a single leading item per step. 
      * Recurrence equation handles <code>a = 1, b = 1, k = 0</code>.
@@ -46,7 +46,7 @@ public class VectorSum {
      * </ul>
      *
      * @param v Array containing integers to accumulate.
-     * @return Absolute summation of all components.
+     * @return The sum of all the elements.
      */
     public int sumRecursiveSubtraction(int[] v) {
         if (v == null || v.length == 0) return 0;
@@ -63,7 +63,7 @@ public class VectorSum {
     }  
     
     /**
-     * <h2>3. Divide &amp; Conquer by Division</h2>
+     * <h4>3. Divide &amp; Conquer by Division</h4>
      * <p>
      * Bisects the array segments into equal binary halves symmetrically. 
      * Recurrence equation maps to <code>a = 2, b = 2, k = 0</code>.
@@ -74,7 +74,7 @@ public class VectorSum {
      * </ul>
      *
      * @param v Array containing integers to accumulate.
-     * @return Absolute summation of all components.
+     * @return The sum of all the elements.
      */
     public int sumRecursiveDivision(int[] v) {
         if (v == null || v.length == 0) return 0;

@@ -15,10 +15,10 @@ import java.util.stream.Collectors;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Parallel Summation</h1>
+ * <h2>Validation Suite for Parallel Summation</h2>
  * <p>
- * Verifies mathematical reduction correctness and benchmarks execution times 
- * over a highly populated floating-point array using JUnit 5.
+ * Verifies that the reduction is correct and benchmarks execution times 
+ * over a large floating-point array using JUnit 5.
  * </p>
  *
  * @author vicegd
@@ -39,7 +39,7 @@ class RecursiveTaskSumTest {
         pool = new ForkJoinPool(); 
         data = new double[999_999]; 
         
-        // Alternating mathematical formula sign initializer loop
+        // Fill the array with alternating signs
         for (int i = 0; i < data.length; i++) { 
             data[i] = ((i % 2) == 0) ? i : -i;
         }
@@ -67,7 +67,7 @@ class RecursiveTaskSumTest {
   
     /**
      * <p><strong>Scenario:</strong> Accumulating 999,999 alternated float primitives in parallel.</p>
-     * <p><strong>Expected Outcome:</strong> Total sum must equate perfectly to 499,999 
+     * <p><strong>Expected Outcome:</strong> The total sum must be 499,999 
      * under a delta margin of <code>1E-3</code> due to floating-point truncation variances.</p>
      */
     @Test

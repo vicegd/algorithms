@@ -3,10 +3,10 @@ package topics.parallel.cuberoot;
 import java.util.concurrent.RecursiveAction;
 
 /**
- * <h1>Parallel Array Transformation (Fork/Join)</h1>
+ * <h2>Parallel Array Transformation (Fork/Join)</h2>
  * <p>
  * Demonstrates the divide-and-conquer pattern utilizing {@link RecursiveAction} 
- * to mutate a shared array in-place. It calculates the mathematical cube root 
+ * to mutate a shared array in-place. It computes the cube root 
  * for each element, distributing the workload across multiple threads.
  * </p>
  *

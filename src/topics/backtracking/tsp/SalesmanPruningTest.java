@@ -8,10 +8,10 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Pruned TSP</h1>
+ * <h2>Validation Suite for Pruned TSP</h2>
  * <p>
  * Proves that bounding (pruning branches that exceed the best cost) is a safe operation 
- * that dramatically improves speed without compromising the global optimum.
+ * that greatly improves speed without compromising the global optimum.
  * </p>
  */
 @DisplayName("Traveling Salesman (Optimization WITH Pruning)")
@@ -19,7 +19,7 @@ class SalesmanPruningTest {
     private static final Logger log = LoggerFactory.getLogger(SalesmanPruningTest.class);
 
     @Test
-    @DisplayName("Should find the exact global optimal cost using Branch & Bound logic")
+    @DisplayName("Should find the exact global optimal cost with pruning")
     void testSalesmanPruning() {
         int n = 7;
         int source = 0;

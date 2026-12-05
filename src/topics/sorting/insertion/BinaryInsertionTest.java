@@ -8,7 +8,7 @@ import topics.sorting.utils.SortingAlgorithm;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 /**
- * <h1>Validation Suite for Binary Insertion Sort</h1>
+ * <h2>Validation Suite for Binary Insertion Sort</h2>
  * <p>
  * Verifies that the combination of binary search targeting and array 
  * shifting correctly sorts the sequence while maintaining stability.

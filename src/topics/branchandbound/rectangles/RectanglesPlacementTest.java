@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
- * <h1>Test Suite for Optimal Rectangles Placement</h1>
+ * <h2>Test Suite for Optimal Rectangles Placement</h2>
  * <p>
  * Validates the Branch and Bound algorithm's ability to optimally pack 2D shapes. 
  * Employs testing assertions to verify spatial optimization and constraint enforcement 
@@ -95,7 +95,7 @@ class RectanglesPlacementTest {
     
     /**
      * <p><strong>Scenario:</strong> Pieces that physically exceed the geometric limits of a 2x2 board.</p>
-     * <p><strong>Expected Outcome:</strong> The constraints strictly reject placement. The tree 
+     * <p><strong>Expected Outcome:</strong> No placement satisfies the constraints. The tree 
      * is heavily pruned, and no valid final node is established.</p>
      */
     @Test

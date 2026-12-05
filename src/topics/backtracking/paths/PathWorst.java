@@ -1,15 +1,15 @@
 package topics.backtracking.paths;
 
 /**
- * <h1>Longest Simple Path</h1>
+ * <h2>Longest Simple Path</h2>
  * <p>
  * Calculates the highest cost simple path (the worst path) from source to target.
  * </p>
- * <h2>Pedagogical Note</h2>
+ * <h3>Pedagogical Note</h3>
  * <p>
  * Finding the longest simple path in a graph with positive weights is an NP-Hard problem. 
- * Unlike the shortest path, we cannot easily prune branches here (Branch &amp; Bound) because 
- * we never know if a currently "cheap" path might suddenly encounter a massive weight edge 
+ * Unlike the shortest path, we cannot easily prune branches here because 
+ * we never know if a currently "cheap" path might later reach a very heavy edge 
  * further down the tree. Therefore, we are forced to exhaustively evaluate O(N!) combinations.
  * </p>
  */

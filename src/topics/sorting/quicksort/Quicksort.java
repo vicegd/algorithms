@@ -4,26 +4,26 @@ import topics.sorting.utils.SortingAlgorithm;
 import topics.sorting.utils.Util;
 
 /**
- * <h1>Quicksort (Median-of-Three)</h1>
+ * <h2>Quicksort (Median-of-Three)</h2>
  * <p>
- * A highly efficient, divide-and-conquer sorting algorithm. This implementation 
- * utilizes the "Median-of-Three" heuristic for pivot selection to heavily mitigate 
- * the risk of encountering the worst-case performance on already sorted arrays.
+ * A divide-and-conquer sorting algorithm. This implementation chooses the pivot
+ * with the median-of-three rule, which avoids the worst case on arrays that are
+ * already sorted (or sorted in reverse order).
  * </p>
  *
- * <h2>Algorithm Steps</h2>
+ * <h3>Algorithm Steps</h3>
  * <ol>
  * <li>Select a pivot using the median value among the left, center, and right elements.</li>
  * <li>Partition the array so that elements smaller than the pivot are moved to its left, and larger elements to its right.</li>
  * <li>Recursively apply the same logic to the left and right sub-arrays.</li>
- * <li>Base case: Sub-arrays of 3 or fewer elements are sorted almost instantly by the median-of-three logic.</li>
+ * <li>Base case: sub-arrays of 3 or fewer elements are already sorted by the median-of-three step.</li>
  * </ol>
  *
- * <h2>Complexity Analysis</h2>
+ * <h3>Complexity Analysis</h3>
  * <ul>
  * <li><strong>Time Complexity (Average/Best):</strong> <code>O(N log N)</code> - The partition generally halves the array.</li>
- * <li><strong>Time Complexity (Worst):</strong> <code>O(N&sup2;)</code> - Occurs if the pivot is repeatedly the absolute maximum/minimum (highly unlikely with Median-of-Three).</li>
- * <li><strong>Space Complexity:</strong> <code>O(log N)</code> - Stack memory required for the recursive calls.</li>
+ * <li><strong>Time Complexity (Worst):</strong> <code>O(N&sup2;)</code> - Occurs if the pivot is repeatedly the maximum or minimum (unlikely with median-of-three).</li>
+ * <li><strong>Space Complexity:</strong> <code>O(log N)</code> on average for the recursion stack (<code>O(N)</code> in the worst case).</li>
  * <li><strong>Stability:</strong> No - Swapping elements across the pivot boundary disrupts the relative order of equal elements.</li>
  * </ul>
  *
@@ -67,7 +67,7 @@ public class Quicksort implements SortingAlgorithm {
     }
 
     /**
-     * Internal recursive execution of the Quicksort partitioning logic.
+     * Sorts the segment <code>[left, right]</code> recursively.
      */
     private void quickSortRecursive(int[] elements, int left, int right) {
         if (left >= right) {
@@ -95,10 +95,10 @@ public class Quicksort implements SortingAlgorithm {
                 }
             } while (i < j);   
 
-            // Restore the pivot to its mathematically correct and final position
+            // Restore the pivot to its correct and final position
             Util.swap(elements, i, right);
             
-            // Recursively sort the dynamically created sub-arrays
+            // Sort the two parts recursively
             quickSortRecursive(elements, left, i - 1);
             quickSortRecursive(elements, i + 1, right);
         }

@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * <h1>Validation Suite for Majority Element Algorithms</h1>
+ * <h2>Validation Suite for Majority Element Algorithms</h2>
  * <p>
  * Ensures all three paradigms correctly identify whether a majority 
  * element (> N/2 occurrences) exists within an array.

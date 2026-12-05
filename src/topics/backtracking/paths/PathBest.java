@@ -1,11 +1,11 @@
 package topics.backtracking.paths;
 
 /**
- * <h1>Shortest Simple Path (Un-pruned)</h1>
+ * <h2>Shortest Simple Path (Un-pruned)</h2>
  * <p>
- * Extends the basic pathfinder to track and store the absolute lowest cost path.
+ * Extends the basic pathfinder to track and store the lowest cost path.
  * </p>
- * <h2>Pedagogical Note</h2>
+ * <h3>Pedagogical Note</h3>
  * <p>
  * This problem (Shortest Path) is NOT NP-Hard. It can be solved in polynomial time 
  * using algorithms like Dijkstra (Greedy) or Floyd-Warshall (Dynamic Programming). 

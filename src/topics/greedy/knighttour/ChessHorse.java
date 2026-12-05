@@ -4,19 +4,19 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Knight's Tour (Warnsdorff's Heuristic)</h1>
+ * <h2>Knight's Tour (Warnsdorff's Heuristic)</h2>
  * <p>
  * Attempts to move a knight across every square of a chessboard exactly once.
  * It uses Warnsdorff's Rule as its greedy heuristic: always choose the next jump 
  * that has the fewest onward accessible unvisited squares.
  * </p>
  *
- * <h2>The Greedy Trap</h2>
+ * <h3>The Greedy Trap</h3>
  * <p>
- * While Warnsdorff's heuristic is extremely fast and works magically well for many 
+ * While Warnsdorff's heuristic is very fast and works well for many 
  * board sizes and starting positions, it is a purely Greedy approach and does 
  * NOT guarantee a solution in all theoretically solvable cases (it can hit dead ends).
- * Absolute guarantees require backtracking (Divide &amp; Conquer / DFS).
+ * Guarantees require backtracking (a depth-first search).
  * </p>
  *
  * @author vicegd

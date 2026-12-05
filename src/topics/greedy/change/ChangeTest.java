@@ -9,9 +9,9 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 /**
- * <h1>Validation Suite for Greedy Coin Change</h1>
+ * <h2>Validation Suite for Greedy Coin Change</h2>
  * <p>
- * Demonstrates both the success cases of the Greedy algorithm and the mathematical 
+ * Demonstrates both the success cases of the Greedy algorithm and the 
  * boundaries where it fails to find the global optimum (The Greedy Trap).
  * </p>
  *
@@ -28,7 +28,7 @@ class ChangeTest {
     }
 
     @Test
-    @DisplayName("Should find the mathematically optimal solution for canonical coin sets")
+    @DisplayName("Should find the optimal solution for canonical coin sets")
     void shouldFindOptimalSolution() {
         int[] coins = {8, 4, 2, 1}; 
         int amount = 15;

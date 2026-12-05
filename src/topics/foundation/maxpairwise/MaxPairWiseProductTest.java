@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 /**
- * <h1>Validation Suite for Maximum Pairwise Product (32-bit Overflow Demonstration)</h1>
+ * <h2>Validation Suite for Maximum Pairwise Product (32-bit Overflow Demonstration)</h2>
  * <p>
  * Demonstrates why evaluating large integer multiplications in 32-bit {@code int} 
  * arithmetic causes silent overflow, motivating the 64-bit {@code long} fix in 

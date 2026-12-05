@@ -7,11 +7,11 @@ import topics.branchandbound.utils.BranchAndBound;
 import topics.branchandbound.utils.Node;
 
 /**
- * <h1>The 8-Puzzle</h1>
+ * <h2>The 8-Puzzle</h2>
  * <p>
  * Evaluates and solves the classic sliding puzzle (8-Puzzle) using a 
  * <strong>Branch and Bound</strong> algorithmic strategy. The system leverages 
- * mathematical heuristics to estimate the cost to the target configuration, 
+ * heuristics to estimate the cost to the target configuration, 
  * efficiently navigating the state space tree.
  * </p>
  *
@@ -33,12 +33,12 @@ public class EightPuzzle extends BranchAndBound {
 /**
  * <p>
  * Represents a distinct physical configuration of the board within the execution tree.
- * It calculates heuristic bounds and generates topologically valid child states.
+ * It calculates heuristic bounds and generates valid child states.
  * </p>
  * <h2>Complexity</h2>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(b<sup>d</sup>)</code> - Where <i>b</i> is the branching factor (average 3 valid moves) and <i>d</i> is the depth of the optimal solution. The heuristic severely prunes unpromising branches.</li>
- * <li><strong>Space Complexity:</strong> <code>O(b &times; d)</code> - Dictated by the nodes residing in the priority queue waiting to be evaluated.</li>
+ * <li><strong>Time Complexity:</strong> <code>O(b<sup>d</sup>)</code> - Where <i>b</i> is the branching factor (average 3 valid moves) and <i>d</i> is the depth of the optimal solution. The heuristic prunes many unpromising branches.</li>
+ * <li><strong>Space Complexity:</strong> <code>O(b<sup>d</sup>)</code> in the worst case - The nodes waiting in the priority queue.</li>
  * </ul>
  */
 class PuzzleState extends Node {
@@ -78,7 +78,7 @@ class PuzzleState extends Node {
     }
 
     /**
-     * Generates all mathematically and physically valid child states.
+     * Generates all valid child states.
      *
      * @return A list of valid subsequent board configurations.
      */
@@ -121,7 +121,7 @@ class PuzzleState extends Node {
     }
 
     /**
-     * Computes the lower-bound heuristic value. Applies mathematical pruning 
+     * Computes the lower-bound heuristic value. Applies pruning 
      * by evaluating inversion parity to instantly discard unsolvable configurations.
      */
     @Override
@@ -141,7 +141,7 @@ class PuzzleState extends Node {
      * Evaluates the parity of inversions across the 1D grid representation.
      * Odd total combinations dictate that the puzzle can never reach the target state.
      *
-     * @return <code>true</code> if the configuration is mathematically unsolvable.
+     * @return <code>true</code> if the configuration is unsolvable.
      */
     private boolean isUnsolvable() {
         int inversions = 0;

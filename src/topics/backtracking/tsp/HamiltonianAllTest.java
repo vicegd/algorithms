@@ -5,9 +5,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Exhaustive Hamiltonian Cycles</h1>
+ * <h2>Validation Suite for Exhaustive Hamiltonian Cycles</h2>
  * <p>
- * Verifies that the brute-force search mathematically explores the entire 
+ * Verifies that the brute-force search explores the entire 
  * state space, resulting in exactly (N-1)! cycles for a fully connected graph.
  * </p>
  */

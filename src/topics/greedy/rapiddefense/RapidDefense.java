@@ -4,10 +4,10 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * <h1>Rapid Defense Assignment</h1>
+ * <h2>Rapid Defense Assignment</h2>
  * <p>
  * Optimizes the deployment of defender teams to invaded cities to maximize the number of victories.
- * Demonstrates the dramatic performance difference between a Naive O(N²) greedy assignment 
+ * Shows the performance difference between a Naive O(N²) greedy assignment 
  * and an Optimized O(N log N) greedy assignment via sorting.
  * </p>
  *
@@ -15,7 +15,7 @@ import java.util.List;
  */
 public class RapidDefense {
     /**
-     * <h2>1. Naive Greedy Assignment O(N²)</h2>
+     * <h4>1. Naive Greedy Assignment O(N²)</h4>
      * <p>
      * Iterates through each city and linearly scans all defenders to find the tightest winning match.
      * If a win is impossible, it scans again for the smallest available team to minimize losses.
@@ -39,7 +39,7 @@ public class RapidDefense {
     }
 
     /**
-     * <h2>2. Optimized Greedy Assignment O(N log N)</h2>
+     * <h4>2. Optimized Greedy Assignment O(N log N)</h4>
      * <p>
      * Sorts both collections first. Uses a two-pointer approach to match the weakest winning 
      * defenders to the weakest enemies. If a defender cannot beat the weakest enemy, 

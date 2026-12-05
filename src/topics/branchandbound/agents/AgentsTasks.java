@@ -9,11 +9,11 @@ import topics.branchandbound.utils.BranchAndBound;
 import topics.branchandbound.utils.Node;
 
 /**
- * <h1>Agent-Task Assignment</h1>
+ * <h2>Agent-Task Assignment</h2>
  * <p>
  * Evaluates the optimal distribution of <i>N</i> independent tasks among <i>N</i> agents, 
  * minimizing the total overall operational cost. It employs a <strong>Branch and Bound</strong> 
- * strategy to systematically prune unfeasible or sub-optimal mathematical assignments.
+ * strategy to systematically prune unfeasible or sub-optimal assignments.
  * </p>
  *
  * @author vicegd
@@ -39,7 +39,7 @@ public class AgentsTasks extends BranchAndBound {
  * </p>
  * <h2>Complexity</h2>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(N!)</code> in the theoretical worst-case, mapping to every permutation. The heuristic bounding radically flattens this curve in practice.</li>
+ * <li><strong>Time Complexity:</strong> <code>O(N!)</code> in the theoretical worst-case, mapping to every permutation. In practice, the bounds prune most of the tree.</li>
  * <li><strong>Space Complexity:</strong> <code>O(N)</code> per node. Overall heap consumption depends on the underlying priority queue dimension during traversal.</li>
  * </ul>
  */
@@ -147,7 +147,7 @@ class AssignmentState extends Node {
     /**
      * Calculates the lower bound heuristic estimate for this partial assignment.
      * The logic relies on accumulating the fixed costs of agents already assigned, 
-     * plus the absolute minimum available costs for the remaining unassigned tasks.
+     * plus the minimum available costs for the remaining unassigned tasks.
      */
     @Override
     public void calculateHeuristicValue() {
@@ -182,7 +182,7 @@ class AssignmentState extends Node {
     }
 
     /**
-     * Generates all mathematically valid mathematical combinations extending from 
+     * Generates all valid combinations extending from 
      * the current state.
      *
      * @return A list containing the resulting child nodes.

@@ -4,23 +4,23 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Coin Change</h1>
+ * <h2>Coin Change</h2>
  * <p>
  * Calculates the number of coins required to make a specific amount of change.
  * The heuristic (Greedy Choice) is to always pick the largest possible coin denomination 
  * that does not exceed the remaining amount.
  * </p>
  *
- * <h2>The Greedy Trap</h2>
+ * <h3>The Greedy Trap</h3>
  * <p>
- * While this algorithm is blazingly fast <code>O(C)</code>, it <strong>does not guarantee 
+ * While this algorithm is very fast, <code>O(C)</code>, it <strong>does not guarantee 
  * the globally optimal solution</strong> (minimum number of coins) for all currency systems.
- * It works perfectly for standard currencies (like US Dollars or Euros) which are canonical, 
- * but fails on arbitrary coin sets (e.g., coins = {20, 15, 1}, amount = 30. Greedy gives 15 coins: 
- * 20x1 + 1x10. Optimal is 2 coins: 15x2).
+ * It works for standard currencies (like US Dollars or Euros) which are canonical, 
+ * but fails on arbitrary coin sets (e.g., coins = {20, 15, 1}, amount = 30: greedy gives 11 coins,
+ * one of 20 and ten of 1, while the optimum is 2 coins of 15).
  * </p>
  *
- * <h2>Financial Software Note</h2>
+ * <h3>Financial Software Note</h3>
  * <p>
  * Never use <code>float</code> or <code>double</code> for currency calculations due to IEEE 754 
  * binary precision loss. Always use integers (representing the smallest sub-unit, e.g., cents) 
@@ -36,7 +36,7 @@ public class Change {
      * Calculates the change using a purely greedy approach.
      * <p>
      * Optimized using Integer Division and Modulo instead of repeated subtraction, 
-     * making the time complexity strictly bound by the number of coin types.
+     * so the time complexity depends only on the number of coin types.
      * </p>
      * <ul>
      * <li><strong>Time Complexity:</strong> <code>O(C)</code> where C is the length of the coins array.</li>
@@ -44,7 +44,7 @@ public class Change {
      * </ul>
      *
      * @param amount The target amount to return (must be non-negative).
-     * @param coins  The available coin denominations, <strong>strictly sorted in descending order</strong>.
+     * @param coins  The available coin denominations, <strong>sorted in descending order</strong>.
      * @return An array of the same length as <code>coins</code>, representing the count of each coin used.
      */
     public int[] calculateCoins(int amount, int[] coins) {

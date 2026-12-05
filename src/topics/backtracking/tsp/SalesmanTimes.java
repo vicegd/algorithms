@@ -3,15 +3,15 @@ package topics.backtracking.tsp;
 import java.util.Random;
 
 /**
- * <h1>Empirical Complexity Analysis: TSP Optimizations</h1>
+ * <h2>Empirical Complexity Analysis: TSP Optimizations</h2>
  * <p>
- * This benchmark demonstrates the massive performance difference between pure 
- * Exhaustive Search (Un-pruned) and Branch &amp; Bound (Pruned) when solving the 
+ * This benchmark shows the performance difference between pure 
+ * exhaustive search (without pruning) and backtracking with pruning when solving the 
  * Traveling Salesman Problem.
  * </p>
- * <h2>Pedagogical Note on Complexity</h2>
+ * <h3>Pedagogical Note on Complexity</h3>
  * <p>
- * Both algorithms mathematically share a worst-case time complexity of O(N!). 
+ * Both algorithms share a worst-case time complexity of O(N!). 
  * However, the <b>Pruning</b> heuristic allows the algorithm to skip millions of 
  * branches in practice. You will see the Un-pruned version start to freeze around 
  * N=12, while the Pruned version handles it effortlessly.
@@ -22,17 +22,17 @@ import java.util.Random;
 public class SalesmanTimes {
     public static void main(String[] args) {
         System.out.println("=====================================================================");
-        System.out.println("       BENCHMARKING TSP: UN-PRUNED vs PRUNED (Branch & Bound)");
+        System.out.println("       BENCHMARKING TSP: WITHOUT vs WITH PRUNING");
         System.out.println("=====================================================================");
         System.out.printf("%-6s | %-25s | %-25s%n", "N", "Un-pruned Time (ms)", "Pruned Time (ms)");
         System.out.println("---------------------------------------------------------------------");
 
         // SAFETY LIMIT: O(N!) grows insanely fast. N=12 is usually the limit for a standard CPU
-        // without pruning. N=14 is an absolute wall.
+        // without pruning. N=14 is already too slow.
         int maxN = 13; 
 
         for (int n = 4; n <= maxN; n++) {
-            // CRITICAL FIX: Both algorithms must compete on the EXACT SAME GRAPH
+            // Both algorithms must compete on the EXACT SAME GRAPH
             int[][] sharedGraph = generateRandomWeights(n);
             int sourceNode = 0;
 
@@ -43,7 +43,7 @@ public class SalesmanTimes {
             long t2 = System.currentTimeMillis();
             long timeUnpruned = t2 - t1;
 
-            // 2. Evaluate Salesman with Pruning (Branch & Bound)
+            // 2. Evaluate Salesman with pruning
             SalesmanPruning salesmanPruning = new SalesmanPruning(n, sourceNode, sharedGraph);
             t1 = System.currentTimeMillis();
             salesmanPruning.backtracking();

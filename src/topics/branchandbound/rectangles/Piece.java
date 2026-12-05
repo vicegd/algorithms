@@ -1,7 +1,7 @@
 package topics.branchandbound.rectangles;
 
 /**
- * <h1>Rectangular Piece</h1>
+ * <h2>Rectangular Piece</h2>
  * <p>
  * Represents a distinct rectangular entity defined by its width and height, 
  * utilized as the fundamental unit of placement within the 2D bin packing 
@@ -14,7 +14,7 @@ package topics.branchandbound.rectangles;
  *
  * @author vicegd
  * @see PieceOrientation
- * @see Game
+ * @see BoardState
  */
 class Piece {
     /** The primary horizontal dimension (width). */

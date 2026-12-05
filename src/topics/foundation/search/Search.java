@@ -3,11 +3,10 @@ package topics.foundation.search;
 import java.util.List;
 
 /**
- * <h1>Search (Algorithmic Structural Variations)</h1>
+ * <h2>Searching</h2>
  * <p>
- * Provides a comparative implementation of fundamental search algorithms 
- * (Sequential, Sentinel, and Binary) to demonstrate their operational 
- * mechanics and algorithmic complexities.
+ * Three ways of searching for a value: sequential search, sequential search
+ * with a sentinel, and binary search, to compare how they work and what they cost.
  * </p>
  *
  * @author vicegd
@@ -18,12 +17,12 @@ public class Search {
      * Performs a standard sequential (linear) search across an array.
      * <p>
      * <strong>Complexity:</strong> <code>O(N)</code> Time | <code>O(1)</code> Space.
-     * Evaluates every element sequentially until a match is found or the boundaries are exhausted.
+     * Checks the elements one by one until it finds the value or reaches the end.
      * </p>
      *
      * @param list  The array of integers to be searched.
-     * @param value The target integer to locate.
-     * @return <code>true</code> if the element exists within the array, <code>false</code> otherwise.
+     * @param value The value to find.
+     * @return <code>true</code> if the value is in the array, <code>false</code> otherwise.
      */
     public boolean searchSequential(int[] list, int value) {
         for (int current : list) {
@@ -35,19 +34,18 @@ public class Search {
     }
   
     /**
-     * Performs a sequential search utilizing a "sentinel" value.
+     * Performs a sequential search with a sentinel.
      * <p>
-     * <strong>Mechanics:</strong> Temporarily appends the target value to the end of the list. 
-     * This guarantees the search will find the element, eliminating the need to check array 
-     * boundaries <code>(i &lt; length)</code> during the inner loop, which can yield slight 
-     * micro-optimizations in continuous memory blocks.
+     * <strong>How it works:</strong> the value is temporarily added at the end of the
+     * list, so the search always finds it. The loop therefore does not need to check
+     * the bound <code>(i &lt; length)</code>, which saves one comparison per step.
      * </p>
      * <p>
      * <strong>Complexity:</strong> <code>O(N)</code> Time | <code>O(1)</code> Amortized Space.
      * </p>
      *
-     * @param list  The dynamically resizable list of integers.
-     * @param value The target integer to locate.
+     * @param list  The list of integers (it must allow adding an element).
+     * @param value The value to find.
      * @return <code>true</code> if the element existed before the sentinel was added.
      */
     public boolean searchSequentialSentinel(List<Integer> list, int value) {
@@ -55,40 +53,40 @@ public class Search {
         list.add(value); 
         
         int index = 0;
-        // Boundary check is omitted; we strictly evaluate the value
+        // No bound check is needed: the sentinel stops the loop
         while (list.get(index) != value) {
             index++;
         }
         
-        // Evaluate if the match was the original data or our injected sentinel
+        // Found before the last position means it was in the original data
         boolean wasFoundInOriginalData = (index < list.size() - 1);
         
-        // Structural Cleanup: Remove the sentinel to avoid mutating the original dataset permanently
+        // Remove the sentinel so the list is left as it was
         list.remove(list.size() - 1);
         
         return wasFoundInOriginalData;
     }
   
     /**
-     * Performs a binary search across a strictly sorted array.
+     * Performs a binary search on a sorted array.
      * <p>
-     * <strong>Mechanics:</strong> Halves the search space on each iteration by comparing the 
-     * target value against the central pivot. <i>Note: The input array must be sorted prior to execution.</i>
+     * <strong>How it works:</strong> each iteration compares the value with the middle
+     * element and discards half of the remaining elements. <i>The array must be sorted.</i>
      * </p>
      * <p>
      * <strong>Complexity:</strong> <code>O(log N)</code> Time | <code>O(1)</code> Space.
      * </p>
      *
      * @param list  The sorted array of integers.
-     * @param value The target integer to locate.
-     * @return <code>true</code> if the element is found, <code>false</code> otherwise.
+     * @param value The value to find.
+     * @return <code>true</code> if the value is found, <code>false</code> otherwise.
      */
     public boolean searchBinary(int[] list, int value) {
         int left = 0;
         int right = list.length - 1;
         
         while (left <= right) {
-            // Evaluates the midpoint safely to prevent integer overflow on massive arrays
+            // Computed this way, the midpoint cannot overflow even for huge arrays
             int mid = left + (right - left) / 2;
             
             if (list[mid] == value) {

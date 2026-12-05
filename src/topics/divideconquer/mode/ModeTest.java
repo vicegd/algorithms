@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Mode Algorithms</h1>
+ * <h2>Validation Suite for Mode Algorithms</h2>
  * <p>
  * Verifies both quadratic and linearithmic approaches accurately calculate 
  * the mode and its frequency.

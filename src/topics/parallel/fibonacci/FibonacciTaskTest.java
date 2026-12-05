@@ -13,7 +13,7 @@ import java.util.concurrent.ForkJoinPool;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Parallel Fibonacci</h1>
+ * <h2>Validation Suite for Parallel Fibonacci</h2>
  * <p>
  * Demonstrates the structural speedup achieved by leveraging the Fork/Join pool 
  * compared to the purely sequential execution. Benchmarks execution using the 
@@ -63,7 +63,7 @@ class FibonacciTaskTest {
         log.trace("Computed Result: {}", result);
         log.trace("Elapsed time: {} ms", Duration.between(start, end).toMillis());     
         
-        assertEquals(832040L, result, "Fibonacci(30) must strictly equal 832,040");
+        assertEquals(832040L, result, "Fibonacci(30) must equal 832,040");
     }
   
     /**
@@ -86,6 +86,6 @@ class FibonacciTaskTest {
                   Duration.between(start, end).toMillis(),
                   Duration.between(start, end).getSeconds());     
         
-        assertEquals(12586269025L, result, "Fibonacci(50) must strictly equal 12,586,269,025");
+        assertEquals(12586269025L, result, "Fibonacci(50) must equal 12,586,269,025");
     }
 }

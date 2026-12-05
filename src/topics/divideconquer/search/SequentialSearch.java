@@ -1,21 +1,21 @@
 package topics.divideconquer.search;
 
 /**
- * <h1>Sequential Search</h1>
+ * <h2>Sequential Search</h2>
  * <p>
  * Implements the baseline linear search paradigm to locate an element within an array. 
  * Unlike Binary Search, Sequential Search makes no assumptions about data layout 
  * and functions correctly on both sorted and unsorted collections.
  * </p>
  *
- * <h2>Divide &amp; Conquer Strategy by Subtraction</h2>
+ * <h3>Divide &amp; Conquer Strategy by Subtraction</h3>
  * <p>
  * The recursive approach demonstrates a Divide and Conquer by Subtraction model 
- * (where <code>a = 1, b = 1, k = 0</code>). Each step safely isolates the head element 
+ * (where <code>a = 1, b = 1, k = 0</code>). Each step separates the first element 
  * for evaluation and reduces the subsequent search space dimension by exactly 1.
  * </p>
  *
- * <h2>Complexity Analysis</h2>
+ * <h3>Complexity Analysis</h3>
  * <ul>
  * <li><strong>Time Complexity:</strong> <code>O(N)</code> - Worst/Average case requires scanning all elements. <code>O(1)</code> Best case (element at index 0).</li>
  * <li><strong>Space Complexity (Iterative):</strong> <code>O(1)</code> - Requires constant auxiliary index memory.</li>
@@ -33,7 +33,7 @@ public class SequentialSearch {
      *
      * @param v The target array to search across (can be unsorted).
      * @param x The target value to locate.
-     * @return The absolute index of target value x within v, or Integer.MIN_VALUE if not found.
+     * @return The index of x in v, or Integer.MIN_VALUE if not found.
      */
     public int searchIterative(int[] v, int x) {
         if (v == null) return Integer.MIN_VALUE;
@@ -55,7 +55,7 @@ public class SequentialSearch {
      *
      * @param v The target array to search across (can be unsorted).
      * @param x The target value to locate.
-     * @return The absolute index of target value x within v, or Integer.MIN_VALUE if not found.
+     * @return The index of x in v, or Integer.MIN_VALUE if not found.
      */
     public int searchRecursive(int[] v, int x) {
         if (v == null || v.length == 0) return Integer.MIN_VALUE;

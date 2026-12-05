@@ -1,11 +1,11 @@
 package topics.backtracking.tsp;
 
 /**
- * <h1>Simple Cycles of a Node</h1>
+ * <h2>Simple Cycles of a Node</h2>
  * <p>
  * This class calculates all simple cycles in a graph originating from a specific source node.
  * </p>
- * <h2>Pedagogical Note: TSP vs Cycles</h2>
+ * <h3>Pedagogical Note: TSP vs Cycles</h3>
  * <ul>
  * <li><b>Traveling Salesman:</b> Requires COMPLETE simple cycles (must visit every node exactly once).</li>
  * <li><b>Node Cycles:</b> Accepts SIMPLE cycles of ANY length (visiting a subset of nodes and returning).</li>

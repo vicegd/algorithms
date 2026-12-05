@@ -3,14 +3,14 @@ package topics.foundation.structures;
 import java.util.PriorityQueue;
 
 /**
- * <h1>PriorityQueue Demonstration</h1>
+ * <h2>PriorityQueue Demonstration</h2>
  * <p>
  * Demonstrates fundamental operations on a <code>PriorityQueue</code>. 
  * This collection is backed by a priority heap data structure, which orders elements 
- * according to their natural mathematical ordering (or a specified comparator) 
+ * according to their natural ordering (or a specified comparator) 
  * rather than their chronological insertion sequence (FIFO).
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
  * <li><strong>Time Complexity:</strong> 
  * <ul>

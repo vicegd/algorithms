@@ -1,7 +1,7 @@
 package topics.greedy.rapiddefense;
 
 /**
- * <h1>Invaded City Model</h1>
+ * <h2>Invaded City Model</h2>
  * <p>
  * Represents a city under attack in the Rapid Defense greedy assignment problem.
  * Implements {@link Comparable} so cities can be sorted in ascending order of enemy count.

@@ -4,15 +4,15 @@ import topics.sorting.utils.SortingAlgorithm;
 import topics.sorting.utils.Util;
 
 /**
- * <h1>Bubble Sort with Sentinel</h1>
+ * <h2>Bubble Sort with Sentinel</h2>
  * <p>
  * An optimized variant of the left-bubbling sort. It introduces a "sentinel" 
- * boolean flag to monitor if any mathematical swaps occurred during the current 
+ * boolean flag to monitor if any swaps occurred during the current 
  * array traversal. If a full pass completes without any swaps, the algorithm 
  * deduces that the array is already completely sorted and terminates early.
  * </p>
  *
- * <h2>Complexity Analysis</h2>
+ * <h3>Complexity Analysis</h3>
  * <ul>
  * <li><strong>Time Complexity (Worst/Average):</strong> <code>O(N&sup2;)</code> - Occurs when the array is in reverse order.</li>
  * <li><strong>Time Complexity (Best):</strong> <code>O(N)</code> - Achieved directly due to the Sentinel flag if the array is already sorted.</li>

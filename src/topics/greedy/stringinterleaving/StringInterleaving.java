@@ -4,15 +4,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>String Interleaving</h1>
+ * <h2>String Interleaving</h2>
  * <p>
  * Checks if string C is formed by an interleaving of strings A and B. 
  * An interleaving maintains the relative order of characters from both original strings.
  * </p>
  *
- * <h2>The Greedy Trap</h2>
+ * <h3>The Greedy Trap</h3>
  * <p>
- * This Greedy algorithm uses two pointers. It works perfectly when the characters of A and B 
+ * This Greedy algorithm uses two pointers. It works when the characters of A and B 
  * are distinct or when there is no ambiguity. However, <strong>it fails if both A and B share 
  * the same current character</strong>, because the greedy choice (always picking A first) 
  * might lead to a dead end, missing a valid interleaving path. 
@@ -43,7 +43,7 @@ public class StringInterleaving {
             return false;
         }
 
-        // Fast-fail: If the total lengths don't match, it's mathematically impossible
+        // Fast-fail: If the total lengths don't match, it's impossible
         if (a.length() + b.length() != c.length()) {
             return false;
         }
@@ -54,7 +54,7 @@ public class StringInterleaving {
         for (int posC = 0; posC < c.length(); posC++) {
             char currentChar = c.charAt(posC);
 
-            // Greedily check string 'a' first (bounds checked natively without try-catch)
+            // Greedily check string 'a' first (with an explicit bounds check)
             if (posA < a.length() && a.charAt(posA) == currentChar) {
                 posA++;
             } 

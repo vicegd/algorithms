@@ -10,10 +10,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * <h1>Validation Suite for DP String Interleaving</h1>
+ * <h2>Validation Suite for DP String Interleaving</h2>
  * <p>
- * Proves that Dynamic Programming flawlessly handles sequential, mixed, 
- * and highly ambiguous strings that break the Greedy algorithm.
+ * Checks that Dynamic Programming handles sequential, mixed, 
+ * and ambiguous strings that break the Greedy algorithm.
  * </p>
  *
  * @author vicegd
@@ -57,7 +57,7 @@ class StringInterleavingTest {
         
         log.trace("Demonstrating DP superiority. Testing ambiguous string: {}", c);
         
-        // DP explores both parallel branches when it encounters 'X', safely finding the valid path.
+        // DP explores both parallel branches when it encounters 'X', and finds the valid path.
         assertTrue(engine.isInterleaved(a, b, c), "DP Algorithm failed to resolve the ambiguous path.");
     }
 }

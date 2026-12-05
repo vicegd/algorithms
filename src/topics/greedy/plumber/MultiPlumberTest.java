@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * <h1>Validation Suite for Multi-Plumber Scheduling</h1>
+ * <h2>Validation Suite for Multi-Plumber Scheduling</h2>
  * <p>
  * Contrasts greedy workload distribution against randomized chaos.
  * </p>
@@ -37,7 +37,7 @@ class MultiPlumberTest {
         log.trace("Total global waiting time (Random): {}", result);
         
         // While random, it will practically always be worse or equal to the optimum (51)
-        assertTrue(result >= 51, "Random assignment somehow beat the mathematical optimum.");
+        assertTrue(result >= 51, "Random assignment somehow beat the optimum.");
     }
 
     @Test
@@ -46,7 +46,7 @@ class MultiPlumberTest {
         int[] tasks = {2, 5, 4, 8, 6, 7, 3}; 
         int numPlumbers = 3;
         
-        // The mathematical optimum calculation:
+        // The optimum:
         // Sorted: 2, 3, 4, 5, 6, 7, 8
         // Plumber 0: [2, 5, 8] -> Cascades: 2 + 7 + 15 = 24
         // Plumber 1: [3, 6]    -> Cascades: 3 + 9 = 12

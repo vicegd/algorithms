@@ -4,17 +4,16 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Maximum Pairwise Product</h1>
+ * <h2>Maximum Pairwise Product (overflow example)</h2>
  * <p>
- * Evaluates the product of two specified integers. This example serves to 
- * demonstrate the critical vulnerability of <strong>Integer Overflow</strong> 
- * in arithmetic synthesis, strictly enforcing the promotion of 32-bit operands 
- * to 64-bit evaluations prior to multiplication.
+ * Multiplies two fixed integers. It shows <strong>integer overflow</strong>: the
+ * product of two <code>int</code> values is computed in 32 bits, so 100,000 &times;
+ * 1,000,000 does not fit and the result is wrong. {@link MaxPairWiseProduct2} fixes it.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(1)</code> - The calculation executes natively in constant time.</li>
- * <li><strong>Space Complexity:</strong> <code>O(1)</code> - Operates using strictly constant memory.</li>
+ * <li><strong>Time Complexity:</strong> <code>O(1)</code> - A single multiplication.</li>
+ * <li><strong>Space Complexity:</strong> <code>O(1)</code> - Constant memory.</li>
  * </ul>
  *
  * @author vicegd
@@ -26,8 +25,7 @@ public class MaxPairWiseProduct {
     private final int operandB;
     
     /**
-     * Initializes the computational context with hardcoded large integers 
-     * designed to trigger a 32-bit arithmetic overflow if not handled correctly.
+     * Uses two fixed values whose product does not fit in an <code>int</code>.
      */
     public MaxPairWiseProduct() {
         this.operandA = 100_000;
@@ -35,9 +33,9 @@ public class MaxPairWiseProduct {
     }
     
     /**
-     * Computes the mathematical product of the predefined integers.
+     * Multiplies the two values using <code>int</code> arithmetic.
      *
-     * @return The mathematical product safely evaluated as an integer.
+     * @return The product, which overflows and is therefore wrong.
      */
     public int compute() {
         int result = operandA * operandB;

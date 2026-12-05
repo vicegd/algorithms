@@ -10,10 +10,10 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Fractional Knapsack</h1>
+ * <h2>Validation Suite for Fractional Knapsack</h2>
  * <p>
  * Ensures the Greedy algorithm correctly calculates ratios, sorts them, 
- * and mathematically fractures the final item to perfectly fill the capacity.
+ * and takes a fraction of the last item to fill the capacity exactly.
  * </p>
  *
  * @author vicegd
@@ -29,7 +29,7 @@ class FractionalKnapsackTest {
     }
 
     @Test
-    @DisplayName("Should mathematically optimize fractional distribution (Case 1)")
+    @DisplayName("Should find the optimal fractional selection (Case 1)")
     void shouldFindOptimalFractionalDistribution() {
         int[] weights = {10, 20, 30, 40, 50};
         int[] values = {20, 30, 66, 40, 60};
@@ -61,6 +61,6 @@ class FractionalKnapsackTest {
         }
         
         log.trace("Final Optimized Knapsack -> Weight: {}/{} | Value: {}", totalWeight, maxWeight, totalValue);
-        assertEquals(164.0f, totalValue, 0.001f, "Total extracted value does not match the mathematical maximum.");
+        assertEquals(164.0f, totalValue, 0.001f, "Total extracted value does not match the maximum.");
     }
 }

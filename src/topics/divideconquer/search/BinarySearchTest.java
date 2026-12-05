@@ -7,10 +7,10 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Binary Search</h1>
+ * <h2>Validation Suite for Binary Search</h2>
  * <p>
  * Ensures correct target location across both Iterative and Recursive 
- * paradigms. Requires a strictly sorted array to function correctly.
+ * paradigms. Requires a sorted array.
  * </p>
  *
  * @author vicegd
@@ -27,7 +27,7 @@ class BinarySearchTest {
     @Test
     @DisplayName("Iterative: Should find existing element in sorted array")
     void shouldFindElementIteratively() {
-        // CRITICAL FIX: The array must be explicitly sorted for Binary Search to work mathematically.
+        // The array must be explicitly sorted for Binary Search to work.
         int[] v = {1, 2, 3, 6, 9, 10, 89, 109};
         int target = 109;
         

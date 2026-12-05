@@ -3,15 +3,15 @@ package topics.parallel.square;
 import java.util.concurrent.RecursiveAction;
 
 /**
- * <h1>Parallel Array Squaring (Fork/Join)</h1>
+ * <h2>Parallel Array Squaring (Fork/Join)</h2>
  * <p>
  * Implements a parallel divide-and-conquer strategy using {@link RecursiveAction} 
  * to compute the square of each integer in a shared array in-place.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(N)</code> - Total work remains linear, but runtime is reduced structurally by a factor proportional to the active hardware core count.</li>
- * <li><strong>Space Complexity:</strong> <code>O(log N)</code> - Stack depth of the thread pool corresponds directly to the binary decomposition height.</li>
+ * <li><strong>Time Complexity:</strong> <code>O(N)</code> total work. Ideally, on <i>P</i> cores the time is close to <code>O(N/P)</code>.</li>
+ * <li><strong>Space Complexity:</strong> <code>O(log N)</code> - The depth of the recursion that splits the array in halves.</li>
  * </ul>
  *
  * @author vicegd

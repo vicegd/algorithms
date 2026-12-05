@@ -1,13 +1,13 @@
 package topics.dynamic.floyd;
 
 /**
- * <h1>Floyd-Warshall (All-Pairs Shortest Path)</h1>
+ * <h2>Floyd-Warshall (All-Pairs Shortest Path)</h2>
  * <p>
  * Computes the shortest paths between all pairs of nodes in a directed graph 
  * using Dynamic Programming.
  * </p>
  *
- * <h2>Relaxation Process</h2>
+ * <h3>Relaxation Process</h3>
  * <p>
  * The algorithm performs <code>n</code> iterations. In each iteration <code>k</code>, 
  * it checks for every pair <code>(i, j)</code> if passing through node <code>k</code> 

@@ -4,18 +4,16 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Maximum Pairwise Product (64-bit Resolution)</h1>
+ * <h2>Maximum Pairwise Product (64-bit arithmetic)</h2>
  * <p>
- * Evaluates the product of two specified integers. This iteration permanently 
- * resolves the <strong>Integer Overflow</strong> vulnerability by natively defining 
- * the fundamental operands within a 64-bit (<code>long</code>) memory space. 
- * This architectural choice guarantees safe arithmetic scaling without requiring 
- * inline mathematical casting during execution.
+ * Multiplies two fixed integers. Unlike {@link MaxPairWiseProduct}, the operands
+ * are <code>long</code> (64 bits), so the product does not overflow and no cast
+ * is needed.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(1)</code> - The calculation executes natively in constant time.</li>
- * <li><strong>Space Complexity:</strong> <code>O(1)</code> - Operates using strictly constant memory.</li>
+ * <li><strong>Time Complexity:</strong> <code>O(1)</code> - A single multiplication.</li>
+ * <li><strong>Space Complexity:</strong> <code>O(1)</code> - Constant memory.</li>
  * </ul>
  *
  * @author vicegd
@@ -27,8 +25,7 @@ public class MaxPairWiseProduct2 {
     private final long operandB;
     
     /**
-     * Initializes the computational context with predefined large integers 
-     * stored securely within 64-bit architectural bounds.
+     * Uses the same two values as {@link MaxPairWiseProduct}, stored as <code>long</code>.
      */
     public MaxPairWiseProduct2() {
         this.operandA = 100_000L;
@@ -36,14 +33,13 @@ public class MaxPairWiseProduct2 {
     }
     
     /**
-     * Computes the mathematical product of the natively safe 64-bit integers.
+     * Multiplies the two values using <code>long</code> arithmetic.
      * <p>
-     * <strong>Architectural Note:</strong> Maximum 32-bit integer limit is 2,147,483,647.
-     * By utilizing 64-bit space (maximum limit 9,223,372,036,854,775,807), the 
-     * expected result of 100,000,000,000 is safely accommodated.
+     * <strong>Note:</strong> the largest <code>int</code> is 2,147,483,647, while the largest
+     * <code>long</code> is 9,223,372,036,854,775,807, so the result 100,000,000,000 fits.
      * </p>
      *
-     * @return The exact mathematical product.
+     * @return The exact product.
      */
     public long compute() {
         long result = operandA * operandB;

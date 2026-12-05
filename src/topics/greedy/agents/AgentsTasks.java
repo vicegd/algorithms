@@ -4,11 +4,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Agent-Task Assignment</h1>
+ * <h2>Agent-Task Assignment</h2>
  * <p>
- * Evaluates an <code>N &times; N</code> matrix of deployment costs to assign N tasks to N unique agents.
- * This class contrasts two structural Greedy approaches (Row-Minima vs. Column-Minima) 
- * to demonstrate that localized voracious choices do not guarantee a globally optimal configuration.
+ * Assigns N tasks to N agents, one task per agent, using an <code>N &times; N</code> cost matrix.
+ * The class compares two greedy approaches (row minima vs. column minima) to show
+ * that locally greedy choices do not guarantee a globally optimal assignment.
  * </p>
  *
  * @author vicegd
@@ -42,7 +42,7 @@ public class AgentsTasks {
     }
 
     /**
-     * <h2>Strategy 1: Row-Minima (Agent-Driven)</h2>
+     * <h4>Strategy 1: Row-Minima (Agent-Driven)</h4>
      * <p>
      * Iterates through agents (rows) sequentially, assigning each agent to their 
      * cheapest available task (column) that hasn't been claimed yet.
@@ -75,7 +75,7 @@ public class AgentsTasks {
     }
 
     /**
-     * <h2>Strategy 2: Column-Minima (Task-Driven)</h2>
+     * <h4>Strategy 2: Column-Minima (Task-Driven)</h4>
      * <p>
      * Iterates through tasks (columns) sequentially, assigning each task to the 
      * cheapest available agent (row) that hasn't been claimed yet.

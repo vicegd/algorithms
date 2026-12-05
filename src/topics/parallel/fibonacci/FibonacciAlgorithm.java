@@ -1,16 +1,16 @@
 package topics.parallel.fibonacci;
 
 /**
- * <h1>Naive Recursive Fibonacci</h1>
+ * <h2>Naive Recursive Fibonacci</h2>
  * <p>
- * Calculates the Fibonacci sequence using a purely mathematical, highly 
- * inefficient recursive approach. This implementation deliberately ignores 
- * optimizations like memoization to demonstrate exponential time complexity. 
- * It serves as a baseline to highlight the necessity of parallel computing strategies.
+ * Computes Fibonacci numbers with the plain recursive approach, deliberately
+ * without optimizations such as memoization. It is the sequential baseline for the
+ * Fork/Join version ({@link FibonacciTask}). Note that parallelism divides the time
+ * by (at most) the number of cores, but it does not change the exponential growth.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(2^N)</code> - Exponential growth. Every calculation branches into two identical sub-trees, causing massive redundant processing.</li>
+ * <li><strong>Time Complexity:</strong> Exponential, <code>O(&phi;<sup>N</sup>)</code> with &phi; &asymp; 1.618 (and therefore <code>O(2<sup>N</sup>)</code>). Every call branches into the subproblems N-1 and N-2, which overlap, so the same values are computed many times.</li>
  * <li><strong>Space Complexity:</strong> <code>O(N)</code> - Linear memory required for the deep recursive stack frames.</li>
  * </ul>
  *
@@ -22,7 +22,7 @@ public class FibonacciAlgorithm {
     /**
      * Initializes the algorithm with the target sequence index.
      *
-     * @param targetIndex The mathematical index (N) to compute.
+     * @param targetIndex The index n of the Fibonacci number to compute.
      */
     public FibonacciAlgorithm(int targetIndex) {
         this.targetIndex = targetIndex;
@@ -38,7 +38,7 @@ public class FibonacciAlgorithm {
     }
 
     /**
-     * Internal mathematical recursion.
+     * Recursive helper.
      */
     private long calculateFibonacci(int current) {
         if (current <= 1) {

@@ -3,19 +3,18 @@ package topics.foundation.structures;
 import java.util.HashSet;
 
 /**
- * <h1>HashSet Demonstration</h1>
+ * <h2>HashSet Demonstration</h2>
  * <p>
  * Demonstrates fundamental operations on a <code>HashSet</code>, including 
  * element addition, structural removal, and presence verification.
  * </p>
  * <p>
- * A <code>HashSet</code> is backed by a hash table structure. It enforces mathematical 
- * set properties by preventing duplicate entries and makes no mathematical or 
- * structural guarantees regarding the iteration order of its elements.
+ * A <code>HashSet</code> is backed by a hash table structure. It behaves as a set (it does not allow duplicates) and makes no
+ * guarantees about the iteration order of its elements.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(1)</code> amortized average time for <code>add</code>, <code>remove</code>, and <code>contains</code> operations, assuming a uniform hash distribution function. In the theoretical worst-case scenario (severe hash collisions), this can degrade to <code>O(N)</code>.</li>
+ * <li><strong>Time Complexity:</strong> <code>O(1)</code> amortized average time for <code>add</code>, <code>remove</code>, and <code>contains</code> operations, assuming a uniform hash distribution function. In the theoretical worst-case scenario (many hash collisions), this can degrade to <code>O(N)</code>.</li>
  * <li><strong>Space Complexity:</strong> <code>O(N)</code> required to store the elements and the underlying bucket arrays.</li>
  * </ul>
  *
@@ -38,7 +37,7 @@ public class HashSetExample {
         collection.add("C");
         collection.add("D");
         
-        // Set Property Demonstration: Attempting to add a duplicate is safely rejected
+        // Set Property Demonstration: Adding a duplicate is rejected
         boolean isDuplicateAdded = collection.add("B");
         System.out.println("Was duplicate 'B' added? " + isDuplicateAdded);
         

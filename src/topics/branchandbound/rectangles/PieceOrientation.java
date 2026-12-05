@@ -1,7 +1,7 @@
 package topics.branchandbound.rectangles;
 
 /**
- * <h1>Piece Orientation</h1>
+ * <h2>Piece Orientation</h2>
  * <p>
  * Defines the permissible geometric alignments for placing a rectangular 
  * {@link Piece} onto the algorithmic execution board.
@@ -12,12 +12,12 @@ package topics.branchandbound.rectangles;
  * </p>
  * <ul>
  * <li><strong>HORIZONTAL:</strong> The piece maintains its native dimensions, extending <i>x</i> units across columns and <i>y</i> units down rows.</li>
- * <li><strong>VERTICAL:</strong> The piece's dimensions are mathematically transposed, extending <i>y</i> units across columns and <i>x</i> units down rows.</li>
+ * <li><strong>VERTICAL:</strong> The piece's dimensions are swapped, extending <i>y</i> units across columns and <i>x</i> units down rows.</li>
  * </ul>
  *
  * @author vicegd
  * @see Piece
- * @see Game
+ * @see BoardState
  */
 enum PieceOrientation {
     /** Represents the default structural alignment. */

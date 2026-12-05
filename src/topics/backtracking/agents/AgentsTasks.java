@@ -4,16 +4,16 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Agent-Task Assignment</h1>
+ * <h2>Agent-Task Assignment</h2>
  * <p>
  * Evaluates an <code>N x N</code> matrix of deployment costs to assign N tasks to N unique agents.
  * Unlike Greedy approaches, this Backtracking algorithm systematically explores 
- * <strong>every single valid permutation</strong> of assignments to guarantee the absolute 
+ * <strong>every single valid permutation</strong> of assignments to guarantee the 
  * global minimum cost.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> O(N!) - Explores all factorial permutations (Pure Force).</li>
+ * <li><strong>Time Complexity:</strong> O(N!) - Explores every permutation (brute force).</li>
  * <li><strong>Space Complexity:</strong> O(N) - Bounded by the recursion call stack depth.</li>
  * </ul>
  *
@@ -25,7 +25,7 @@ public class AgentsTasks {
     private final int[][] costs;
     private final int n;
     
-    // State tracking variables for the absolute best path found
+    // State tracking variables for the best path found
     private int[] bestSolution;
     private int minCost;
 
@@ -67,7 +67,7 @@ public class AgentsTasks {
         backtrack(0, currentSolution, taskAssigned);
         
         if (log.isTraceEnabled()) {
-            log.trace("Exploration Finished. Absolute Minimum Cost: {}", minCost);
+            log.trace("Exploration Finished. Minimum cost: {}", minCost);
         }
         return bestSolution;
     }

@@ -8,9 +8,9 @@ import topics.sorting.utils.SortingAlgorithm;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 /**
- * <h1>Validation Suite for Bubble Sort</h1>
+ * <h2>Validation Suite for Bubble Sort</h2>
  * <p>
- * Verifies the mathematical correctness and in-place stability of the 
+ * Verifies the correctness and in-place stability of the 
  * Bubble Sort implementation across different array configurations.
  * </p>
  *
@@ -34,7 +34,7 @@ class BubbleTest {
 
         sorting.sort(elements);
 
-        // assertArrayEquals natively checks length and element-by-element equality, 
+        // assertArrayEquals checks length and element-by-element equality, 
         // replacing the need for manual for-loops in test code.
         assertArrayEquals(expected, elements, "The sequence failed to sort correctly.");
     }

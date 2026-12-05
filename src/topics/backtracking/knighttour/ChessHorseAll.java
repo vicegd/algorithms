@@ -4,13 +4,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Knight's Tour (All Solutions)</h1>
+ * <h2>Knight's Tour (All Solutions)</h2>
  * <p>
  * This class calculates all possible paths (both open and closed) that a Knight can take
  * to visit every square on an <i>N &times; N</i> chessboard exactly once. It employs a
- * <strong>Backtracking</strong> algorithm to explore the state space tree systemically.
+ * <strong>Backtracking</strong> algorithm to explore the state space tree systematically.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
  * <li><strong>Time Complexity:</strong> <code>O(8<sup>N&sup2;</sup>)</code> - In the worst-case scenario, the algorithm explores 8 branching possibilities at each of the N&sup2; depth levels.</li>
  * <li><strong>Space Complexity:</strong> <code>O(N&sup2;)</code> - Required for storing the board matrix and the maximum depth of the JVM call stack.</li>
@@ -22,7 +22,7 @@ public class ChessHorseAll {
     private static final Logger log = LoggerFactory.getLogger(ChessHorseAll.class);
     
     /**
-     * Represents a 2D mathematical displacement vector for a knight's move.
+     * Represents a 2D displacement for a knight's move.
      * @param dx The displacement along the x-axis.
      * @param dy The displacement along the y-axis.
      */

@@ -4,16 +4,16 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Cheaper Travel on the River</h1>
+ * <h2>Cheaper Travel on the River</h2>
  * <p>
  * A classic routing problem. Given a river with <code>N</code> docks, you can only 
  * travel downstream (from dock <code>i</code> to dock <code>j</code> where <code>i &lt; j</code>).
  * You are provided with a tariff matrix indicating the direct cost between any two docks.
- * The goal is to find the absolute minimum cost to travel between all possible pairs of docks, 
+ * The goal is to find the minimum cost to travel between all possible pairs of docks, 
  * as sometimes taking a sequence of shorter boat trips is cheaper than one long direct trip.
  * </p>
  *
- * <h2>Algorithm Strategy</h2>
+ * <h3>Algorithm Strategy</h3>
  * <p>
  * This is a specialized shortest-path Dynamic Programming approach for a Directed Acyclic Graph (DAG).
  * We build the optimal cost matrix <code>C</code> by iterating backwards.
@@ -24,7 +24,7 @@ import org.slf4j.LoggerFactory;
  * <li>Stopping at an intermediate dock <code>k</code>: <code>Cost[i][k] + Cost[k][j]</code></li>
  * </ul>
  *
- * <h2>Complexity Analysis</h2>
+ * <h3>Complexity Analysis</h3>
  * <ul>
  * <li><strong>Time Complexity:</strong> <code>O(N&sup3;)</code> - Three nested loops to evaluate all start points, end points, and intermediate stops.</li>
  * <li><strong>Space Complexity:</strong> <code>O(N&sup2;)</code> - To store the resulting minimum cost matrix.</li>

@@ -2,7 +2,7 @@
 package topics.sorting.utils;
 
 /**
- * <h1>Sorting Algorithm Contract</h1>
+ * <h2>Sorting Algorithm Contract</h2>
  * <p>
  * Defines the standard API for all sorting algorithms in the repository.
  * </p>

@@ -11,16 +11,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Maximum Pairwise Product (Brute-Force File Evaluation)</h1>
+ * <h2>Maximum Pairwise Product (brute force)</h2>
  * <p>
- * Evaluates the maximum pairwise product from a dataset of integers loaded 
- * dynamically from an external text file. This specific implementation utilizes 
- * a <strong>Naive Combinatorial Approach</strong> to evaluate all possible pairs.
+ * Computes the maximum pairwise product of a list of integers read from a text
+ * file, using <strong>brute force</strong>: it tries every pair.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(N&sup2;)</code> - The nested loop structure forces the algorithm to multiply every element against every other element. As the dataset scales, the total number of operations grows quadratically, demonstrating a severe performance bottleneck.</li>
- * <li><strong>Space Complexity:</strong> <code>O(N)</code> - Requires linear memory allocation to store the entire dataset within a dynamic list structure during execution.</li>
+ * <li><strong>Time Complexity:</strong> <code>O(N&sup2;)</code> - The two nested loops multiply every element by every other element, so the number of operations grows quadratically with the size of the input.</li>
+ * <li><strong>Space Complexity:</strong> <code>O(N)</code> - The whole dataset is stored in a list.</li>
  * </ul>
  *
  * @author vicegd
@@ -30,8 +29,7 @@ public class MaxPairWiseProduct3 {
     private final List<Integer> numbers = new ArrayList<>();
     
     /**
-     * Initializes the computational context by reading a single-line dataset of 
-     * space-separated integers from the filesystem into memory.
+     * Reads the dataset (one line of integers separated by spaces) from the text file.
      */
     public MaxPairWiseProduct3() {
         Path path = Paths.get("src/topics/foundation/maxpairwise/MaxPairWiseProductRandomNumbers.txt");
@@ -44,26 +42,25 @@ public class MaxPairWiseProduct3 {
                 }
             }
         } catch (IOException e) {
-            log.error("Failed to load the random numbers dataset. Verify the file path and permissions.", e);
+            log.error("Could not read the dataset. Check the file path and permissions.", e);
         }
     }
     
     /**
-     * Computes the mathematical product iteratively by comparing every unique pair.
+     * Computes the maximum product by trying every pair of different positions.
      * <p>
-     * <strong>Architectural Note:</strong> A strict 64-bit cast is applied during the 
-     * multiplication step <code>(long)</code> to prevent intermediate 32-bit arithmetic 
-     * overflow prior to assignment.
+     * <strong>Note:</strong> one operand is cast to <code>long</code> before multiplying,
+     * so the product is computed in 64 bits and does not overflow.
      * </p>
      *
-     * @return The highest mathematical pairwise product found in the dataset.
+     * @return The maximum pairwise product of the dataset.
      */
     public long compute() {
         long maxProduct = 0;
         
         for (int i = 0; i < numbers.size(); i++) {
             for (int j = 0; j < numbers.size(); j++) {
-                // Ensure we do not multiply the exact same index entry against itself
+                // Do not multiply an element by itself
                 if (i != j) {
                     // Explicit cast to long prevents 32-bit overflow during multiplication
                     long result = (long) numbers.get(i) * numbers.get(j);

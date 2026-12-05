@@ -9,9 +9,9 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Backtracking Agent Assignment</h1>
+ * <h2>Validation Suite for Backtracking Agent Assignment</h2>
  * <p>
- * Proves that Backtracking exhaustively finds the true mathematical optimum 
+ * Proves that Backtracking exhaustively finds the true optimum 
  * that Greedy heuristics missed.
  * </p>
  *
@@ -27,16 +27,16 @@ class AgentsTasksTest {
     }
 
     @Test
-    @DisplayName("Should find the absolute minimum cost guaranteed via exhaustive search")
+    @DisplayName("Should find the minimum cost guaranteed via exhaustive search")
     void shouldFindGlobalOptimum() {
-        // A controlled matrix where the absolute optimum is clear
+        // A controlled matrix where the optimum is clear
         int[][] costs = {
             {10, 9, 5},
             {2, 3, 4},
             {8, 7, 6}
         };
         
-        // The absolute optimum is:
+        // The optimum is:
         // Agent 0 -> Task 2 (Cost 5)
         // Agent 1 -> Task 0 (Cost 2)
         // Agent 2 -> Task 1 (Cost 7)

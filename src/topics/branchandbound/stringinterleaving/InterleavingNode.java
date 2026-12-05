@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import topics.branchandbound.utils.Node;
 
 /**
- * <h1>State Node for String Interleaving</h1>
+ * <h2>State Node for String Interleaving</h2>
  * <p>
  * Represents a single point in the state space tree. Since we are using a Priority Queue 
  * (Heap) in Branch and Bound, each node must be an immutable snapshot of the current 

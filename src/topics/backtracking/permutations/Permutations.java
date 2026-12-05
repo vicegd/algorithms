@@ -5,14 +5,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Permutations Generation</h1>
+ * <h2>Permutations Generation</h2>
  * <p>
  * This class exhaustively generates all possible permutations of an ordered 
- * mathematical set containing <i>N</i> distinct integer elements. It employs a 
+ * set containing <i>N</i> distinct integer elements. It employs a 
  * <strong>Backtracking</strong> paradigm to construct valid sequences dynamically.
  * </p>
  *
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
  * <li><strong>Time Complexity:</strong> <code>O(N!)</code> - Generating all permutations of N elements requires factorial time, as the algorithm explores every unique arrangement across the state space tree.</li>
  * <li><strong>Space Complexity:</strong> <code>O(N)</code> - Requires linear space to store the domain vector, the boolean tracking array, the partial solution vector, and the activation records on the JVM stack.</li>

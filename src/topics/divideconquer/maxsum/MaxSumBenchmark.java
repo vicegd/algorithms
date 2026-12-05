@@ -3,16 +3,16 @@ package topics.divideconquer.maxsum;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * <h1>Empirical Runtime Analysis for Maximum Subarray Sum</h1>
+ * <h2>Empirical Runtime Analysis for Maximum Subarray Sum</h2>
  * <p>
- * This benchmarking utility demonstrates the dramatic performance differences 
+ * This benchmarking utility shows the performance differences 
  * between algorithmic complexities: Cubic O(N&sup3;), Quadratic O(N&sup2;), 
  * and Linearithmic O(N log N).
  * </p>
  *
- * <h2>Educational Note</h2>
+ * <h3>Educational Note</h3>
  * <p>
- * The execution loop is strictly capped at N = 4096. 
+ * The execution loop stops at N = 4096. 
  * If allowed to scale indefinitely, the O(N&sup3;) algorithm would cause 
  * the CPU to hang for hours due to combinatorial explosion.
  * </p>
@@ -33,7 +33,7 @@ public class MaxSumBenchmark {
         for (int n = 10; n <= 4096; n *= 2) {
             int[] v = new int[n];
             
-            // Populate with both positive and negative values (crucial for this specific problem)
+            // Use positive and negative values (needed for this problem)
             for (int i = 0; i < n; i++) {
                 v[i] = ThreadLocalRandom.current().nextInt(-1000, 1000);
             }

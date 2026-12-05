@@ -1,7 +1,7 @@
 package topics.backtracking.tsp;
 
 /**
- * <h1>Traveling Salesman</h1>
+ * <h2>Traveling Salesman</h2>
  * <p>
  * Extends HamiltonianAll to find the <b>global minimum cost</b> cycle.
  * Unlike the base class, it stores {@code bestCost} and updates it whenever a 

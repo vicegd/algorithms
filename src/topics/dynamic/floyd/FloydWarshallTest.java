@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Floyd-Warshall</h1>
+ * <h2>Validation Suite for Floyd-Warshall</h2>
  * <p>
  * Validates the correctness of the minimum cost calculation and path reconstruction.
  * </p>

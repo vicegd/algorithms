@@ -5,16 +5,16 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Fractional Knapsack</h1>
+ * <h2>Fractional Knapsack</h2>
  * <p>
  * Evaluates a set of items, each with a specific weight and value, to determine 
  * the combination that maximizes the total value within a knapsack's weight limit.
- * <strong>Crucially, items can be broken into fractions</strong> if they don't fit entirely.
+ * <strong>Items can be split into fractions</strong> if they don't fit entirely.
  * </p>
  *
- * <h2>The Greedy Choice</h2>
+ * <h3>The Greedy Choice</h3>
  * <p>
- * Because items can be fractionalized, the mathematically optimal strategy is to:
+ * Because items can be fractionalized, the optimal strategy is to:
  * </p>
  * <ol>
  * <li>Calculate the Value-to-Weight ratio for each item.</li>
@@ -40,8 +40,8 @@ public class FractionalKnapsack {
      * Calculates the optimal fractional distribution of items to maximize value.
      *
      * @param maxWeight The maximum weight capacity of the knapsack.
-     * @param weights   The absolute weight of each item.
-     * @param values    The absolute value of each item.
+     * @param weights   The weight of each item.
+     * @param values    The value of each item.
      * @return A float array representing the fraction taken of each item (0.0 to 1.0).
      */
     public float[] fillKnapsack(int maxWeight, int[] weights, int[] values) {

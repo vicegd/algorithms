@@ -8,7 +8,7 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Shortest Path (Un-pruned)</h1>
+ * <h2>Validation Suite for Shortest Path (Un-pruned)</h2>
  * <p>
  * Validates that the exhaustive search correctly identifies the shortest path 
  * by evaluating all possible valid simple paths to the target.
@@ -19,7 +19,7 @@ class PathBestTest {
     private static final Logger log = LoggerFactory.getLogger(PathBestTest.class);
 
     @Test
-    @DisplayName("Should find the absolute shortest path by exploring the entire state space")
+    @DisplayName("Should find the shortest path by exploring the entire state space")
     void testPathBest() {    
         int n = 4;
         int[][] weights = {

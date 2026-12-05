@@ -3,24 +3,24 @@ package topics.sorting.mergesort;
 import topics.sorting.utils.SortingAlgorithm;
 
 /**
- * <h1>Mergesort</h1>
+ * <h2>Mergesort</h2>
  * <p>
  * A classic divide-and-conquer algorithm. It works by recursively breaking down 
- * an array into two halves un  til each sub-array consists of a single element, 
- * and then merging those sub-arrays back together in a strictly sorted order.
+ * an array into two halves until each sub-array consists of a single element, 
+ * and then merging those sub-arrays back together in sorted order.
  * </p>
  *
- * <h2>Algorithm Steps</h2>
+ * <h3>Algorithm Steps</h3>
  * <ol>
  * <li><strong>Divide:</strong> Find the midpoint of the array to divide it into two halves.</li>
  * <li><strong>Conquer:</strong> Recursively call Mergesort for the left and right halves.</li>
  * <li><strong>Combine (Merge):</strong> Merge the two sorted halves into a single sorted sequence using an auxiliary array.</li>
  * </ol>
  *
- * <h2>Complexity Analysis</h2>
+ * <h3>Complexity Analysis</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(N log N)</code> strictly in all cases (Best, Average, Worst).</li>
- * <li><strong>Space Complexity:</strong> <code>O(N)</code> - Requires an auxiliary array of the same size as the input to merge elements securely.</li>
+ * <li><strong>Time Complexity:</strong> <code>O(N log N)</code> in all cases (Best, Average, Worst).</li>
+ * <li><strong>Space Complexity:</strong> <code>O(N)</code> - Requires an auxiliary array of the same size as the input to merge the elements.</li>
  * <li><strong>Stability:</strong> Yes - Maintains the relative order of equal elements during the merge phase.</li>
  * </ul>
  *
@@ -35,8 +35,8 @@ public class Mergesort implements SortingAlgorithm {
             return;
         }
 
-        // Memory Optimization: Allocate a SINGLE auxiliary array once, rather than 
-        // allocating thousands of small arrays during every recursive merge step.
+        // A single auxiliary array is allocated once, instead of a new array
+        // in every merge step.
         int[] auxiliarySpace = new int[elements.length];
         
         mergeSortRecursive(elements, auxiliarySpace, 0, elements.length - 1);
@@ -47,7 +47,7 @@ public class Mergesort implements SortingAlgorithm {
      */
     private void mergeSortRecursive(int[] elements, int[] aux, int left, int right) {
         if (left < right) {
-            // Prevents potential integer overflow mathematically
+            // Computed this way to avoid integer overflow
             int center = left + (right - left) / 2;
             
             // Sort left and right halves
@@ -60,7 +60,7 @@ public class Mergesort implements SortingAlgorithm {
     }
 
     /**
-     * Combines two sorted sub-arrays into a single strictly sorted segment.
+     * Combines two sorted sub-arrays into a single sorted segment.
      * Operates in O(N) time for the size of the segment.
      *
      * @param elements The primary array being sorted.

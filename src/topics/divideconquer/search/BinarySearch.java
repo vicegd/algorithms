@@ -1,23 +1,23 @@
 package topics.divideconquer.search;
 
 /**
- * <h1>Binary Search</h1>
+ * <h2>Binary Search</h2>
  * <p>
  * A classic Divide and Conquer algorithm used to find the position of a target 
- * value within a <strong>strictly sorted array</strong>. It operates by repeatedly 
+ * value within a <strong>sorted array</strong>. It operates by repeatedly 
  * dividing the search interval in half.
  * </p>
  *
- * <h2>Algorithm Steps</h2>
+ * <h3>Algorithm Steps</h3>
  * <ol>
- * <li>Begin with the mid-point of the whole array as a search key.</li>
- * <li>If the value of the search key is equal to the item, return the index.</li>
- * <li>If the value of the search key is less than the item in the middle of the interval, narrow the interval to the lower half.</li>
- * <li>Otherwise, narrow it to the upper half.</li>
- * <li>Repeatedly check until the value is found or the interval is empty.</li>
+ * <li>Compare the target value with the element in the middle of the interval (initially, the whole array).</li>
+ * <li>If they are equal, return its index.</li>
+ * <li>If the target value is smaller, continue with the lower half.</li>
+ * <li>Otherwise, continue with the upper half.</li>
+ * <li>Repeat until the value is found or the interval is empty.</li>
  * </ol>
  *
- * <h2>Complexity Analysis</h2>
+ * <h3>Complexity Analysis</h3>
  * <ul>
  * <li><strong>Time Complexity:</strong> <code>O(log N)</code> in the worst/average case. <code>O(1)</code> in the best case (found at the first midpoint).</li>
  * <li><strong>Space Complexity (Iterative):</strong> <code>O(1)</code> - Requires only a few pointers.</li>
@@ -30,9 +30,9 @@ public class BinarySearch {
 
     /**
      * Iterative implementation of Binary Search.
-     * Highly recommended over the recursive version due to O(1) space complexity.
+     * Preferable to the recursive version due to O(1) space complexity.
      *
-     * @param v The strictly sorted array to search in (ascending order).
+     * @param v The array to search in, sorted in ascending order.
      * @param x The target value to locate.
      * @return The index of the target value, or Integer.MIN_VALUE if not found.
      */
@@ -60,10 +60,10 @@ public class BinarySearch {
 
     /**
      * Recursive implementation of Binary Search.
-     * Demonstrates the Divide and Conquer paradigm elegantly, though it incurs 
+     * Shows the Divide and Conquer scheme clearly, though it incurs 
      * O(log N) auxiliary space penalty due to the call stack.
      *
-     * @param v The strictly sorted array to search in (ascending order).
+     * @param v The array to search in, sorted in ascending order.
      * @param x The target value to locate.
      * @return The index of the target value, or Integer.MIN_VALUE if not found.
      */

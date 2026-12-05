@@ -9,10 +9,10 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Single-Plumber Scheduling</h1>
+ * <h2>Validation Suite for Single-Plumber Scheduling</h2>
  * <p>
  * Demonstrates how execution order impacts cumulative waiting times, proving 
- * that the Shortest Processing Time (SPT) strategy yields the mathematical minimum.
+ * that the Shortest Processing Time (SPT) strategy gives the minimum.
  * </p>
  *
  * @author vicegd
@@ -37,7 +37,7 @@ class PlumberTest {
     }
 
     @Test
-    @DisplayName("Should calculate the theoretical optimum natively using greedy sorting")
+    @DisplayName("Should compute the optimum by sorting greedily")
     void shouldCalculateOptimalWaitingTimeDirectly() {
         int[] tasks = {2, 5, 4, 8, 6, 7, 3}; // Random array
         Plumber plumber = new Plumber(tasks);

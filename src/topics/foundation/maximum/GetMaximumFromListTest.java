@@ -9,11 +9,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 /**
- * <h1>Validation Suite for Maximum Value Extraction</h1>
+ * <h2>Validation Suite for Maximum Value Extraction</h2>
  * <p>
  * Validates the arithmetic accuracy of the linear search algorithm against 
  * predefined arrays to ensure boundary conditions and maximum constraints 
- * are strictly honored.
+ * are respected.
  * </p>
  *
  * @author vicegd
@@ -47,8 +47,8 @@ class GetMaximumFromListTest {
     }
 
     /**
-     * <p><strong>Scenario:</strong> Verifying the algorithm avoids mathematically incorrect extractions.</p>
-     * <p><strong>Expected Outcome:</strong> The calculated maximum strictly rejects a falsely presumed maximum of 1.</p>
+     * <p><strong>Scenario:</strong> Verifying the algorithm avoids incorrect extractions.</p>
+     * <p><strong>Expected Outcome:</strong> The computed maximum is not 1.</p>
      */
     @Test
     void shouldRejectIncorrectMaximumValues() {
@@ -57,6 +57,6 @@ class GetMaximumFromListTest {
         int result = calculator.max(numbers);
         
         assertNotEquals(1, result, 
-            "The algorithmic extraction must mathematically reject an incorrect maximum such as 1.");
+            "The maximum must not be an incorrect maximum such as 1.");
     }
 }

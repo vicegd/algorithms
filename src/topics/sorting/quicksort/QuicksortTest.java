@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 /**
- * <h1>Validation Suite for Quicksort</h1>
+ * <h2>Validation Suite for Quicksort</h2>
  * <p>
  * Verifies the recursive partitioning and pivot placement logic of 
  * the Quicksort algorithm using JUnit 5.

@@ -25,7 +25,7 @@ class CyclesAllTest {
 
         log.debug("Total simple cycles found: {}", cycles.getNumberSolutions());
         
-        // Validation against the known mathematical result for this specific topology
+        // Validation against the known result for this specific topology
         assertEquals(1956, cycles.getNumberSolutions());
     }
 

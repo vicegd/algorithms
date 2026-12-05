@@ -3,14 +3,14 @@ package topics.foundation.structures;
 import java.util.LinkedList;
 
 /**
- * <h1>LinkedList Demonstration</h1>
+ * <h2>LinkedList Demonstration</h2>
  * <p>
  * Demonstrates fundamental structural operations on a <code>LinkedList</code>, 
- * which operates natively as a doubly-linked list. This architecture allows for 
- * highly efficient insertions and removals at both the extreme head and tail of 
+ * which is a doubly-linked list. This architecture allows for 
+ * efficient insertions and removals at both the extreme head and tail of 
  * the collection.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
  * <li><strong>Time Complexity:</strong> 
  * <ul>

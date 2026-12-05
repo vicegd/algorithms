@@ -8,7 +8,7 @@ import topics.sorting.utils.SortingAlgorithm;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 /**
- * <h1>Validation Suite for Optimized Bubble Sort (Sentinel)</h1>
+ * <h2>Validation Suite for Optimized Bubble Sort (Sentinel)</h2>
  * <p>
  * Verifies the accuracy and early-termination stability of the sentinel-backed 
  * Bubble Sort implementation across varied array configurations.
@@ -34,7 +34,7 @@ class BubbleSentinelTest {
 
         sorting.sort(elements);
 
-        // Natively validates the entire array structure sequentially
+        // Validates the entire array structure sequentially
         assertArrayEquals(expected, elements, "The sequence failed to sort correctly.");
     }
 

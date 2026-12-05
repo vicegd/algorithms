@@ -8,9 +8,9 @@ import topics.sorting.utils.SortingAlgorithm;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 /**
- * <h1>Validation Suite for Direct Selection Sort</h1>
+ * <h2>Validation Suite for Direct Selection Sort</h2>
  * <p>
- * Verifies the absolute minimum selection logic and in-place 
+ * Verifies the minimum selection logic and in-place 
  * sorting capabilities of the Direct Selection algorithm using JUnit 5.
  * </p>
  *

@@ -29,7 +29,7 @@ class SalesmanTest {
 
         // Assertions based on the known optimum for this topology
         assertEquals(8, salesman.getNumberSolutions(), "Unexpected number of cost overrides.");
-        assertEquals(108, salesman.getBestCost(), "The algorithm failed to find the absolute minimum cost.");
+        assertEquals(108, salesman.getBestCost(), "The algorithm failed to find the minimum cost.");
         assertEquals("NODE0**NODE2**NODE1**NODE6**NODE3**NODE4**NODE5**NODE0**", salesman.getBestPath());
     }
 }

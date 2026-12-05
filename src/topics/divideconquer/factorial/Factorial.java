@@ -1,19 +1,19 @@
 package topics.divideconquer.factorial;
 
 /**
- * <h1>Factorial Calculation</h1>
+ * <h2>Factorial Calculation</h2>
  * <p>
  * Demonstrates both the iterative and recursive paradigms for computing the 
  * factorial of a non-negative integer (N!).
  * </p>
- * <h2>The Integer Overflow Trap</h2>
+ * <h3>The Integer Overflow Trap</h3>
  * <p>
- * Factorial functions grow explosively.
+ * The factorial grows very fast.
  * </p>
  * <ul>
  * <li>Using standard 32-bit <code>int</code>, the maximum computable value is 12!</li>
  * <li>At 13!, the value exceeds 2.14 billion and causes a silent arithmetic overflow.</li>
- * <li>By upgrading to 64-bit <code>long</code>, this implementation safely computes up to 20!</li>
+ * <li>By upgrading to 64-bit <code>long</code>, this implementation computes up to 20! correctly</li>
  * </ul>
  * <p>
  * For values strictly greater than 20!, Java's <code>BigInteger</code> class must be used.
@@ -36,7 +36,7 @@ public class Factorial {
      */
     public long factorialIterative(int n) {
         if (n < 0) {
-            throw new IllegalArgumentException("Factorial is strictly undefined for negative numbers.");
+            throw new IllegalArgumentException("Factorial is undefined for negative numbers.");
         }
         
         long f = 1;
@@ -60,7 +60,7 @@ public class Factorial {
      */
     public long factorialRecursive(int n) {
         if (n < 0) {
-            throw new IllegalArgumentException("Factorial is strictly undefined for negative numbers.");
+            throw new IllegalArgumentException("Factorial is undefined for negative numbers.");
         }
         
         // Base case

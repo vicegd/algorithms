@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
- * <h1>Validation Suite for Divide &amp; Conquer Fibonacci</h1>
+ * <h2>Validation Suite for Divide &amp; Conquer Fibonacci</h2>
  *
  * @author vicegd
  */

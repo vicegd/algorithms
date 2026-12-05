@@ -14,9 +14,9 @@ import java.util.stream.Collectors;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Parallel Squaring</h1>
+ * <h2>Validation Suite for Parallel Squaring</h2>
  * <p>
- * Verifies the mathematical truth and side-effect consistency of 
+ * Verifies the results and the in-place updates of 
  * in-place parallel array transformations using JUnit 5.
  * </p>
  *
@@ -78,7 +78,7 @@ class RecursiveActionSquareTest {
         
         log.trace("Parallel transformation task execution finalized.");
         
-        // Assert algorithmic and mathematical integrity
+        // Assert algorithmic and correctness
         for (int i = 0; i < data.length; i++) {
             int expectedSquare = srcData[i] * srcData[i];
             assertEquals(expectedSquare, data[i], 

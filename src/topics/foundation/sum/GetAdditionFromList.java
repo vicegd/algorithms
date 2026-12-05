@@ -1,15 +1,14 @@
 package topics.foundation.sum;
 
 /**
- * <h1>Array Summation</h1>
+ * <h2>Array Summation</h2>
  * <p>
- * Provides a sequential mathematical utility to calculate the aggregate sum 
- * of all elements contained within a one-dimensional integer array.
+ * Computes the sum of all the elements of an integer array.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(N)</code> - Requires a single linear traversal evaluating every element in the array exactly once.</li>
- * <li><strong>Space Complexity:</strong> <code>O(1)</code> - The evaluation requires a strictly constant amount of auxiliary memory, operating independently of the array's dimension.</li>
+ * <li><strong>Time Complexity:</strong> <code>O(N)</code> - A single pass that visits each element once.</li>
+ * <li><strong>Space Complexity:</strong> <code>O(1)</code> - Only a constant amount of extra memory, whatever the size of the array.</li>
  * </ul>
  *
  * @author vicegd
@@ -17,10 +16,10 @@ package topics.foundation.sum;
 public class GetAdditionFromList {
     
     /**
-     * Computes the total aggregate value of the provided sequence of integers.
+     * Returns the sum of the elements of an array.
      *
-     * @param numbers The integer array to be evaluated.
-     * @return The exact mathematical sum of all elements within the array.
+     * @param numbers The array.
+     * @return The sum of all its elements.
      */
     public int sum(int[] numbers) {
         int totalValue = 0;

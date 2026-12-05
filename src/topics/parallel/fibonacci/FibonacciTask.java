@@ -3,7 +3,7 @@ package topics.parallel.fibonacci;
 import java.util.concurrent.RecursiveTask;
 
 /**
- * <h1>Parallel Fibonacci (Fork/Join)</h1>
+ * <h2>Parallel Fibonacci (Fork/Join)</h2>
  * <p>
  * Computes the Fibonacci sequence utilizing Java's Fork/Join parallel execution model.
  * The task recursively splits the workload into smaller asynchronous sub-tasks 
@@ -31,7 +31,7 @@ public class FibonacciTask extends RecursiveTask<Long> {
      * reduces heap memory allocation and Garbage Collector pressure during deep recursion.</i>
      * </p>
      *
-     * @param targetIndex The mathematical index (N) to compute.
+     * @param targetIndex The index n of the Fibonacci number to compute.
      */
     public FibonacciTask(int targetIndex) {
         this.targetIndex = targetIndex;

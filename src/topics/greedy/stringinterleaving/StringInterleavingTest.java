@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * <h1>Validation Suite for Greedy String Interleaving</h1>
+ * <h2>Validation Suite for Greedy String Interleaving</h2>
  * <p>
  * Demonstrates successful cases where Greedy works (disjoint or non-ambiguous strings), 
  * and explicitly demonstrates the Greedy Trap where it incorrectly fails on valid interleavings.

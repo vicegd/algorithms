@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Test Suite for ChessQueensAll</h1>
+ * <h2>Test Suite for ChessQueensAll</h2>
  * <p>
  * Validates the exhaustive backtracking algorithm for the N-Queens problem.
  * Employs assertions to verify the exact number of valid combinatorial

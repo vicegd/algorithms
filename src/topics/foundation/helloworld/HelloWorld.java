@@ -4,7 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Hello World</h1>
+ * <h2>Hello World</h2>
  * <p>
  * The classic first program. Demonstrates the minimal structure of a Java class:
  * a method that takes parameters, performs a simple operation, and returns a result.

@@ -1,12 +1,11 @@
 package topics.dynamic.fibonacci;
 
 /**
- * <h1>Fibonacci Sequence</h1>
+ * <h2>Fibonacci Sequence</h2>
  * <p>
- * Computes the Fibonacci number of order N. This class serves as a masterclass 
- * in algorithmic complexity, demonstrating how the exact same mathematical problem 
- * can be solved using different paradigms, ranging from unaffordable exponential 
- * time to highly optimized logarithmic time.
+ * Computes the N-th Fibonacci number in several ways, to show how the same
+ * problem can be solved with different techniques, from exponential time
+ * (unaffordable) to logarithmic time.
  * </p>
  * <p>Sequence: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89...</p>
  *
@@ -15,7 +14,7 @@ package topics.dynamic.fibonacci;
 public class Fibonacci {
 
     /**
-     * <h2>1. Iterative Approach (Space Optimized DP)</h2>
+     * <h4>1. Iterative Approach (Space Optimized DP)</h4>
      * <p>Computes Fibonacci using a simple loop. It only keeps track of the 
      * last two values instead of the entire array.</p>
      * <ul>
@@ -41,7 +40,7 @@ public class Fibonacci {
     }
 
     /**
-     * <h2>2. Dynamic Programming Approach (Tabulation)</h2>
+     * <h4>2. Dynamic Programming Approach (Tabulation)</h4>
      * <p>Uses a 1D array to store previously computed values, avoiding 
      * recalculations. This is the fundamental concept of Bottom-Up DP.</p>
      * <ul>
@@ -68,7 +67,7 @@ public class Fibonacci {
     }
 
     /**
-     * <h2>3. Tail Recursive Approach (Divide &amp; Conquer by Subtraction)</h2>
+     * <h4>3. Tail Recursive Approach (Divide &amp; Conquer by Subtraction)</h4>
      * <p>A linear recursive version that passes the accumulators forward. 
      * Modern compilers can optimize this to prevent StackOverflows.</p>
      * <ul>
@@ -91,11 +90,11 @@ public class Fibonacci {
     }
 
     /**
-     * <h2>4. Naive Recursive Approach (The Trap)</h2>
-     * <p>Strict translation of the mathematical formula <code>F(n) = F(n-1) + F(n-2)</code>.
+     * <h4>4. Naive Recursive Approach (The Trap)</h4>
+     * <p>Direct translation of the formula <code>F(n) = F(n-1) + F(n-2)</code>.
      * It solves the same overlapping subproblems millions of times.</p>
      * <ul>
-     * <li><strong>Time Complexity:</strong> Exponential <code>O(1.618^N)</code> - UNAFFORDABLE FOR N > 45.</li>
+     * <li><strong>Time Complexity:</strong> Exponential, <code>O(&phi;<sup>N</sup>)</code> with &phi; &asymp; 1.618 - unaffordable for N above about 45.</li>
      * <li><strong>Space Complexity:</strong> <code>O(N)</code> (Call stack)</li>
      * </ul>
      *
@@ -110,9 +109,10 @@ public class Fibonacci {
     }
 
     /**
-     * <h2>5. Logarithmic Approach (Fast Doubling / Matrix Exponentiation)</h2>
-     * <p>Sophisticated Divide &amp; Conquer algorithm that exploits mathematical 
-     * matrix identities to compute the answer skipping massive amounts of steps.</p>
+     * <h4>5. Logarithmic Approach (Matrix Exponentiation)</h4>
+     * <p>Divide &amp; Conquer algorithm that raises the Fibonacci matrix
+     * [[1, 1], [1, 0]] to the N-th power by repeated squaring, halving the
+     * exponent at each step.</p>
      * <ul>
      * <li><strong>Time Complexity:</strong> <code>O(log N)</code></li>
      * <li><strong>Space Complexity:</strong> <code>O(1)</code></li>

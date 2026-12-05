@@ -12,9 +12,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * <h1>Validation Suite for Interleaving Generator</h1>
+ * <h2>Validation Suite for Interleaving Generator</h2>
  * <p>
- * Validates that the backtracking algorithm explores all mathematical permutations.
+ * Validates that the backtracking algorithm explores all permutations.
  * </p>
  *
  * @author vicegd
@@ -41,14 +41,14 @@ class StringInterleavingGeneratorTest {
         log.trace("Small strings (AB + CD) interleavings:");
         results.forEach(sol -> log.trace(" - {}", sol));
 
-        assertEquals(6, results.size(), "Failed to generate the exact number of mathematical combinations.");
+        assertEquals(6, results.size(), "Failed to generate the exact number of combinations.");
         assertTrue(results.contains("ABCD"));
         assertTrue(results.contains("ACBD"));
         assertTrue(results.contains("CABD"));
     }
 
     @Test
-    @DisplayName("Should generate massive permutations for the main example")
+    @DisplayName("Should generate all the interleavings for the main example")
     void shouldGenerateMainExamplePermutations() {
         String a = "HELLO";       // Length = 5
         String b = "EVERYBODY";   // Length = 9

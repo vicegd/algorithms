@@ -3,13 +3,13 @@ package topics.foundation.structures;
 import java.util.ArrayDeque;
 
 /**
- * <h1>ArrayDeque Demonstration</h1>
+ * <h2>ArrayDeque Demonstration</h2>
  * <p>
  * Demonstrates the dual-purpose nature of the <code>ArrayDeque</code> data structure, 
  * operating efficiently as both a First-In-First-Out (FIFO) queue and a 
  * Last-In-First-Out (LIFO) stack.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
  * <li><strong>Time Complexity:</strong> Amortized <code>O(1)</code> for insertions and removals at both the head and the tail.</li>
  * <li><strong>Space Complexity:</strong> <code>O(N)</code> to store the elements, dynamically resizing as needed without the memory overhead of allocating individual node objects (unlike a linked list).</li>

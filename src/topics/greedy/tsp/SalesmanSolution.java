@@ -3,7 +3,7 @@ package topics.greedy.tsp;
 import java.util.Arrays;
 
 /**
- * <h1>Traveling Salesman Solution Record</h1>
+ * <h2>Traveling Salesman Solution Record</h2>
  * <p>
  * Immutable value carrier that encapsulates the tour produced by the greedy 
  * Traveling Salesman heuristic along with its total accumulated edge weight.

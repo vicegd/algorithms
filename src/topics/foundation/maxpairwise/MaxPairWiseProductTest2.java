@@ -7,11 +7,10 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Maximum Pairwise Product (Native 64-bit)</h1>
+ * <h2>Validation Suite for Maximum Pairwise Product (Native 64-bit)</h2>
  * <p>
- * Verifies the mathematical integrity of the product calculation. It strictly 
- * validates that the algorithmic structure inherently prevents arithmetic overflow 
- * by operating entirely within 64-bit limits, without requiring execution-time adjustments.
+ * Verifies the product calculation: since the operands are <code>long</code>,
+ * the multiplication is done in 64 bits and does not overflow.
  * </p>
  *
  * @author vicegd
@@ -21,8 +20,8 @@ class MaxPairWiseProductTest2 {
 
     /**
      * <p><strong>Scenario:</strong> Computing the product of 100,000 and 1,000,000 using native long types.</p>
-     * <p><strong>Expected Outcome:</strong> The mathematical evaluation strictly matches 
-     * the expected 100,000,000,000 boundary safely.</p>
+     * <p><strong>Expected Outcome:</strong> The result matches 
+     * the expected 100,000,000,000.</p>
      */
     @Test
     void shouldAccuratelyComputeLargeProductNatively() {

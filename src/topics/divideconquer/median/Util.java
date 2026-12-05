@@ -4,7 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Divide &amp; Conquer Utility</h1>
+ * <h2>Divide &amp; Conquer Utility</h2>
  * <p>
  * Provides foundational array manipulation and partitioning algorithms 
  * utilized by QuickSort, QuickSelect, and other Divide and Conquer strategies.
@@ -21,25 +21,25 @@ public class Util {
     }
 
     /**
-     * <h2>Lomuto Partition Scheme (with Mid-Pivot)</h2>
+     * <h4>Lomuto Partition Scheme (with Mid-Pivot)</h4>
      * <p>
      * Rearranges the subarray {@code elements[left..right]} in-place. It selects 
      * the middle element as the pivot, moves it to the front to "hide" it, and 
      * then iterates through the array. All elements less than or equal to the 
      * pivot are pushed to the left side boundary. Finally, the pivot is restored 
-     * to its mathematically correct absolute position.
+     * to its final position.
      * </p>
      *
-     * <h3>Complexity</h3>
+     * <h5>Complexity</h5>
      * <ul>
-     * <li><strong>Time:</strong> {@code O(N)} strictly, where N is {@code right - left}.</li>
+     * <li><strong>Time:</strong> {@code O(N)}, where N is {@code right - left}.</li>
      * <li><strong>Space:</strong> {@code O(1)} in-place swaps.</li>
      * </ul>
      *
      * @param elements The array to be partitioned.
      * @param left     The starting index of the subarray.
      * @param right    The ending index of the subarray.
-     * @return The final, absolute index of the pivot element.
+     * @return The final index of the pivot.
      */
     public static int partition(int[] elements, int left, int right) {
         if (elements == null || elements.length == 0) {
@@ -49,7 +49,7 @@ public class Util {
             return left; // Base case or invalid bounds fallback
         }
 
-        // 1. Prevent integer overflow mathematically when finding the middle
+        // 1. Compute the middle without integer overflow
         int mid = left + (right - left) / 2;
 
         // 2. Hide the pivot at the beginning of the segment
@@ -67,7 +67,7 @@ public class Util {
             }
         }
 
-        // 4. Restore the pivot to its final mathematically correct position
+        // 4. Restore the pivot to its final correct position
         swap(elements, left, i);
 
         if (log.isTraceEnabled()) {

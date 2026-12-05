@@ -8,9 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
- * <h1>Validation Suite for Factorial</h1>
+ * <h2>Validation Suite for Factorial</h2>
  * <p>
- * Ensures mathematical parity across iterative and recursive approaches, 
+ * Checks that all the versions agree: iterative and recursive approaches, 
  * validates base cases, and confirms execution stability up to the 64-bit 
  * long ceiling (20!).
  * </p>
@@ -34,7 +34,7 @@ class FactorialTest {
     }
 
     @Test
-    @DisplayName("Iterative: Handle mathematical base case (0!)")
+    @DisplayName("Iterative: Handle the base case (0!)")
     void shouldHandleIterativeBaseCase() {
         assertEquals(1L, factorial.factorialIterative(0), "By definition, 0! must equal 1.");
     }
@@ -47,13 +47,13 @@ class FactorialTest {
     }
 
     @Test
-    @DisplayName("Recursive: Handle mathematical base case (0!)")
+    @DisplayName("Recursive: Handle the base case (0!)")
     void shouldHandleRecursiveBaseCase() {
         assertEquals(1L, factorial.factorialRecursive(0), "By definition, 0! must equal 1.");
     }
 
     @Test
-    @DisplayName("Both: Safely calculate maximum 64-bit bounds (20!)")
+    @DisplayName("Both: Compute the largest factorial that fits in a long (20!)")
     void shouldHandleLongCeiling() {
         long expected = 2432902008176640000L; // 20!
         assertEquals(expected, factorial.factorialIterative(20));
@@ -61,7 +61,7 @@ class FactorialTest {
     }
 
     @Test
-    @DisplayName("Both: Reject negative inputs safely")
+    @DisplayName("Both: Reject negative inputs")
     void shouldRejectNegativeInputs() {
         assertThrows(IllegalArgumentException.class, () -> factorial.factorialIterative(-5));
         assertThrows(IllegalArgumentException.class, () -> factorial.factorialRecursive(-5));

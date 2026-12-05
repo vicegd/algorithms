@@ -3,16 +3,16 @@ package topics.parallel.sum;
 import java.util.concurrent.RecursiveTask;
 
 /**
- * <h1>Parallel Array Summation (Fork/Join)</h1>
+ * <h2>Parallel Array Summation (Fork/Join)</h2>
  * <p>
  * Implements a parallel reduction strategy using {@link RecursiveTask} to compute 
- * the mathematical sum of an array of <code>double</code> primitives. It splits the 
+ * the sum of an array of <code>double</code> primitives. It splits the 
  * array into sub-segments until they fall within a specific sequential threshold, 
  * then aggregates fractional calculations up the execution tree.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(N)</code> - Distributed work over <i>P</i> cores reduces real-world processing duration near to <code>O(N/P)</code>.</li>
+ * <li><strong>Time Complexity:</strong> <code>O(N)</code> total work. Ideally, on <i>P</i> cores the time is <code>O(N/P + log P)</code>, where <code>log P</code> is the cost of combining the partial results.</li>
  * <li><strong>Space Complexity:</strong> <code>O(log N)</code> - Stack consumption matches the binary tree depth during splitting.</li>
  * </ul>
  *

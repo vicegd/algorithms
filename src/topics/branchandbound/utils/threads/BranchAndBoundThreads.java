@@ -8,7 +8,7 @@ import org.slf4j.LoggerFactory;
 import topics.branchandbound.utils.Node;
 
 /**
- * <h1>Concurrent Branch and Bound Execution Engine</h1>
+ * <h2>Concurrent Branch and Bound Execution Engine</h2>
  * <p>
  * An abstract base class providing the core algorithmic framework for solving 
  * combinatorial optimization problems using a multithreaded <strong>Branch and Bound</strong> paradigm.
@@ -42,7 +42,7 @@ public abstract class BranchAndBoundThreads {
     protected static Node rootNode; 
     
     /**
-     * The global upper bound metric used to prune paths mathematically incapable 
+     * The global upper bound metric used to prune paths unable 
      * of yielding a better outcome. Marked as volatile to guarantee thread-safe visibility.
      */
     protected static volatile int globalUpperBound; 
@@ -57,7 +57,7 @@ public abstract class BranchAndBoundThreads {
     /**
      * Executes the multithreaded Branch and Bound systemic loop.
      *
-     * @param initialNode     The starting mathematical state of the problem environment.
+     * @param initialNode     The initial state of the problem.
      * @param numberOfThreads The total number of concurrent worker threads to dispatch.
      */
     public void branchAndBound(Node initialNode, int numberOfThreads) { 
@@ -105,7 +105,7 @@ public abstract class BranchAndBoundThreads {
     }
     
     /**
-     * Retrieves the node encapsulating the mathematically optimal path or configuration.
+     * Retrieves the node encapsulating the optimal path or configuration.
      *
      * @return The best discovered node, or <code>null</code> if no valid solution exists.
      */
@@ -114,7 +114,7 @@ public abstract class BranchAndBoundThreads {
     }
 
     /**
-     * Extracts and logs the complete topological lineage of the optimal path, 
+     * Extracts and logs the complete chain of nodes of the optimal path, 
      * detailing every state transition from the root node to the final solution leaf.
      */
     public void printSolutionTrace() {

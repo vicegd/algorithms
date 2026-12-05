@@ -6,14 +6,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>String Interleaving Generator</h1>
+ * <h2>String Interleaving Generator</h2>
  * <p>
  * Instead of verifying a single target string, this algorithm exhaustively generates 
  * EVERY possible valid interleaving of two strings, maintaining the relative order 
  * of their characters.
  * </p>
  *
- * <h2>The Backtracking Paradigm</h2>
+ * <h3>The Backtracking Paradigm</h3>
  * <p>
  * Notice the core pattern inside the recursive method:
  * </p>

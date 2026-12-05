@@ -5,15 +5,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Subset Sum</h1>
+ * <h2>Subset Sum</h2>
  * <p>
  * This class identifies all possible subsets of a given array of strictly positive 
  * integers whose elements sum up to a specific target value. It utilizes a 
  * <strong>Backtracking</strong> algorithm with an inclusion/exclusion branching model.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(2<sup>N</sup>)</code> - The state space tree models a binary choice (include or exclude) for each of the <i>N</i> elements. Pruning drastically reduces the physical paths explored.</li>
+ * <li><strong>Time Complexity:</strong> <code>O(2<sup>N</sup>)</code> - The state space tree models a binary choice (include or exclude) for each of the <i>N</i> elements. Pruning greatly reduces the number of paths explored.</li>
  * <li><strong>Space Complexity:</strong> <code>O(N)</code> - Dictated by the memory required to maintain the boolean tracking array and the maximum depth of the JVM call stack.</li>
  * </ul>
  *
@@ -30,7 +30,7 @@ public class SubsetsGivenSum {
     /**
      * Initializes the Subset Sum solver.
      *
-     * @param elements  An array of positive, distinct integers representing the mathematical set.
+     * @param elements  An array of positive, distinct integers representing the set.
      * @param targetSum The exact cumulative sum required for a subset to be considered a valid solution.
      */
     public SubsetsGivenSum(int[] elements, int targetSum) {
@@ -55,7 +55,7 @@ public class SubsetsGivenSum {
      */
     private void backtrack(int currentIndex, int currentSum) {
         // Pruning: Since the domain consists strictly of positive integers, 
-        // any path exceeding the target sum is mathematically a dead end.
+        // any path exceeding the target sum is a dead end.
         if (currentSum > targetSum) {
             return;
         }

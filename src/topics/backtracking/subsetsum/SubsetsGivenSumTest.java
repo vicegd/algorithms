@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Test Suite for SubsetsGivenSum</h1>
+ * <h2>Test Suite for SubsetsGivenSum</h2>
  * <p>
  * Validates the exhaustive backtracking algorithm used to resolve the Subset Sum problem.
  * Employs assertions to verify combinatorial subset generation against 

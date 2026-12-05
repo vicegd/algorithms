@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Median Calculation</h1>
+ * <h2>Validation Suite for Median Calculation</h2>
  * <p>
  * Ensures both sorting and Quickselect algorithms accurately locate the median
  * without inadvertently altering the state of the input arrays.

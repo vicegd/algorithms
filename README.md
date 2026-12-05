@@ -32,9 +32,6 @@ mvn test
 # Run a specific test class
 mvn test -Dtest=YourTestClassName
 
-# Run all tests with verbose output
-mvn test -X
-
 # Run tests for specific topic
 mvn test -Dtest="topics/sorting/**/*Test"
 
@@ -47,7 +44,7 @@ mvn test jacoco:report
 ```
 algorithms/
 ├── src/
-│   ├── log4j.properties                # Logging configuration
+│   ├── log4j.properties                # Logging configuration (SLF4J with reload4j)
 │   └── topics/                         # Implementations, tests, and benchmarks
 │       ├── foundation/                 # Getting started, search, max pairwise product, data structures
 │       │   └── structures/             # Java Collections examples (ArrayList, ArrayDeque, LinkedList, Stack, TreeSet…)
@@ -84,21 +81,22 @@ algorithms/
 
 ## 📚 Core Topics & Algorithms
 
-### 1. **Foundations of Algorithms**
+### 1. **Principles of Algorithmics**
 **Main implementations:**
-- Array Summation
-- Factorial Computation
-- Foundational Arithmetic Engine
-- Maximum Value Extraction
-- MaxPairWiseProduct with 6 different implementations showing optimization progressions
-- Random Dataset Generator
-- Search (Algorithmic Structural Variations)
+- Hello World (the minimal structure of a class)
+- Sum of a List
+- Maximum of a List
+- Factorial (safe and unsafe recursion)
+- Maximum Pairwise Product (6 versions, from an overflow bug to a single pass)
+- Random Dataset Generator (for the maximum pairwise product)
+- Searching (sequential, with sentinel, and binary)
+- Java Collections examples (ArrayList, ArrayDeque, HashSet, LinkedHashSet, LinkedList, PriorityQueue, Stack, TreeSet, Vector)
 
-**📖 Learn more:** See [Foundations of Algorithms](https://learnalgorithms.dev/concepts/category/1-foundations-of-algorithms)
+**📖 Learn more:** See [Principles of Algorithmics](https://learnalgorithms.dev/concepts/principles-of-algorithmics)
 
 ---
 
-### 2. **Sorting Algorithms**
+### 2. **Sorting**
 **Main implementations:**
 - Bidirectional Bubble Sort (Cocktail Shaker Sort)
 - Binary Insertion Sort
@@ -109,7 +107,7 @@ algorithms/
 - Mergesort
 - Quicksort (Median-of-Three)
 
-**📖 Learn more:** See [Sorting Algorithms](https://learnalgorithms.dev/concepts/foundamental-problem-domains/sorting-algorithms)
+**📖 Learn more:** See [Sorting](https://learnalgorithms.dev/concepts/sorting)
 
 ---
 
@@ -127,7 +125,7 @@ algorithms/
 - String Interleaving
 - Vector Summation
 
-**📖 Learn more:** See [Divide and Conquer](https://learnalgorithms.dev/concepts/algorithm-design-paradigms/divide-and-conquer)
+**📖 Learn more:** See [Divide and Conquer](https://learnalgorithms.dev/concepts/divide-and-conquer)
 
 ---
 
@@ -144,10 +142,9 @@ algorithms/
 - Rapid Defense Assignment
 - Single-Plumber Scheduling
 - String Interleaving
-- Traveling Salesman
+- Traveling Salesman (Nearest Neighbor)
 
-
-**📖 Learn more:** See [Greedy Algorithms](https://learnalgorithms.dev/concepts/algorithm-design-paradigms/greedy-algorithms)
+**📖 Learn more:** See [Greedy Algorithms](https://learnalgorithms.dev/concepts/greedy-algorithms)
 
 ---
 
@@ -161,14 +158,14 @@ algorithms/
 - Floyd-Warshall (All-Pairs Shortest Path)
 - String Interleaving
 
-**📖 Learn more:** See [Dynamic Programming](https://learnalgorithms.dev/concepts/algorithm-design-paradigms/dynamic-programming)
+**📖 Learn more:** See [Dynamic Programming](https://learnalgorithms.dev/concepts/dynamic-programming)
 
 ---
 
 ### 6. **Backtracking**
 **Main implementations:**
 - Agent-Task Assignment
-- Paths in a graph (With Variations)
+- Paths in a Graph (all, simple, shortest and longest; with and without pruning)
 - Permutations Generation
 - Subset Sum
 - Knight's Tour (All Solutions)
@@ -176,9 +173,9 @@ algorithms/
 - N-Queens (All Solutions)
 - N-Queens (First Solution)
 - String Interleaving Generator
-- Traveling Salesman (With Variations)
+- Traveling Salesman (with and without pruning)
 
-**📖 Learn more:** See [Backtracking](https://learnalgorithms.dev/concepts/state-space-search-and-optimization/backtracking)
+**📖 Learn more:** See [Backtracking](https://learnalgorithms.dev/concepts/backtracking)
 
 ---
 
@@ -190,7 +187,7 @@ algorithms/
 - Optimal Placement of Rectangles (Concurrent Execution)
 - String Interleaving Generator
 
-**📖 Learn more:** See [Branch and Bound](https://learnalgorithms.dev/concepts/state-space-search-and-optimization/branch-and-bound)
+**📖 Learn more:** See [Branch and Bound](https://learnalgorithms.dev/concepts/branch-and-bound)
 
 ---
 
@@ -203,7 +200,7 @@ algorithms/
 - Parallel Fibonacci (Fork/Join)
 - Parallel File Processing (Fork/Join)
 
-**📖 Learn more:** See [Parallel Algorithms](https://learnalgorithms.dev/concepts/advanced-execution-models/parallel-algorithms)
+**📖 Learn more:** See [Parallel Algorithms](https://learnalgorithms.dev/concepts/parallel-algorithms)
 
 ---
 

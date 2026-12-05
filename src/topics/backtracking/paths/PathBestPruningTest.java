@@ -8,13 +8,13 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Shortest Path (Branch &amp; Bound)</h1>
+ * <h2>Validation Suite for Shortest Path (Backtracking with Pruning)</h2>
  * <p>
- * Proves that the pruning heuristic safely discards expensive branches without 
+ * Checks that pruning discards expensive branches without 
  * ever missing the true global minimum.
  * </p>
  */
-@DisplayName("PathBestPruning: Shortest Path Optimization (Branch & Bound)")
+@DisplayName("PathBestPruning: Shortest Path Optimization (with pruning)")
 class PathBestPruningTest {
     private static final Logger log = LoggerFactory.getLogger(PathBestPruningTest.class);
 
@@ -34,13 +34,13 @@ class PathBestPruningTest {
         engine.setTarget(3);
         engine.setWeightMatrix(weights);
         
-        log.debug("Starting Pruned (Branch & Bound) search...");
+        log.debug("Starting the search with pruning...");
         engine.backtracking();
         
         log.debug("Best Cost Found: {}", engine.getBestCost());
         log.debug("Optimal Path: {}", engine.getBestPath());
         
-        // The final optimal result MUST be mathematically identical to the un-pruned version.
+        // The final optimal result MUST be identical to the un-pruned version.
         assertEquals(4, engine.getBestCost(), "Pruning algorithm incorrectly discarded the optimal path.");    
         assertEquals("NODE0**NODE3**", engine.getBestPath(), "Failed to reconstruct the optimal path sequence.");
     }

@@ -9,10 +9,10 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for 0/1 Knapsack</h1>
+ * <h2>Validation Suite for 0/1 Knapsack</h2>
  * <p>
  * Ensures the Dynamic Programming algorithm correctly identifies the 
- * mathematical maximum values without fractional breaking.
+ * maximum values without splitting items.
  * </p>
  *
  * @author vicegd
@@ -51,14 +51,14 @@ class Knapsack01Test {
     }
 
     @Test
-    @DisplayName("Case 3: Small capacity, highly competitive items")
+    @DisplayName("Case 3: Small capacity, competing items")
     void shouldHandleSmallCapacityWithCompetitiveItems() {
         int maxWeight = 6;
         float[] benefits = {2f, 2f, 5f, 2.5f};
         int[] weights = {3, 2, 1, 4};
         
         float result = knapsack.knapsack01(maxWeight, benefits, weights);
-        assertEquals(15.0f, result, 0.01f, "Failed to optimize highly competitive lightweight items.");
+        assertEquals(15.0f, result, 0.01f, "Failed with competing lightweight items.");
     }
 
     @Test

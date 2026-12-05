@@ -9,9 +9,9 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Combinations</h1>
+ * <h2>Validation Suite for Combinations</h2>
  * <p>
- * Verifies the mathematical accuracy of the combination calculations and 
+ * Verifies the correctness of the combination calculations and 
  * highlights the extreme performance disparity between Dynamic Programming 
  * and Naive Recursion.
  * </p>

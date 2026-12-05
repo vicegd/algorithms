@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class PathWorstTest {
     
     @Test
-    @DisplayName("Should find the absolute longest simple path in the graph")
+    @DisplayName("Should find the longest simple path in the graph")
     void testPathWorst() {    
         int[][] weights = {
             {-1,  7,  9,  4},

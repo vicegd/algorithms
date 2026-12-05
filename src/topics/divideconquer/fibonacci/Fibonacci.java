@@ -1,11 +1,10 @@
 package topics.divideconquer.fibonacci;
 
 /**
- * <h1>Fibonacci Sequence</h1>
+ * <h2>Fibonacci Sequence</h2>
  * <p>
- * Computes the Fibonacci number of order N. This class focuses on demonstrating 
- * how the Divide and Conquer strategy can be applied to the same problem with 
- * drastically different performance outcomes (from Exponential to Logarithmic).
+ * Computes the N-th Fibonacci number in several ways, to show how the same
+ * problem can have very different costs, from exponential to logarithmic.
  * </p>
  *
  * @author vicegd
@@ -14,7 +13,7 @@ package topics.divideconquer.fibonacci;
 public class Fibonacci {
 
     /**
-     * <h2>1. Iterative Approach (Linear)</h2>
+     * <h4>1. Iterative Approach (Linear)</h4>
      * <p>Standard baseline approach for comparison.</p>
      * <ul>
      * <li><strong>Time:</strong> O(N)</li>
@@ -36,7 +35,7 @@ public class Fibonacci {
     }
 
     /**
-     * <h2>2. Array-Based Approach (Memoization)</h2>
+     * <h4>2. Array-Based Approach (Memoization)</h4>
      * <p>Stores all intermediate results. (Primarily a Dynamic Programming concept).</p>
      * <ul>
      * <li><strong>Time:</strong> O(N)</li>
@@ -58,7 +57,7 @@ public class Fibonacci {
     }
 
     /**
-     * <h2>3. Tail Recursive (D&amp;C by Subtraction)</h2>
+     * <h4>3. Tail Recursive (D&amp;C by Subtraction)</h4>
      * <p>A linear recursive version. It divides the problem by subtracting 1 
      * at each step, passing the accumulated state forward.</p>
      * <ul>
@@ -72,18 +71,18 @@ public class Fibonacci {
     }
 
     private long tailHelper(long n1, long n2, int n) {
-    		if (n == 0) return n1; //with n = 0
+        if (n == 0) return n1;
         if (n == 1) return n2;
         return tailHelper(n2, n1 + n2, n - 1);
     }
 
     /**
-     * <h2>4. Naive Recursive (The Overlapping Trap)</h2>
-     * <p>Strict translation of F(n) = F(n-1) + F(n-2). This is a classic example 
-     * of when Divide and Conquer fails terribly because the subproblems are not 
-     * independent, leading to massive recalculations.</p>
+     * <h4>4. Naive Recursive (The Overlapping Trap)</h4>
+     * <p>Direct translation of F(n) = F(n-1) + F(n-2). It is the classic example of
+     * Divide and Conquer going wrong: the subproblems overlap, so the same values
+     * are computed again and again.</p>
      * <ul>
-     * <li><strong>Time:</strong> O(1.618^N) Exponential</li>
+     * <li><strong>Time:</strong> O(&phi;<sup>N</sup>), exponential, with &phi; = (1 + &radic;5) / 2 &asymp; 1.618</li>
      * <li><strong>Space:</strong> O(N) (Call stack)</li>
      * </ul>
      */
@@ -94,9 +93,10 @@ public class Fibonacci {
     }
 
     /**
-     * <h2>5. Logarithmic Approach (D&amp;C by Division)</h2>
-     * <p>Sophisticated D&amp;C algorithm that exploits mathematical matrix identities 
-     * (Fast Doubling). It divides the problem size by 2 at each step instead of 1.</p>
+     * <h4>5. Logarithmic Approach (D&amp;C by Division)</h4>
+     * <p>D&amp;C algorithm based on raising the Fibonacci matrix [[1, 1], [1, 0]] to the
+     * N-th power by repeated squaring. It halves the exponent at each step instead
+     * of subtracting 1.</p>
      * <ul>
      * <li><strong>Time:</strong> O(log N)</li>
      * <li><strong>Space:</strong> O(1)</li>

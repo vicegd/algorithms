@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Test Suite for ChessHorseAll</h1>
+ * <h2>Test Suite for ChessHorseAll</h2>
  * <p>
  * Validates the exhaustive backtracking algorithm for the Knight's Tour problem.
  * Employs assertions to verify path generation counts across different
@@ -39,7 +39,7 @@ class ChessHorseAllTest {
     /**
      * <p><strong>Scenario:</strong> Standard 5x5 board starting at the top-left corner.</p>
      * <p><strong>Expected Outcome:</strong> The algorithm must traverse the entire state space
-     * and discover exactly 304 valid topological paths.</p>
+     * and discover exactly 304 valid paths.</p>
      */
     @Test
     void shouldFindAllSolutionsOnStandard5x5Board() {
@@ -52,8 +52,8 @@ class ChessHorseAllTest {
     
     /**
      * <p><strong>Scenario:</strong> 5x5 board starting at an edge coordinate (1,4).</p>
-     * <p><strong>Expected Outcome:</strong> Due to mathematical constraints, a knight cannot 
-     * complete a full tour from this specific starting point. The algorithm must safely 
+     * <p><strong>Expected Outcome:</strong> A knight cannot 
+     * complete a full tour from this specific starting point. The algorithm must 
      * terminate with 0 solutions.</p>
      */
     @Test

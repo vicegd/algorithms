@@ -4,29 +4,29 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Combinations</h1>
+ * <h2>Combinations</h2>
  * <p>
- * Calculates the mathematical combinations of <code>n</code> elements taken 
- * <code>k</code> at a time. This implementation highlights the dramatic difference 
+ * Calculates the combinations of <code>n</code> elements taken 
+ * <code>k</code> at a time. This implementation shows the difference 
  * between Naive Recursion (Exponential time) and Dynamic Programming (Polynomial time).
  * </p>
  *
- * <h2>The Overlapping Subproblems Trap</h2>
+ * <h3>The Overlapping Subproblems Trap</h3>
  * <p>
- * The mathematical recurrence relation is:
+ * The recurrence is:
  * <br><code>C(n, k) = C(n-1, k-1) + C(n-1, k)</code><br>
  * If implemented using pure recursion, it repeatedly calculates the exact same 
- * branches, leading to a catastrophic time complexity of <code>O(2^n)</code>.
+ * branches, leading to a time complexity of <code>O(2^n)</code>.
  * </p>
  *
- * <h2>Dynamic Programming Solution (Pascal's Triangle)</h2>
+ * <h3>Dynamic Programming Solution (Pascal's Triangle)</h3>
  * <p>
  * By utilizing a 2D array (memoization table), we compute the values systematically 
  * from the bottom up, effectively building Pascal's Triangle. We store the 
  * intermediate values, ensuring each subproblem is solved exactly once.
  * </p>
  *
- * <h2>Complexity Analysis (DP Version)</h2>
+ * <h3>Complexity Analysis (DP Version)</h3>
  * <ul>
  * <li><strong>Time Complexity:</strong> <code>O(N &times; K)</code> - We fill a 2D matrix of size N*K.</li>
  * <li><strong>Space Complexity:</strong> <code>O(N &times; K)</code> - To store the matrix (can be optimized to O(K) using a 1D rolling array).</li>
@@ -45,7 +45,7 @@ public class Combinations {
      * @return The number of combinations.
      */
     public long combinationsDP(int n, int k) {
-        // Handle mathematical edge cases safely
+        // Edge cases
         if (k < 0 || k > n) return 0;
         if (k == 0 || k == n) return 1;
 
@@ -78,7 +78,7 @@ public class Combinations {
     /**
      * Calculates combinations using Naive Recursion.
      * WARNING: This method exhibits O(2^n) exponential time complexity.
-     * It is included strictly for educational performance comparisons.
+     * It is included only to compare performance.
      *
      * @param n Total number of elements.
      * @param k Number of elements to choose.

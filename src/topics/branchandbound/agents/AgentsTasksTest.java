@@ -9,9 +9,9 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Test Suite for Task Assignment Algorithm</h1>
+ * <h2>Test Suite for Task Assignment Algorithm</h2>
  * <p>
- * Validates the optimal mathematical resolution of the Branch and Bound strategy 
+ * Validates that it finds the optimum with the Branch and Bound strategy 
  * across specific cost matrices to ensure heuristic accuracy and bounding efficiency.
  * </p>
  *

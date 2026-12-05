@@ -12,17 +12,17 @@ import java.util.concurrent.PriorityBlockingQueue;
 import topics.branchandbound.utils.Node;
 
 /**
- * <h1>Concurrent State Space Queue (Heap)</h1>
+ * <h2>Concurrent State Space Queue (Heap)</h2>
  * <p>
  * Manages the frontier of unexplored nodes during a multithreaded 
  * <strong>Branch and Bound</strong> execution. This data structure ensures thread-safe 
  * prioritization, extraction, and duplicate-state detection across parallel workers.
  * </p>
- * <h2>Architecture &amp; Complexity</h2>
+ * <h3>Architecture &amp; Complexity</h3>
  * <ul>
  * <li><strong>Priority Queue:</strong> Utilizes a <code>PriorityBlockingQueue</code> to maintain the Best-First Search ordering concurrently. Extraction is <code>O(log N)</code>.</li>
  * <li><strong>Lineage Tracking:</strong> Employs a <code>ConcurrentMap</code> to link extracted states back to their parents for final path reconstruction. Lookup is <code>O(1)</code>.</li>
- * <li><strong>Duplicate Pruning:</strong> Integrates a concurrent <code>Set</code> to track topologically equivalent states, preventing redundant exploration loops in <code>O(1)</code> time.</li>
+ * <li><strong>Duplicate Pruning:</strong> Integrates a concurrent <code>Set</code> to track equivalent states, preventing redundant exploration loops in <code>O(1)</code> time.</li>
  * </ul>
  *
  * @author vicegd
@@ -41,7 +41,7 @@ public class HeapThreads {
     private final ConcurrentMap<UUID, Node> lineageRegistry;
     
     /**
-     * A thread-safe set tracking the topological signatures of explored nodes 
+     * A thread-safe set tracking the signatures of explored nodes 
      * to perform O(1) duplicate pruning and prevent infinite cycles.
      */
     private final Set<Node> exploredStates;
@@ -67,13 +67,13 @@ public class HeapThreads {
     }
 
     /**
-     * Safely inserts a new node into the priority queue if it has not been 
+     * Inserts a new node into the priority queue if it has not been 
      * explored previously.
      *
-     * @param node The mathematical state node to be evaluated for insertion.
+     * @param node The node to insert.
      */
     public void insert(Node node) {
-        // O(1) topological duplicate check to prevent redundant cycles
+        // O(1) duplicate check to prevent redundant cycles
         if (!exploredStates.contains(node)) { 
             activeNodes.add(node);
         }

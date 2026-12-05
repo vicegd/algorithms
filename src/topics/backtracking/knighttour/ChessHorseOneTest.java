@@ -10,11 +10,11 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * <h1>Test Suite for ChessHorseOne</h1>
+ * <h2>Test Suite for ChessHorseOne</h2>
  * <p>
  * Validates the early-exit backtracking algorithm for the Knight's Tour problem.
  * Employs assertions to verify the presence or absence of a valid path 
- * based on varying initial topological conditions.
+ * based on different starting positions.
  * </p>
  *
  * @author vicegd
@@ -40,8 +40,8 @@ class ChessHorseOneTest {
     
     /**
      * <p><strong>Scenario:</strong> Standard 5x5 board starting at the top-left corner.</p>
-     * <p><strong>Expected Outcome:</strong> The algorithm must quickly locate a valid 
-     * topological path and return <code>true</code> without exploring the entire state space.</p>
+     * <p><strong>Expected Outcome:</strong> The algorithm must quickly find a valid 
+     * path and return <code>true</code> without exploring the entire state space.</p>
      */
     @Test
     void shouldLocateSolutionOnStandard5x5Board() {
@@ -54,7 +54,7 @@ class ChessHorseOneTest {
     
     /**
      * <p><strong>Scenario:</strong> 5x5 board starting at an edge coordinate (1,4).</p>
-     * <p><strong>Expected Outcome:</strong> Due to mathematical constraints, a knight cannot 
+     * <p><strong>Expected Outcome:</strong> A knight cannot 
      * complete a full tour from this specific starting point. The algorithm must exhaust the 
      * feasible state space and correctly return <code>false</code>.</p>
      */

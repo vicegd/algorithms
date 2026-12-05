@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Test Suite for Permutations Generator</h1>
+ * <h2>Test Suite for Permutations Generator</h2>
  * <p>
  * Validates the exhaustive backtracking permutation algorithm. 
  * Employs assertions to verify that the generated count matches theoretical factorial 

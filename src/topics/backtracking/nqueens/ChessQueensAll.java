@@ -5,16 +5,16 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>N-Queens (All Solutions)</h1>
+ * <h2>N-Queens (All Solutions)</h2>
  * <p>
- * This class calculates all mathematically valid arrangements of <i>N</i> queens 
+ * This class calculates all valid arrangements of <i>N</i> queens 
  * on an <i>N &times; N</i> chessboard such that no two queens threaten each other.
- * It employs a highly optimized <strong>Backtracking</strong> algorithm utilizing 
+ * It uses <strong>Backtracking</strong> with
  * 1D boolean arrays to achieve <code>O(1)</code> feasibility checks for rows and diagonals.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> Bounded by <code>O(N!)</code> - The algorithm places exactly one queen per column, drastically reducing the search space compared to testing all board cells. Extensive pruning further limits actual execution paths.</li>
+ * <li><strong>Time Complexity:</strong> Bounded by <code>O(N!)</code> - The algorithm places exactly one queen per column, greatly reducing the search space compared to testing all board cells. Extensive pruning further limits actual execution paths.</li>
  * <li><strong>Space Complexity:</strong> <code>O(N)</code> - Required for the state-tracking boolean arrays and the maximum depth of the JVM call stack.</li>
  * </ul>
  *
@@ -92,7 +92,7 @@ public class ChessQueensAll {
     }
 
     /**
-     * Evaluates whether a queen can be safely placed at the specified coordinates.
+     * Checks whether a queen can be placed at the specified coordinates.
      *
      * @param row    The target row index.
      * @param column The target column index.

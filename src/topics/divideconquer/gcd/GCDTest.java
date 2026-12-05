@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Greatest Common Divisor</h1>
+ * <h2>Validation Suite for Greatest Common Divisor</h2>
  * <p>
  * Contrasts the runtime execution bounds of naive scanning versus 
  * logarithmic recursion.
@@ -66,6 +66,6 @@ class GCDTest {
     @DisplayName("Edge Case: Handle negative inputs gracefully")
     void shouldHandleNegativeInputs() {
         long result = gcdCalculator.euclideanGCD(-300, 120);
-        assertEquals(60, result, "GCD should be resolved using absolute mathematical values.");
+        assertEquals(60, result, "GCD should be computed using absolute values.");
     }
 }

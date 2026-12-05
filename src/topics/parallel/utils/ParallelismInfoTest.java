@@ -7,7 +7,7 @@ import org.slf4j.LoggerFactory;
 import java.util.concurrent.ForkJoinPool;
 
 /**
- * <h1>Hardware Parallelism Inspection</h1>
+ * <h2>Hardware Parallelism Inspection</h2>
  * <p>
  * Demonstrates how to programmatically query the Java Virtual Machine (JVM) 
  * to determine the available hardware execution threads, and how to explicitly 

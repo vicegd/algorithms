@@ -11,7 +11,7 @@ import java.util.concurrent.RecursiveAction;
 import java.util.stream.Collectors;
 
 /**
- * <h1>Parallel File Processing (Fork/Join)</h1>
+ * <h2>Parallel File Processing (Fork/Join)</h2>
  * <p>
  * Demonstrates the divide-and-conquer pattern utilizing Java's {@link RecursiveAction}.
  * It recursively splits a list of files into smaller sub-tasks until they hit 
@@ -58,7 +58,7 @@ public class FileProcessingTask extends RecursiveAction {
     }
 
     /**
-     * Internal Recursive Constructor: Used strictly by the fork/join split logic.
+     * Internal Recursive Constructor: Used only when the task is split.
      *
      * @param files The subset of files to process.
      */

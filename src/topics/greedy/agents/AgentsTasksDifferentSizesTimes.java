@@ -1,7 +1,7 @@
 package topics.greedy.agents;
 
 /**
- * <h1>Empirical Runtime Analysis for Agent Task Assignment</h1>
+ * <h2>Empirical Runtime Analysis for Agent Task Assignment</h2>
  * <p>
  * This benchmarking program systematically scales the problem dimensions (N agents and N tasks) 
  * to empirically verify the expected quadratic growth <code>O(N²)</code> of the Greedy assignment strategies.

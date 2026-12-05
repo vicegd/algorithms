@@ -9,9 +9,9 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Performance Validation Suite for Maximum Pairwise Product</h1>
+ * <h2>Performance Validation Suite for Maximum Pairwise Product</h2>
  * <p>
- * Verifies the mathematical integrity of the optimal linear-scan algorithm. 
+ * Verifies the correctness of the optimal linear-scan algorithm. 
  * This test evaluates execution time and JVM heap memory consumption, demonstrating 
  * the theoretical and practical limits of an <code>O(N)</code> implementation 
  * compared to previous iterations.

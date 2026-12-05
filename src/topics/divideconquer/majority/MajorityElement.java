@@ -3,18 +3,18 @@ package topics.divideconquer.majority;
 import java.util.Arrays;
 
 /**
- * <h1>Majority Element</h1>
+ * <h2>Majority Element</h2>
  * <p>
- * Evaluates whether an array contains a "Majoritary Element" (an element that 
- * appears strictly more than N/2 times). This class demonstrates the evolution 
- * of algorithmic efficiency from a brute-force approach to a linear Divide &amp; Conquer approach.
+ * Checks whether an array has a majority element (an element that appears more
+ * than N/2 times, that is, at least N/2 + 1 times). The class goes from a
+ * brute-force approach to a linear Divide &amp; Conquer approach.
  * </p>
  *
  * @author vicegd
  */
 public class MajorityElement {
     /**
-     * <h2>1. Naive Iterative Approach</h2>
+     * <h4>1. Naive Iterative Approach</h4>
      * <p>
      * Checks every single element and counts its total occurrences across the entire array.
      * </p>
@@ -24,7 +24,7 @@ public class MajorityElement {
      * </ul>
      *
      * @param v Array of elements.
-     * @return True if a majoritarian element exists, false otherwise.
+     * @return True if a majority element exists, false otherwise.
      */
     public boolean hasMajorityNaive(int[] v) {
         if (v == null || v.length == 0) return false;
@@ -33,7 +33,7 @@ public class MajorityElement {
         int majorityThreshold = n / 2 + 1; 
         
         // We only need to check the first half. If the majority element hasn't 
-        // appeared by the midpoint, it's mathematically impossible for it to be the majority.
+        // appeared by the midpoint, it's impossible for it to be the majority.
         for (int i = 0; i < n / 2 + 1; i++) {
             int counter = 0; 
             for (int j = i; j < n; j++) {
@@ -45,10 +45,10 @@ public class MajorityElement {
     }    
 
     /**
-     * <h2>2. Sorting Approach</h2>
+     * <h4>2. Sorting Approach</h4>
      * <p>
-     * Sorts the array first. If a majoritarian element exists, it <em>must</em> 
-     * occupy the mathematical center of the sorted array (index N/2). We then 
+     * Sorts the array first. If a majority element exists, it <em>must</em> 
+     * be at the center of the sorted array (index N/2). We then 
      * just count how many times this central element appears.
      * </p>
      * <ul>
@@ -57,7 +57,7 @@ public class MajorityElement {
      * </ul>
      *
      * @param v Array of elements.
-     * @return True if a majoritarian element exists, false otherwise.
+     * @return True if a majority element exists, false otherwise.
      */
     public boolean hasMajoritySorting(int[] v) {
         if (v == null || v.length == 0) return false;
@@ -79,11 +79,11 @@ public class MajorityElement {
     }    
 
     /**
-     * <h2>3. Divide &amp; Conquer Approach (Tournament/Pairing Method)</h2>
+     * <h4>3. Divide &amp; Conquer Approach (Tournament/Pairing Method)</h4>
      * <p>
-     * Recursively eliminates pairs of elements. If adjacent elements are identical, 
+     * Recursively compares the elements in pairs. If adjacent elements are identical, 
      * one is kept for the next round. If they differ, both are discarded. 
-     * This dramatically reduces the search space linearly.
+     * Each round keeps at most half of the elements.
      * </p>
      * <ul>
      * <li><strong>Time Complexity:</strong> O(N) - Linear</li>
@@ -91,17 +91,17 @@ public class MajorityElement {
      * </ul>
      *
      * @param v Array of elements.
-     * @return True if a majoritarian element exists, false otherwise.
+     * @return True if a majority element exists, false otherwise.
      */
     public boolean hasMajorityDivideAndConquer(int[] v) {
         if (v == null || v.length == 0) return false;
         
         int n = v.length;
         int majorityThreshold = n / 2 + 1;
-        int[] candidateBox = new int[1]; // Array used as a mutable pointer reference
+        int[] candidateBox = new int[1]; // One-element array used to return the candidate
         
-        // Backup the original array (JVM native, extremely fast)
-        // since the recursive division strictly mutates it in-place.
+        // Back up the original array
+        // since the recursive division modifies it in place.
         int[] backup = v.clone(); 
         
         boolean candidateFound = majorityByDivision(0, n - 1, candidateBox, v);
@@ -121,7 +121,7 @@ public class MajorityElement {
     }
     
     /**
-     * Private recursive helper for the Tournament method.
+     * Recursive helper of the pairing method.
      */
     private boolean majorityByDivision(int left, int right, int[] candidateBox, int[] v) { 
         int segmentLength = right - left + 1;

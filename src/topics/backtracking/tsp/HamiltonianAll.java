@@ -5,12 +5,12 @@ import org.slf4j.LoggerFactory;
 import java.util.Random;
 
 /**
- * <h1>Exhaustive Search for Hamiltonian Cycles</h1>
+ * <h2>Exhaustive Search for Hamiltonian Cycles</h2>
  * <p>
  * This class implements a brute-force approach to find all simple cycles that visit every node 
  * exactly once (Hamiltonian Cycles).
  * </p>
- * <h2>Complexity Analysis</h2>
+ * <h3>Complexity Analysis</h3>
  * <ul>
  * <li><b>Time Complexity:</b> O((N-1)!), where N is the number of nodes. This is due to the 
  * permutations of nodes to visit.</li>

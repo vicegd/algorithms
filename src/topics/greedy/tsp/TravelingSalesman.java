@@ -1,17 +1,17 @@
 package topics.greedy.tsp;
 
 /**
- * <h1>Traveling Salesman</h1>
+ * <h2>Traveling Salesman</h2>
  * <p>
  * Implements the "Nearest Neighbor" greedy strategy to approximate the shortest 
  * Hamiltonian cycle in a weighted graph.
  * </p>
  *
- * <h2>The Greedy Trap</h2>
+ * <h3>The Greedy Trap</h3>
  * <p>
- * This algorithm is extremely fast O(N&sup2;), but it is <strong>sub-optimal</strong>.
+ * This algorithm is fast, O(N&sup2;), but it is <strong>sub-optimal</strong>.
  * By picking the closest city at every step, the salesman often finds himself trapped 
- * at the end of the tour with no choice but to take an extremely expensive edge 
+ * at the end of the tour with no choice but to take a very expensive edge 
  * to return to the starting city.
  * </p>
  *

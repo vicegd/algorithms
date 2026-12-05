@@ -3,10 +3,10 @@ package topics.backtracking.agents;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * <h1>Empirical Runtime Analysis for Backtracking</h1>
+ * <h2>Empirical Runtime Analysis for Backtracking</h2>
  * <p>
  * Demonstrates the O(N!) combinatorial explosion. Watch how the execution time 
- * increases violently as N grows from 10 to 12.
+ * grows very quickly as N goes from 10 to 12.
  * </p>
  *
  * @author vicegd
@@ -19,7 +19,7 @@ public class AgentsTasksTimes {
 
         // WARNING: N grows linearly, but execution time grows factorially.
         // N=11 takes millions of operations. N=12 takes almost half a billion.
-        // N > 12 is generally unsafe for pure backtracking without Branch & Bound.
+        // N > 12 is generally too slow for backtracking without pruning.
         for (int n = 2; n <= 12; n++) {
             int[][] costMatrix = new int[n][n];
             fillMatrixRandomly(costMatrix);
@@ -27,7 +27,7 @@ public class AgentsTasksTimes {
             AgentsTasks engine = new AgentsTasks(costMatrix);
             
             long t1 = System.currentTimeMillis();
-            engine.solve(); // Measures strictly the algorithmic execution
+            engine.solve(); // Measures only the algorithm
             long t2 = System.currentTimeMillis();
             
             long totalTime = t2 - t1;

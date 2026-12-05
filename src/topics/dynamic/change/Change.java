@@ -4,14 +4,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Coin Change</h1>
+ * <h2>Coin Change</h2>
  * <p>
- * Computes the absolute minimum number of coins required to make exact change 
+ * Computes the minimum number of coins required to make exact change 
  * for a specific target amount. Each denomination can be selected an unlimited 
  * number of times (Unbounded Knapsack variation).
  * </p>
  *
- * <h2>Why Greedy Fails Here</h2>
+ * <h3>Why Greedy Fails Here</h3>
  * <p>
  * A greedy approach (always picking the largest coin first) does not guarantee 
  * an optimal solution. For example, to make {@code 15} with {@code [1, 6, 4]}:
@@ -21,7 +21,7 @@ import org.slf4j.LoggerFactory;
  * <li><strong>DP Optimal:</strong> 6 + 4 + 4 + 1 = 4 coins.</li>
  * </ul>
  *
- * <h2>Dynamic Programming Transition Matrix (2D)</h2>
+ * <h3>Dynamic Programming Transition Matrix (2D)</h3>
  * <p>
  * This implementation constructs a 2D matrix of size <code>N &times; (Amount+1)</code>.
  * Row <code>0</code> represents having only the base coin available (base case: {@code dp[0][j] = j}).
@@ -36,7 +36,7 @@ import org.slf4j.LoggerFactory;
  * which looks at the row above to prevent reuse).
  * </p>
  *
- * <h2>Complexity Analysis</h2>
+ * <h3>Complexity Analysis</h3>
  * <ul>
  * <li><strong>Time Complexity:</strong> <code>O(N &times; Amount)</code> - We evaluate every coin against every sub-amount up to the target.</li>
  * <li><strong>Space Complexity:</strong> <code>O(N &times; Amount)</code> - Maintains the full historical state matrix for pedagogical clarity.</li>

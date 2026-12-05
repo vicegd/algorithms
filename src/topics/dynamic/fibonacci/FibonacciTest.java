@@ -8,9 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
- * <h1>Validation Suite for Fibonacci Implementations</h1>
+ * <h2>Validation Suite for Fibonacci Implementations</h2>
  * <p>
- * Ensures mathematical parity across all five algorithmic paradigms.
+ * Checks that all the versions agree: all five algorithmic paradigms.
  * </p>
  *
  * @author vicegd

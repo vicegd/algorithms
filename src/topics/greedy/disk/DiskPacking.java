@@ -3,11 +3,11 @@ package topics.greedy.disk;
 import java.util.Arrays;
 
 /**
- * <h1>Disk Packing</h1>
+ * <h2>Disk Packing</h2>
  * <p>
  * Demonstrates two distinct greedy strategies for packing files onto a disk with limited capacity.
- * Illustrates a critical concept in algorithm design: the same greedy paradigm can yield a 
- * mathematically optimal solution for one objective, but fail (act only as a heuristic) for another.
+ * Illustrates an important idea in algorithm design: the same greedy paradigm can give an 
+ * optimal solution for one objective, but fail (act only as a heuristic) for another.
  * </p>
  *
  * @author vicegd
@@ -15,10 +15,10 @@ import java.util.Arrays;
 public class DiskPacking {
 
     /**
-     * <h2>Objective 1: Maximize Number of Files</h2>
+     * <h4>Objective 1: Maximize Number of Files</h4>
      * <p>
      * <strong>Greedy Strategy:</strong> Sort files ascending. Pick the smallest files first.
-     * <br><strong>Result:</strong> GUARANTEES the mathematically optimal maximum number of files.
+     * <br><strong>Result:</strong> GUARANTEES the optimal maximum number of files.
      * </p>
      * <ul>
      * <li><strong>Time Complexity:</strong> O(N log N) - Bound by sorting.</li>
@@ -53,11 +53,11 @@ public class DiskPacking {
     }
 
     /**
-     * <h2>Objective 2: Maximize Space Usage (Minimize Free Space)</h2>
+     * <h4>Objective 2: Maximize Space Usage (Minimize Free Space)</h4>
      * <p>
      * <strong>Greedy Strategy:</strong> Sort files descending. Pick the largest files that fit.
      * <br><strong>Result:</strong> DOES NOT GUARANTEE the optimal solution. This is a heuristic 
-     * (a fast approximation). Finding the absolute optimal configuration is a variant of the 
+     * (a fast approximation). Finding the optimal configuration is a variant of the 
      * 0/1 Knapsack Problem, which requires Dynamic Programming O(N*W).
      * </p>
      * <ul>

@@ -3,7 +3,7 @@ package topics.foundation.structures;
 import java.util.Stack;
 
 /**
- * <h1>Legacy Stack Demonstration</h1>
+ * <h2>Legacy Stack Demonstration</h2>
  * <p>
  * Demonstrates the structural operations of the legacy <code>java.util.Stack</code> class. 
  * While originally designed to represent a Last-In-First-Out (LIFO) collection, its architectural 
@@ -16,7 +16,7 @@ import java.util.Stack;
  * as it avoids the synchronized threading overhead of <code>Vector</code> and enforces a 
  * much stricter operational boundary.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
  * <li><strong>Time Complexity:</strong> 
  * <ul>

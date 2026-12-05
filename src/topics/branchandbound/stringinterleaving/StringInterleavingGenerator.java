@@ -8,7 +8,7 @@ import topics.branchandbound.utils.Node;
 import topics.branchandbound.utils.Heap;
 
 /**
- * <h1>String Interleaving Generator</h1>
+ * <h2>String Interleaving Generator</h2>
  * <p>
  * Uses the architecture of Branch and Bound to explore the state space tree.
  * However, because the goal is <strong>GENERATION</strong> (finding ALL solutions) 
@@ -52,9 +52,8 @@ public class StringInterleavingGenerator extends BranchAndBound {
                     int cost = child.getHeuristicValue();
                     
                     if (cost < globalUpperBound) {
-                        // EDUCATIONAL HACK: 
-                        // We DO NOT update globalUpperBound = cost. 
-                        // Updating it would cut off other valid combinations!
+                        // We do NOT update globalUpperBound = cost:
+                        // that would prune the other valid interleavings.
                         solutionCount++; 
                         bestNode = child;
                         
@@ -69,6 +68,11 @@ public class StringInterleavingGenerator extends BranchAndBound {
         }
     }
 
+    /**
+     * Returns the number of interleavings found by the last search.
+     *
+     * @return The number of solutions found.
+     */
     public int getSolutionCount() {
         return solutionCount;
     }

@@ -5,13 +5,13 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * <h1>State Space Tree Node</h1>
+ * <h2>State Space Tree Node</h2>
  * <p>
- * An abstract representation of a distinct mathematical state within the execution 
+ * An abstract representation of a state within the execution 
  * tree of a <strong>Branch and Bound</strong> algorithmic process. 
  * </p>
  * <p>
- * This class establishes the fundamental topological contract for any state node, 
+ * This class establishes the common contract of any state node, 
  * providing built-in mechanisms for unique identification, lineage tracking (parenting), 
  * depth monitoring, and heuristic cost evaluation. It implements the <code>Comparable</code> 
  * interface to allow automatic prioritization within the execution engine's exploration queue.
@@ -33,7 +33,7 @@ public abstract class Node implements Comparable<Node> {
     protected UUID parentId;
     
     /**
-     * The topological depth of this state within the execution tree. Represents the 
+     * The depth of this state within the execution tree. Represents the 
      * number of discrete moves or transitions applied since the root node.
      */
     protected int depth;
@@ -45,7 +45,7 @@ public abstract class Node implements Comparable<Node> {
 
     /**
      * Initializes the foundational properties of a new state node, generating 
-     * its unique identity and establishing it as an unlinked topological root by default.
+     * its unique identity and establishing it as a root with no parent by default.
      */
     protected Node() {
         this.id = UUID.randomUUID();
@@ -90,11 +90,11 @@ public abstract class Node implements Comparable<Node> {
     }
 
     /**
-     * Evaluates topological equivalence between this state and another object.
+     * Checks equivalence between this state and another object.
      * <p>
      * By default, it determines equivalence by comparing the serialized string 
      * representation of the states. Subclasses may override this behavior if a 
-     * more highly optimized mathematical comparison (e.g., matrix hashing) is required.
+     * more efficient comparison (e.g., matrix hashing) is required.
      * </p>
      *
      * @param obj The target object to compare against.
@@ -121,7 +121,7 @@ public abstract class Node implements Comparable<Node> {
      * <p>
      * By default, this assumes no prior domain knowledge, returning the maximum 
      * theoretical integer value. Subclasses should override this method to provide 
-     * a tighter mathematical baseline (e.g., a greedy heuristic estimate) if available.
+     * a tighter bound (e.g., a greedy heuristic estimate) if available.
      * </p>
      *
      * @return The initial upper bound estimate.
@@ -145,14 +145,14 @@ public abstract class Node implements Comparable<Node> {
     }
     
     /**
-     * Executes the mathematical formulation to compute the specific lower-bound 
+     * Computes the specific lower-bound 
      * heuristic estimate for this state configuration.
      */
     public abstract void calculateHeuristicValue();
     
     /**
-     * Generates all mathematically valid state configurations extending from 
-     * this specific topological juncture.
+     * Generates all valid state configurations extending from 
+     * this node.
      *
      * @return A list containing the resulting child nodes.
      */
@@ -162,7 +162,7 @@ public abstract class Node implements Comparable<Node> {
      * Determines whether the current node represents a fully resolved configuration 
      * satisfying all problem constraints.
      *
-     * @return <code>true</code> if the state is a complete mathematical solution; <code>false</code> otherwise.
+     * @return <code>true</code> if the state is a complete solution; <code>false</code> otherwise.
      */
     public abstract boolean isSolution();
 }

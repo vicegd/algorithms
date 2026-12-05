@@ -3,10 +3,10 @@ package topics.backtracking.paths;
 import java.util.Random;
 
 /**
- * <h1>Empirical Analysis: Pruning Impact</h1>
+ * <h2>Empirical Analysis: Pruning Impact</h2>
  * <p>
  * Measures the execution time difference between solving the Shortest Path 
- * with brute force (PathBest) vs. Branch &amp; Bound (PathBestPruning).
+ * without pruning (PathBest) and with pruning (PathBestPruning).
  * </p>
  */
 public class PathBestTimes {
@@ -21,7 +21,7 @@ public class PathBestTimes {
         int maxN = 15;
 
         for (int n = 3; n <= maxN; n++) {
-            // CRITICAL FIX: Generate ONE shared graph so both algorithms compete fairly
+            // Generate ONE shared graph so both algorithms compete fairly
             int[][] sharedWeights = generateRandomWeights(n);
             int source = 0;
             int target = n - 1;
@@ -37,7 +37,7 @@ public class PathBestTimes {
             long t2 = System.currentTimeMillis();
             long unprunedTime = (t2 - t1);
             
-            // 2. Pruned (Branch & Bound)
+            // 2. With pruning
             PathBestPruning pathBestPruning = new PathBestPruning(n);
             pathBestPruning.setWeightMatrix(sharedWeights);
             pathBestPruning.setSource(source);

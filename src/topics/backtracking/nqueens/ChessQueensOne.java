@@ -5,16 +5,16 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>N-Queens (First Solution)</h1>
+ * <h2>N-Queens (First Solution)</h2>
  * <p>
- * This class calculates a single mathematically valid arrangement of <i>N</i> queens 
+ * This class calculates a single valid arrangement of <i>N</i> queens 
  * on an <i>N &times; N</i> chessboard such that no two queens threaten each other.
- * It employs a highly optimized <strong>Backtracking</strong> algorithm that halts 
- * execution immediately upon discovering the first valid topological configuration.
+ * It uses <strong>Backtracking</strong> and stops as soon as
+ * it finds the first valid arrangement.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> Bounded by <code>O(N!)</code> - The algorithm attempts to place exactly one queen per column. The early termination mechanism drastically reduces the practical execution time if a valid arrangement exists early in the search tree.</li>
+ * <li><strong>Time Complexity:</strong> Bounded by <code>O(N!)</code> - The algorithm attempts to place exactly one queen per column. Stopping at the first solution greatly reduces the practical execution time if a valid arrangement exists early in the search tree.</li>
  * <li><strong>Space Complexity:</strong> <code>O(N)</code> - Required for the state-tracking boolean arrays and the maximum depth of the JVM call stack.</li>
  * </ul>
  *
@@ -100,7 +100,7 @@ public class ChessQueensOne {
     }
 
     /**
-     * Evaluates whether a queen can be safely placed at the specified coordinates.
+     * Checks whether a queen can be placed at the specified coordinates.
      *
      * @param row    The target row index.
      * @param column The target column index.

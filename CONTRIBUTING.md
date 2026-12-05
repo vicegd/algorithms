@@ -278,25 +278,25 @@ Every public method and class must feature a clean Javadoc block using standard 
 | Purpose                 | HTML Tag                      |
 |-------------------------|-------------------------------|
 | Paragraph Breaks        | `<p>`                         |
-| Structural Headings     | `<h2>`, `<h3>`                |
+| Headings (classes)      | `<h2>`, `<h3>`                |
+| Headings (methods)      | `<h4>`, `<h5>`                |
 | Lists                   | `<ul>` and `<li>`             |
 | Monospaced Code Formats | `<code>` or `{@code ...}`     |
 | Strong Emphasis         | `<strong>`                    |
 
 ```java
 /**
- * <h1>Recursive Factorial Computation</h1>
+ * <h4>Recursive Factorial</h4>
  * <p>
- * Evaluates the factorial of a given integer using a classic recursive strategy.
+ * Computes the factorial of an integer recursively.
  * </p>
- * <h2>Complexity</h2>
  * <ul>
- *   <li><strong>Time Complexity:</strong> <code>O(N)</code> linear scale.</li>
- *   <li><strong>Space Complexity:</strong> <code>O(N)</code> memory stack frames.</li>
+ *   <li><strong>Time Complexity:</strong> <code>O(N)</code> - N recursive calls.</li>
+ *   <li><strong>Space Complexity:</strong> <code>O(N)</code> - N stack frames.</li>
  * </ul>
  *
- * @param target The target integer boundary value to evaluate.
- * @return The computed mathematical factorial value.
+ * @param n The number whose factorial is computed.
+ * @return The factorial of n.
  */
 ```
 

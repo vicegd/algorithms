@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * <h1>Validation Suite for Recursive String Interleaving</h1>
+ * <h2>Validation Suite for Recursive String Interleaving</h2>
  * <p>
  * Proves that pure recursion successfully resolves ambiguous choices by exploring 
  * the entire state space, avoiding the "Greedy Trap".

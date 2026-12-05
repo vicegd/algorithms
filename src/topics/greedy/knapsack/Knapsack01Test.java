@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 /**
- * <h1>Validation Suite for 0/1 Knapsack (Greedy Trap)</h1>
+ * <h2>Validation Suite for 0/1 Knapsack (Greedy Trap)</h2>
  * <p>
  * These tests explicitly expect the algorithm to fail to find the global optimum, 
  * proving the necessity of Dynamic Programming for this specific problem domain.

@@ -4,14 +4,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>String Interleaving</h1>
+ * <h2>String Interleaving</h2>
  * <p>
  * Checks if string C is formed by an interleaving of strings A and B.
- * Unlike the Greedy approach, Dynamic Programming guarantees the correct 
- * global optimum by exhaustively evaluating and memoizing all valid sub-paths.
+ * Unlike the Greedy approach, Dynamic Programming always gives the right answer,
+ * because it considers every way of reaching each state and stores the results in a table.
  * </p>
  *
- * <h2>The DP State Matrix</h2>
+ * <h3>The DP State Matrix</h3>
  * <p>
  * <code>dp[i][j]</code> represents whether the first <code>i</code> characters of A 
  * and the first <code>j</code> characters of B can form the first <code>i + j</code> characters of C.
@@ -41,7 +41,7 @@ public class StringInterleaving {
         int lenA = a.length();
         int lenB = b.length();
 
-        // Fast-fail: Lengths must match perfectly
+        // The lengths must match
         if (lenA + lenB != c.length()) {
             return false;
         }

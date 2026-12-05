@@ -8,7 +8,7 @@ import topics.sorting.utils.SortingAlgorithm;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 /**
- * <h1>Validation Suite for Direct Insertion Sort</h1>
+ * <h2>Validation Suite for Direct Insertion Sort</h2>
  * <p>
  * Verifies the shifting logic, structural integrity, and in-place 
  * stability of the Direct Insertion Sort algorithm using JUnit 5.

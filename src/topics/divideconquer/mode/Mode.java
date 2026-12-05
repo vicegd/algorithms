@@ -3,11 +3,11 @@ package topics.divideconquer.mode;
 import java.util.Arrays;
 
 /**
- * <h1>Mode Calculation</h1>
+ * <h2>Mode Calculation</h2>
  * <p>
  * Finds the statistical mode (the most frequently occurring element) in an array,
  * alongside its frequency. Demonstrates how preprocessing data (sorting) can 
- * optimize a quadratic problem into a linearithmic $O(N \log N)$ one.
+ * optimize a quadratic problem into a linearithmic <code>O(N log N)</code> one.
  * </p>
  *
  * @author vicegd
@@ -15,13 +15,13 @@ import java.util.Arrays;
 public class Mode {
 
     /**
-     * <h2>1. Naive Iterative Approach</h2>
+     * <h4>1. Naive Iterative Approach</h4>
      * <p>
      * Checks every single element against every other element to count frequencies.
      * </p>
      * <ul>
-     * <li><strong>Time Complexity:</strong> $O(N^2)$ - Quadratic.</li>
-     * <li><strong>Space Complexity:</strong> $O(1)$ - Constant.</li>
+     * <li><strong>Time Complexity:</strong> <code>O(N&sup2;)</code> - Quadratic.</li>
+     * <li><strong>Space Complexity:</strong> <code>O(1)</code> - Constant.</li>
      * </ul>
      *
      * @param v Array of integers.
@@ -56,15 +56,15 @@ public class Mode {
     }    
 
     /**
-     * <h2>2. Sorting Approach (Divide &amp; Conquer)</h2>
+     * <h4>2. Sorting Approach</h4>
      * <p>
-     * Leverages Quicksort to group identical elements together. Once sorted, 
-     * finding the mode only requires a single linear pass $O(N)$ counting 
+     * Sorts the array (with <code>Arrays.sort</code>) so that equal elements end up together. Once sorted, 
+     * finding the mode only requires a single linear pass <code>O(N)</code> counting 
      * contiguous identical values.
      * </p>
      * <ul>
-     * <li><strong>Time Complexity:</strong> $O(N \log N)$ - Bound by the Quicksort step.</li>
-     * <li><strong>Space Complexity:</strong> $O(N)$ - To clone the array and prevent side-effects.</li>
+     * <li><strong>Time Complexity:</strong> <code>O(N log N)</code> - Dominated by the sort.</li>
+     * <li><strong>Space Complexity:</strong> <code>O(N)</code> - To clone the array and prevent side-effects.</li>
      * </ul>
      *
      * @param v Array of integers.
@@ -107,9 +107,8 @@ public class Mode {
     /*
      * Pedagogical Note:
      * public int[] calculateModeAdvancedDC(int[] v)
-     * There is a highly advanced Divide &amp; Conquer method for computing the mode
-     * that slightly improves constant factors, explained in advanced algorithm
-     * literature (e.g., section 3.11 of the base book). However, the Sorting 
-     * Approach is the industry standard for simplicity and robust performance.
+     * There is a more advanced Divide & Conquer method for computing the mode
+     * (see, for example, section 3.11 of the course textbook). The sorting
+     * approach is used here because it is simpler and performs well.
      */
 }

@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Disk Packing Greedy Strategies</h1>
+ * <h2>Validation Suite for Disk Packing Greedy Strategies</h2>
  * <p>
  * Verifies that the ascending strategy correctly finds the optimal count, 
  * and highlights the algorithmic trap where the descending strategy fails 
@@ -57,6 +57,6 @@ class DiskPackingTest {
         // Total Greedy Output: 800 + 370 = 1170.
         assertEquals(1170, result, "Algorithm behavior deviated from standard Greedy path.");
         
-        log.trace("Greedy trapped at 1170. The mathematical optimum is exactly 1200 (using files 700 and 500).");
+        log.trace("Greedy trapped at 1170. The optimum is 1200 (using files 700 and 500).");
     }
 }

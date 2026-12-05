@@ -12,7 +12,7 @@ import java.time.Instant;
 import java.util.concurrent.ForkJoinPool;
 
 /**
- * <h1>Validation Suite for Parallel File Processing</h1>
+ * <h2>Validation Suite for Parallel File Processing</h2>
  * <p>
  * Provisions a concurrent environment to benchmark the Fork/Join file processor.
  * </p>

@@ -4,7 +4,7 @@ import topics.sorting.utils.SortingAlgorithm;
 import topics.sorting.utils.Util;
 
 /**
- * <h1>Bidirectional Bubble Sort (Cocktail Shaker Sort)</h1>
+ * <h2>Bidirectional Bubble Sort (Cocktail Shaker Sort)</h2>
  * <p>
  * An educational variation of the standard Bubble Sort. Instead of repeatedly 
  * passing through the list from left to right, this algorithm alternates passes 
@@ -13,7 +13,7 @@ import topics.sorting.utils.Util;
  * elements at the end of the list take a long time to move to the beginning.
  * </p>
  *
- * <h2>Complexity Analysis</h2>
+ * <h3>Complexity Analysis</h3>
  * <ul>
  * <li><strong>Time Complexity (Worst/Average):</strong> <code>O(N&sup2;)</code> - Still scales quadratically for heavily randomized or reversed arrays.</li>
  * <li><strong>Time Complexity (Best):</strong> <code>O(N)</code> - Achieved via the early-termination sentinel if the array is already sorted.</li>
@@ -47,7 +47,7 @@ public class BidirectionalBubble implements SortingAlgorithm {
                 }
             }
             
-            // Micro-optimization: If no swaps occurred moving forward, the array is perfectly sorted
+            // Micro-optimization: If no swaps occurred moving forward, the array is sorted
             if (!hasChange) {
                 break;
             }

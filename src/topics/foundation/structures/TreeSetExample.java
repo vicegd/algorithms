@@ -3,7 +3,7 @@ package topics.foundation.structures;
 import java.util.TreeSet;
 
 /**
- * <h1>TreeSet Demonstration</h1>
+ * <h2>TreeSet Demonstration</h2>
  * <p>
  * Demonstrates fundamental operations on a <code>TreeSet</code>. This collection 
  * is internally backed by a self-balancing binary search tree (specifically a 
@@ -12,9 +12,9 @@ import java.util.TreeSet;
  * <p>
  * It enforces strict set properties (preventing duplicate entries) while guaranteeing 
  * that all elements are continually maintained in a sorted, ascending sequence 
- * according to their natural mathematical or alphabetical ordering.
+ * according to their natural (numerical or alphabetical) ordering.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
  * <li><strong>Time Complexity:</strong> <code>O(log N)</code> guaranteed for fundamental operations (<code>add</code>, <code>remove</code>, <code>contains</code>) due to the strict height-balancing algorithms of the Red-Black tree structure.</li>
  * <li><strong>Space Complexity:</strong> <code>O(N)</code> required to store the elements. Each entry incurs notable memory overhead to maintain object references, left/right child pointers, and tree balancing metadata (node color).</li>

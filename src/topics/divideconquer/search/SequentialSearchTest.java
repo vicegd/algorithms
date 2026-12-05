@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Sequential Search</h1>
+ * <h2>Validation Suite for Sequential Search</h2>
  * <p>
  * Validates tracking accuracy for existing and missing elements across 
  * both iteration and stack-based recursion bounds.

@@ -9,9 +9,9 @@ import org.slf4j.LoggerFactory;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 /**
- * <h1>Validation Suite for Knight's Tour (Naive Greedy)</h1>
+ * <h2>Validation Suite for Knight's Tour (Naive Greedy)</h2>
  * <p>
- * Demonstrates the severe limitations of a poor greedy heuristic by proving 
+ * Shows the limitations of a poor greedy heuristic by proving 
  * it fails on standard board configurations.
  * </p>
  *

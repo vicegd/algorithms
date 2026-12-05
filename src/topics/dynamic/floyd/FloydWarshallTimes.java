@@ -3,7 +3,7 @@ package topics.dynamic.floyd;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * <h1>Empirical Complexity Analysis: Floyd-Warshall</h1>
+ * <h2>Empirical Complexity Analysis: Floyd-Warshall</h2>
  * <p>
  * Demonstrates the O(N³) growth of the algorithm.
  * </p>

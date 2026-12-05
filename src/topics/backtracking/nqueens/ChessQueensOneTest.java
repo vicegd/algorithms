@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * <h1>Test Suite for ChessQueensOne</h1>
+ * <h2>Test Suite for ChessQueensOne</h2>
  * <p>
  * Validates the early-exit backtracking algorithm for the N-Queens problem.
  * Employs assertions to verify the presence or absence of a valid 

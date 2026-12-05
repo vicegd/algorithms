@@ -6,18 +6,19 @@ import java.util.concurrent.ThreadLocalRandom;
 import topics.backtracking.stringinterleaving.StringInterleavingGenerator;
 
 /**
- * <h1>The Master Benchmark: String Interleaving Across Paradigms</h1>
+ * <h2>String Interleaving Benchmark Across Techniques</h2>
  * <p>
- * This class serves as the ultimate pedagogical demonstration, benchmarking the performance 
- * of different algorithmic paradigms solving the exact same problem space.
+ * Compares the performance of several algorithm design techniques on the same problem.
  * </p>
  *
- * <h2>Phases of the Benchmark:</h2>
+ * <h3>Phases of the Benchmark:</h3>
  * <ol>
- * <li><strong>Generation Phase:</strong> Compares Backtracking (DFS) vs Branch &amp; Bound (BFS) 
- * for generating all valid combinations. Demonstrates the extreme overhead of maintaining a Priority Queue.</li>
- * <li><strong>Validation Phase:</strong> Compares pure Recursion (Divide &amp; Conquer) vs Dynamic Programming 
- * for verifying the generated combinations. Demonstrates the power of Memoization.</li>
+ * <li><strong>Generation Phase:</strong> Compares Backtracking (depth-first) and Branch &amp; Bound (best-first,
+ * with a priority queue) for generating all the valid interleavings. It shows the
+ * overhead of maintaining the priority queue.</li>
+ * <li><strong>Validation Phase:</strong> Compares plain recursion (Divide &amp; Conquer) and Dynamic Programming
+ * for checking the generated interleavings. It shows the benefit of storing the
+ * results of the subproblems.</li>
  * </ol>
  *
  * @author vicegd
@@ -49,22 +50,22 @@ public class StringInterleavingBenchmark {
         long t2 = System.currentTimeMillis();
         long timeBacktracking = t2 - t1;
         
-        System.out.printf("Total Valid Shuffles Mathematically Possible: %,d%n", solutions.size());
+        System.out.printf("Total valid interleavings: %,d%n", solutions.size());
         System.out.printf("-> Pure Backtracking (DFS) Time : %d ms%n", timeBacktracking);
 
         // 2. Branch and Bound (State Space Search via Priority Queue)
-        // Heap customHeap = new HeapRepeatedNodes();
-        topics.branchandbound.stringinterleaving.StringInterleavingGenerator generatorBB = new topics.branchandbound.stringinterleaving.StringInterleavingGenerator(a, b, null /* replace with customHeap */);
+        // null: use the default heap
+        topics.branchandbound.stringinterleaving.StringInterleavingGenerator generatorBB = new topics.branchandbound.stringinterleaving.StringInterleavingGenerator(a, b, null);
         t1 = System.currentTimeMillis();
         generatorBB.branchAndBound(generatorBB.getRootNode());
         t2 = System.currentTimeMillis();
         long timeBB = t2 - t1;
         
-        System.out.printf("-> Branch & Bound (Heap) Time   : %d ms (Notice the massive Heap overhead)%n", timeBB);
+        System.out.printf("-> Branch & Bound (Heap) Time   : %d ms (note the overhead of the heap)%n", timeBB);
         System.out.println("--------------------------------------------------------------------------");
 
         /* ==========================================================
-         * PHASE 2: VALIDATION (Divide &amp; Conquer vs Dynamic Programming)
+         * PHASE 2: VALIDATION (Divide & Conquer vs Dynamic Programming)
          * ========================================================== */
         System.out.println("[PHASE 2] VALIDATION OF ALL GENERATED STRINGS");
 

@@ -3,10 +3,9 @@ package topics.greedy.agents;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * <h1>Random Asset Generator for Agent Task Assignment</h1>
+ * <h2>Random Cost Matrices for Agent-Task Assignment</h2>
  * <p>
- * Generates arbitrary square matrices representing cost metrics associated with 
- * mapping specific tasks to individual agents. Values are bounded between 1 and 999.
+ * Generates random square matrices with the cost of assigning each task to each agent. Values are bounded between 1 and 999.
  * </p>
  *
  * @author vicegd

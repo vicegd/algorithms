@@ -1,10 +1,10 @@
 package topics.divideconquer.gcd;
 
 /**
- * <h1>Greatest Common Divisor</h1>
+ * <h2>Greatest Common Divisor</h2>
  * <p>
- * Demonstrates the massive performance gap between a naive linear search and 
- * the ancient, highly optimized Euclidean Algorithm (a pure Divide &amp; Conquer approach).
+ * Compares a naive search for the greatest common divisor with Euclid's
+ * algorithm, a Divide &amp; Conquer approach that is much faster.
  * </p>
  *
  * @author vicegd
@@ -12,10 +12,10 @@ package topics.divideconquer.gcd;
 public class GCD {
 
     /**
-     * <h2>Naive Algorithm</h2>
+     * <h4>Naive Algorithm</h4>
      * <p>
-     * Iterates linearly from 1 up to the smaller of the two numbers, checking 
-     * every single integer to see if it divides both evenly.
+     * Tries every integer from 1 up to the smaller of the two numbers and keeps
+     * the largest one that divides both.
      * </p>
      * <ul>
      * <li><strong>Time Complexity:</strong> <code>O(min(a, b))</code></li>
@@ -27,7 +27,7 @@ public class GCD {
      * @return The Greatest Common Divisor
      */
     public long naiveGCD(long a, long b) {
-        // Work with absolute values to support negative inputs natively
+        // Work with absolute values so that negative inputs are also valid
         a = Math.abs(a);
         b = Math.abs(b);
         
@@ -46,13 +46,14 @@ public class GCD {
     }
 
     /**
-     * <h2>Euclidean Algorithm</h2>
+     * <h4>Euclidean Algorithm</h4>
      * <p>
-     * A recursive Divide and Conquer approach. It relies on the mathematical principle 
-     * that the GCD of two numbers also divides their difference (and specifically, their remainder).
+     * A recursive Divide and Conquer approach. It relies on the property 
+     * that gcd(a, b) = gcd(b, a mod b), because any common divisor of a and b also
+     * divides the remainder a mod b.
      * </p>
      * <ul>
-     * <li><strong>Time Complexity:</strong> <code>O(log(min(a, b)))</code> - Exponentially faster than naive.</li>
+     * <li><strong>Time Complexity:</strong> <code>O(log(min(a, b)))</code> - Linear in the number of digits, while the naive version is linear in the value.</li>
      * <li><strong>Space Complexity:</strong> <code>O(log(min(a, b)))</code> - Call stack depth.</li>
      * </ul>
      *
@@ -69,14 +70,14 @@ public class GCD {
     }
 
     /**
-     * Private tail-recursive helper that assumes positive inputs.
+     * Tail-recursive helper; it assumes non-negative inputs.
      */
     private long euclideanHelper(long a, long b) {
         if (b == 0) {
             return a;
         }
-        // Divide: The problem size is reduced by taking the modulo.
-        // Conquer: Recursively find the GCD of the smaller number and the remainder.
+        // Divide: the problem is reduced to (b, a mod b).
+        // Conquer: solve it recursively.
         long remainder = a % b;
         return euclideanHelper(b, remainder);
     }

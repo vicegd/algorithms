@@ -1,16 +1,16 @@
 package topics.foundation.factorial;
 
 /**
- * <h1>Factorial Computation</h1>
+ * <h2>Factorial Computation</h2>
  * <p>
- * Evaluates the factorial of a given integer using a recursive mathematical 
- * strategy. This class provides both a robust implementation with strict 
- * boundary validation and an unsafe variant to demonstrate recursive vulnerability.
+ * Computes the factorial of an integer recursively. It provides a safe version
+ * that validates its input and an unsafe one that shows what happens when a
+ * recursion never reaches its base case.
  * </p>
- * <h2>Complexity</h2>
+ * <h3>Complexity</h3>
  * <ul>
- * <li><strong>Time Complexity:</strong> <code>O(N)</code> - Requires <i>N</i> consecutive recursive calls to reach the foundational base case.</li>
- * <li><strong>Space Complexity:</strong> <code>O(N)</code> - Utilizes <i>N</i> discrete stack frames during the recursive descent, scaling linearly with the input.</li>
+ * <li><strong>Time Complexity:</strong> <code>O(N)</code> - It makes <i>N</i> recursive calls before reaching the base case.</li>
+ * <li><strong>Space Complexity:</strong> <code>O(N)</code> - The recursion uses <i>N</i> stack frames.</li>
  * </ul>
  *
  * @author vicegd
@@ -18,10 +18,10 @@ package topics.foundation.factorial;
 public class Factorial {
 
     /**
-     * Computes the factorial recursively with strict negative boundary validation.
+     * Computes the factorial recursively, rejecting negative inputs.
      *
-     * @param target The target integer for the factorial calculation.
-     * @return The computed mathematical factorial, or <code>-1</code> if the input violates geometric constraints (i.e., is negative).
+     * @param target The number whose factorial is computed.
+     * @return The factorial, or <code>-1</code> if the input is negative.
      */
     public long computeSafe(int target) {
         if (target < 0) {
@@ -34,15 +34,14 @@ public class Factorial {
     }
 
     /**
-     * Computes the factorial recursively without validating boundaries.
+     * Computes the factorial recursively without validating the input.
      * <p>
-     * <strong>Structural Warning:</strong> Supplying a negative integer to this 
-     * method will entirely bypass the base case, triggering an infinite recursive 
-     * loop and culminating in a {@link StackOverflowError}.
+     * <strong>Warning:</strong> with a negative integer the recursion never
+     * reaches the base case and ends in a {@link StackOverflowError}.
      * </p>
      *
-     * @param target The target integer for the factorial calculation.
-     * @return The computed mathematical factorial.
+     * @param target The number whose factorial is computed.
+     * @return The factorial.
      */
     public long computeUnsafe(int target) {
         if (target == 0) {

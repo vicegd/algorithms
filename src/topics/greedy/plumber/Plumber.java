@@ -6,18 +6,19 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * <h1>Single-Plumber Scheduling</h1>
+ * <h2>Single-Plumber Scheduling</h2>
  * <p>
  * This class models the classic scheduling problem where a single worker handles
- * a sequence of tasks with known durations. The order of execution strictly determines 
+ * a sequence of tasks with known durations. The order of execution determines 
  * the total accumulated customer waiting time.
  * </p>
  *
- * <h2>The Greedy Strategy</h2>
+ * <h3>The Greedy Strategy</h3>
  * <p>
  * To minimize the total waiting time for all customers, the optimal greedy choice 
- * is the <strong>Shortest Processing Time (SPT) first</strong> rule. By sorting the tasks 
- * in ascending order of their durations, we delay the fewest number of subsequent tasks.
+ * is the <strong>Shortest Processing Time (SPT) first</strong> rule. Sorting the tasks
+ * in ascending order of duration means that the long tasks, which delay everybody
+ * after them, are done last.
  * </p>
  *
  * @author vicegd

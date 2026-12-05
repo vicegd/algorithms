@@ -7,10 +7,10 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * <h1>Validation Suite for Dynamic Programming Coin Change</h1>
+ * <h2>Validation Suite for Dynamic Programming Coin Change</h2>
  * <p>
  * Demonstrates the structural flaws of the Greedy approach and proves 
- * the mathematical optimality of the Dynamic Programming transition matrix.
+ * that the Dynamic Programming table gives the optimal result.
  * </p>
  *
  * @author vicegd
@@ -42,6 +42,6 @@ class ChangeTest {
     @DisplayName("Should navigate complex sub-optimal traps (Case 3)")
     void shouldNavigateComplexSuboptimalTraps() {
         int[] coins = {1, 4, 5, 12, 20, 50, 100, 200};
-        assertEquals(3, changeCalculator.change(15, coins), "DP fell into the mathematical greedy trap.");
+        assertEquals(3, changeCalculator.change(15, coins), "DP fell into the greedy trap.");
     }
 }

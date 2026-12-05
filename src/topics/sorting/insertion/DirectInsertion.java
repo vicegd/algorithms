@@ -3,15 +3,14 @@ package topics.sorting.insertion;
 import topics.sorting.utils.SortingAlgorithm;
 
 /**
- * <h1>Direct Insertion Sort</h1>
+ * <h2>Direct Insertion Sort</h2>
  * <p>
  * An educational sorting implementation that builds the final sorted array 
  * one item at a time. It operates similarly to how one might sort a hand of 
- * playing cards: picking an element and inserting it into its mathematically 
- * correct position among the already sorted elements to its left.
+ * playing cards: picking an element and inserting it into its correct position among the already sorted elements to its left.
  * </p>
  *
- * <h2>Algorithm Steps</h2>
+ * <h3>Algorithm Steps</h3>
  * <ol>
  * <li>Assume the first element (index 0) is already sorted.</li>
  * <li>Pick the next element, referred to as the <code>key</code>.</li>
@@ -21,7 +20,7 @@ import topics.sorting.utils.SortingAlgorithm;
  * <li>Repeat until the boundary reaches the end of the array.</li>
  * </ol>
  *
- * <h2>Complexity Analysis</h2>
+ * <h3>Complexity Analysis</h3>
  * <ul>
  * <li><strong>Time Complexity (Worst/Average):</strong> <code>O(N&sup2;)</code> - Occurs when the array is in reverse order.</li>
  * <li><strong>Time Complexity (Best):</strong> <code>O(N)</code> - Occurs when the array is already sorted (the inner <code>while</code> loop never executes).</li>
@@ -51,7 +50,7 @@ public class DirectInsertion implements SortingAlgorithm {
                 j--;
             }
             
-            // Insert the key into its mathematically correct sorted position
+            // Insert the key into its correct sorted position
             elements[j + 1] = key;
         }
     }

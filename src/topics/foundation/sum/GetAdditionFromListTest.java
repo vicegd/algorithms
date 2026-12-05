@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 /**
- * <h1>Test Suite for Array Summation</h1>
+ * <h2>Test Suite for Array Summation</h2>
  * <p>
  * Validates the arithmetic accuracy of the linear aggregation algorithm against 
  * predefined arrays containing both positive and negative sequences.
@@ -46,8 +46,8 @@ class GetAdditionFromListTest {
     }
 
     /**
-     * <p><strong>Scenario:</strong> Verifying the algorithm avoids mathematically incorrect aggregations.</p>
-     * <p><strong>Expected Outcome:</strong> The calculated sum strictly rejects the falsely presumed total of 19.</p>
+     * <p><strong>Scenario:</strong> Verifying the algorithm avoids incorrect aggregations.</p>
+     * <p><strong>Expected Outcome:</strong> The computed sum is not 19.</p>
      */
     @Test
     void shouldRejectIncorrectSummationTotals() {
@@ -56,6 +56,6 @@ class GetAdditionFromListTest {
         int result = calculator.sum(numbers);
         
         assertNotEquals(19, result, 
-            "The algorithmic aggregation must mathematically reject an incorrect total such as 19.");
+            "The algorithmic aggregation must reject an incorrect total such as 19.");
     }
 }

@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * <h1>Empirical Runtime Analysis</h1>
+ * <h2>Empirical Runtime Analysis</h2>
  * <p>Demonstrates how the Naive O(N²) approach scales terribly compared to the O(N log N) approach.</p>
  */
 public class RapidDefenseBenchmark {

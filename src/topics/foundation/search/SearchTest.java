@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * <h1>Validation Suite for Search Algorithms</h1>
+ * <h2>Validation Suite for Search Algorithms</h2>
  * <p>
  * Verifies the logical accuracy of the Sequential, Sentinel, and Binary search 
  * algorithms against both successful retrievals and deliberate misses.

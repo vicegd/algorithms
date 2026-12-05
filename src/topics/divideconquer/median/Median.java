@@ -3,17 +3,17 @@ package topics.divideconquer.median;
 import java.util.Arrays;
 
 /**
- * <h1>Median Calculation</h1>
+ * <h2>Median Calculation</h2>
  * <p>
  * Finds the median of an unsorted array. This class demonstrates the evolution 
- * from a brute-force sorting approach to the highly optimized Quickselect algorithm.
+ * from a brute-force sorting approach to the Quickselect algorithm.
  * </p>
  *
- * <h2>Even Length Definition</h2>
+ * <h3>Even Length Definition</h3>
  * <p>
  * Note: For arrays with an even number of elements, there are technically two medians. 
  * This algorithm follows the standard integer division convention <code>(N/2)</code>, 
- * which targets the upper median element mathematically.
+ * which returns the upper median.
  * </p>
  *
  * @author vicegd
@@ -21,7 +21,7 @@ import java.util.Arrays;
 public class Median {
 
     /**
-     * <h2>1. Sorting Approach</h2>
+     * <h4>1. Sorting Approach</h4>
      * <p>
      * Sorts the entire array to easily extract the central element.
      * While conceptually simple, it does unnecessary work by fully ordering 
@@ -50,10 +50,10 @@ public class Median {
     }    
 
     /**
-     * <h2>2. Quickselect Approach (Divide &amp; Conquer)</h2>
+     * <h4>2. Quickselect Approach (Divide &amp; Conquer)</h4>
      * <p>
      * Uses the Quicksort partition scheme to recursively isolate the median.
-     * If the pivot lands perfectly on the median index, we stop immediately.
+     * If the pivot lands on the median index, we stop immediately.
      * If it lands to the right or left, we recursively search ONLY the relevant half, 
      * discarding the other half completely.
      * </p>
