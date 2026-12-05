@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [1.0.3] - 2026-12-05
 ### 🔧 Maintenance
-* **Dependencies:** JUnit Jupiter 6.1.0, Maven Surefire 3.5.6 and SLF4J 2.0.18 (API and reload4j binding updated together). Replaces Dependabot pull requests #8, #14, #15, #16 and #17.
+* **Dependencies:** JUnit Jupiter 6.1.3, Maven Compiler 3.16.0, Maven Surefire 3.6.1 and SLF4J 2.0.20 (API and reload4j binding updated together); `actions/checkout` v7 and `actions/setup-java` v6. Replaces Dependabot pull requests #8 and #14 to #21.
 * **Dependabot:** Related updates (JUnit, SLF4J, Maven plugins) are grouped into a single pull request, and GitHub Actions are now updated too.
 * **README:** CI and Javadoc badges; JaCoCo already writes the coverage report during `mvn test`.
 * **Logging:** `log4j.properties` documents that it is read by reload4j through SLF4J (no dependency on Log4j 1.x).
