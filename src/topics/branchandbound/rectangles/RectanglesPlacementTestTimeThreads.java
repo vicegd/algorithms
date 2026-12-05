@@ -7,7 +7,7 @@ import org.slf4j.LoggerFactory;
 import topics.branchandbound.utils.threads.BranchAndBoundThreads;
 
 /**
- * <h1>Concurrent Performance Benchmark (Rectangle Placement)</h1>
+ * <h2>Concurrent Performance Benchmark (Rectangle Placement)</h2>
  * <p>
  * Standalone execution driver designed to benchmark the concurrent (multithreaded) 
  * performance of the Branch and Bound rectangle placement algorithm. It dispatches 
@@ -40,7 +40,7 @@ public class RectanglesPlacementTestTimeThreads extends BranchAndBoundThreads {
         );
         
         // Initialize the execution tree root with a 7x7 board
-        BranchAndBoundThreads.rootNode = new Game(7, pieces); 
+        BranchAndBoundThreads.rootNode = new BoardState(7, pieces); 
     }
     
     /**

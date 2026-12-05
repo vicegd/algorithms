@@ -7,7 +7,7 @@ import org.slf4j.LoggerFactory;
 import topics.branchandbound.utils.BranchAndBound;
 
 /**
- * <h1>Sequential Performance Benchmark (Rectangle Placement)</h1>
+ * <h2>Sequential Performance Benchmark (Rectangle Placement)</h2>
  * <p>
  * Standalone execution driver designed to benchmark the sequential (single-threaded) 
  * performance of the Branch and Bound rectangle placement algorithm. It measures 
@@ -40,7 +40,7 @@ public class RectanglesPlacementTestTime extends BranchAndBound {
         );
         
         // Initialize the execution tree root with a 7x7 board
-        this.rootNode = new Game(7, pieces); 
+        this.rootNode = new BoardState(7, pieces); 
     }
     
     /**

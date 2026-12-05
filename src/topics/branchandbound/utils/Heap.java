@@ -2,95 +2,117 @@ package topics.branchandbound.utils;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
 import java.util.PriorityQueue;
+import java.util.Set;
 import java.util.UUID;
 
 /**
- * To save and sort the nodes that are going to be used
+ * <h2>Priority Queue of Nodes (Heap)</h2>
+ * <p>
+ * Stores the live nodes of a <strong>Branch and Bound</strong> search, ordered by
+ * their heuristic value, so that the most promising node is always expanded first.
+ * </p>
+ * <p>
+ * It also keeps the nodes that have already been expanded, for two reasons: to
+ * rebuild the path from the solution back to the root, and to avoid inserting a
+ * state that has already been explored (which would cause infinite loops in
+ * problems such as the 8-puzzle).
+ * </p>
+ *
  * @author vicegd
+ * @see topics.branchandbound.utils.threads.HeapThreads
  */
 public class Heap {
-  protected PriorityQueue<Node> nodes; //Nodes in the priority queue
-  private HashMap<UUID, Node> usedNodes; //To compose the solution and to know what nodes have been treated
-  
-  /**
-   * Constructor for Heap objects
-   */
-  public Heap() {
-    nodes = new PriorityQueue<Node>();
-        usedNodes = new HashMap<UUID, Node>();
-  }
-  
-  /**
-   * Clears the priority queue
-   */
-  public void createEmpty() {
-    nodes.clear();
-  }
-  
-  /**
-   * Inserts a new node in the priority queue
-   * @param node Node to be inserted
-   */
-  public void insert(Node node) {
-        if (!nodeRepeated(node)) { //Not repeat used nodes and avoid infinite loops (e.g., in the puzzle problem)
+
+    /**
+     * Live nodes, waiting to be expanded.
+     */
+    protected PriorityQueue<Node> nodes;
+
+    /**
+     * Expanded nodes, by ID, used to rebuild the path to the solution.
+     */
+    private final Map<UUID, Node> usedNodes;
+
+    /**
+     * Expanded states, used to detect repeated states in <code>O(1)</code>.
+     */
+    private final Set<Node> exploredStates;
+
+    /**
+     * Creates an empty heap.
+     */
+    public Heap() {
+        nodes = new PriorityQueue<>();
+        usedNodes = new HashMap<>();
+        exploredStates = new HashSet<>();
+    }
+
+    /**
+     * Removes all the live nodes.
+     */
+    public void createEmpty() {
+        nodes.clear();
+    }
+
+    /**
+     * Inserts a node, unless an equivalent state has already been expanded.
+     *
+     * @param node The node to insert.
+     */
+    public void insert(Node node) {
+        if (!exploredStates.contains(node)) {
             nodes.add(node);
         }
-  }
-
-    private boolean nodeRepeated(Node node) {
-        for (Node n : usedNodes.values()) {
-          if (node.equals(n))
-            return true;
-        }
-        return false;
     }
-  
+
     /**
-     * Checks whether the priority queue is empty
-     * @return True if the queue is empty. False otherwise.
+     * Checks whether there are no live nodes.
+     *
+     * @return <code>true</code> if the heap is empty, <code>false</code> otherwise.
      */
-  public boolean empty() {
-    return nodes.isEmpty();
-  }
-  
-  /**
-   * Gets the heuristic of the best node in the priority queue
-   * @return Value of the heuristic of the best node in the queue
-   */
-  public int estimateBest() {
-    return nodes.peek().getHeuristicValue();
-  }
-  
-  /**
-   * Retrieves and removes the first element of the priority queue
-   * @return Best node of the priority queue
-   */
-  public Node extractBestNode() {
-    Node node = nodes.poll();
-        usedNodes.put(node.getId(), node); //We save it because it can be part of the solution
-        //In addition, we can check if we have explored a node previously
-    return node;
-  }
-  
-  /**
-   * Extracts the nodes from a specific node (e.g., the solution) to the root node
-   * @param node Node from which we want to extract the path to the root node
-   * @return List with the path from the specific node to the root node
-   */
-  public ArrayList<Node> extractUsedNodesFrom(Node node) {
-    ArrayList<Node> result = new ArrayList<Node>();
-    
-        result.add(node); //Add the last node
-        UUID parentID = node.getParentId(); //Find its parent node
+    public boolean empty() {
+        return nodes.isEmpty();
+    }
 
-        while (parentID != null) { //While there is a parent node
-          node = usedNodes.get(parentID);
+    /**
+     * Returns the heuristic value of the best live node, without removing it.
+     *
+     * @return The heuristic value of the best node.
+     */
+    public int estimateBest() {
+        return nodes.peek().getHeuristicValue();
+    }
+
+    /**
+     * Removes and returns the best live node, and records it as expanded.
+     *
+     * @return The best node.
+     */
+    public Node extractBestNode() {
+        Node node = nodes.poll();
+        usedNodes.put(node.getId(), node); // It may be part of the solution path
+        exploredStates.add(node);          // Do not insert this state again
+        return node;
+    }
+
+    /**
+     * Rebuilds the path from a node (usually the solution) back to the root.
+     *
+     * @param node The last node of the path.
+     * @return The nodes from {@code node} up to the root, in that order.
+     */
+    public ArrayList<Node> extractUsedNodesFrom(Node node) {
+        ArrayList<Node> result = new ArrayList<>();
+        result.add(node);
+        UUID parentId = node.getParentId();
+        while (parentId != null) {
+            node = usedNodes.get(parentId);
             result.add(node);
-            parentID = node.getParentId();
+            parentId = node.getParentId();
         }
-              
-    return result;
-  }
+        return result;
+    }
 }
-

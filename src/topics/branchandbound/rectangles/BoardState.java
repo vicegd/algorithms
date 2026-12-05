@@ -7,11 +7,15 @@ import java.util.UUID;
 import topics.branchandbound.utils.Node;
 
 /**
+ * <h2>Board State for Rectangle Placement</h2>
  * <p>
- * Represents a distinct physical configuration of the board within the state space tree.
- * It tracks placed rectangles, calculates the bounding area heuristic, and generates 
- * valid subsequent placements.
+ * A node of the <strong>Branch and Bound</strong> tree: one configuration of the
+ * board. It places the next piece in every valid position and orientation, checks
+ * the constraints (board limits, no overlaps, adjacency to the pieces already
+ * placed) and uses the area of the bounding box as its heuristic value.
  * </p>
+ *
+ * @author vicegd
  */
 class BoardState extends Node {
     private final int[][] board;
@@ -20,8 +24,8 @@ class BoardState extends Node {
     /**
      * Constructs the root node representing an empty board.
      *
-     * @param boardSize The dimension of the square board.
-     * @param pieces    The list of pieces pending placement.
+     * @param boardSize The dimension of the square board (N &times; N).
+     * @param pieces    The sequence of pieces to be placed on the board.
      */
     public BoardState(int boardSize, List<Piece> pieces) {
         super();
@@ -32,78 +36,94 @@ class BoardState extends Node {
     /**
      * Constructs a child node representing a subsequent placement state.
      *
-     * @param board    The new board configuration.
-     * @param pieces   The list of pieces pending placement.
+     * @param board    The new board configuration matrix.
+     * @param pieces   The sequence of pieces pending placement.
      * @param depth    The current depth in the state space tree.
-     * @param parentID The unique identifier of the parent node.
+     * @param parentId The unique identifier of the parent node.
      */
-    public BoardState(int[][] board, List<Piece> pieces, int depth, UUID parentID) {
+    public BoardState(int[][] board, List<Piece> pieces, int depth, UUID parentId) {
         super();
         this.board = board;
         this.pieces = pieces;
         this.depth = depth;
-        this.parentId = parentID;
+        this.parentId = parentId;
         calculateHeuristicValue();
     }
 
     /**
-     * Generates all mathematically valid configurations extending from 
+     * Generates all valid configurations extending from 
      * the current state by placing the next available piece.
      *
      * @return A list containing the resulting child nodes.
      */
     @Override
-    public ArrayList<Node> expand() {
+    public List<Node> expand() {
         var children = new ArrayList<Node>();
+        var validPlacements = evaluateAllPossiblePlacements();
         
-        for (int i = 0; i < board.length; i++) {
-            for (int j = 0; j < board.length; j++) {
-                int[][] horizontalPlacement = tryPositionNewPiece(i, j, PieceOrientation.HORIZONTAL);
-                if (horizontalPlacement != null) {
-                    children.add(new BoardState(horizontalPlacement, pieces, depth + 1, this.getId()));
-                }
-
-                int[][] verticalPlacement = tryPositionNewPiece(i, j, PieceOrientation.VERTICAL);
-                if (verticalPlacement != null) {
-                    children.add(new BoardState(verticalPlacement, pieces, depth + 1, this.getId()));
-                }
-            }
+        for (int[][] nextBoard : validPlacements) {
+            children.add(new BoardState(nextBoard, pieces, depth + 1, this.getId()));
         }
         
         return children;
     }
 
     /**
+     * Iterates over every cell to attempt placing the piece in both orientations.
+     *
+     * @return A list of valid board matrices containing the new piece.
+     */
+    private List<int[][]> evaluateAllPossiblePlacements() {
+        var validBoards = new ArrayList<int[][]>();
+        
+        for (int row = 0; row < board.length; row++) {
+            for (int col = 0; col < board.length; col++) {
+                int[][] horizontalPlacement = tryPositionNewPiece(row, col, PieceOrientation.HORIZONTAL);
+                if (horizontalPlacement != null) {
+                    validBoards.add(horizontalPlacement);
+                }
+
+                int[][] verticalPlacement = tryPositionNewPiece(row, col, PieceOrientation.VERTICAL);
+                if (verticalPlacement != null) {
+                    validBoards.add(verticalPlacement);
+                }
+            }
+        }
+        
+        return validBoards;
+    }
+    
+    /**
      * Attempts to place the current piece at the specified coordinates and orientation.
      *
-     * @param x           The target horizontal coordinate.
-     * @param y           The target vertical coordinate.
-     * @param orientation The orientation of the piece.
-     * @return A new board matrix if the placement is valid; <code>null</code> otherwise.
+     * @param row         The target horizontal coordinate (row).
+     * @param col         The target vertical coordinate (column).
+     * @param orientation The rotation of the piece.
+     * @return A new board matrix if the placement is geometrically valid; <code>null</code> otherwise.
      */
-    private int[][] tryPositionNewPiece(int x, int y, PieceOrientation orientation) {
+    private int[][] tryPositionNewPiece(int row, int col, PieceOrientation orientation) {
         int[][] nextBoard = copyBoard();
         
-        boolean isValid = insertNewPiece(x, y, orientation, nextBoard, pieces.get(depth));
+        boolean isValid = insertNewPiece(row, col, orientation, nextBoard, pieces.get(depth));
         return isValid ? nextBoard : null;
     }
-
+    
     /**
      * Validates and applies the insertion of a piece onto the board matrix.
      * Imposes bounds checking, overlap prevention, and adjacency constraints.
      */
-    private boolean insertNewPiece(int x, int y, PieceOrientation orientation, int[][] nextBoard, Piece piece) {
-        int pieceWidth = (orientation == PieceOrientation.HORIZONTAL) ? piece.x : piece.y;
-        int pieceHeight = (orientation == PieceOrientation.HORIZONTAL) ? piece.y : piece.x;
+    private boolean insertNewPiece(int row, int col, PieceOrientation orientation, int[][] nextBoard, Piece piece) {
+        int rowSpan = (orientation == PieceOrientation.HORIZONTAL) ? piece.x : piece.y;
+        int colSpan = (orientation == PieceOrientation.HORIZONTAL) ? piece.y : piece.x;
         
         // Validation: Bounds check
-        if (x + pieceWidth > nextBoard.length || y + pieceHeight > nextBoard.length) {
+        if (row + rowSpan > nextBoard.length || col + colSpan > nextBoard.length) {
             return false;
         }
         
         // Validation: Overlap check
-        for (int i = x; i < x + pieceWidth; i++) {
-            for (int j = y; j < y + pieceHeight; j++) {
+        for (int i = row; i < row + rowSpan; i++) {
+            for (int j = col; j < col + colSpan; j++) {
                 if (nextBoard[i][j] != 0) {
                     return false;
                 }
@@ -111,13 +131,13 @@ class BoardState extends Node {
         }
 
         // Validation: Adjacency constraint (must touch at least one existing piece unless it's the first one)
-        if (depth > 0 && !hasAdjacentNeighbor(x, y, pieceWidth, pieceHeight, nextBoard)) {
+        if (depth > 0 && !hasAdjacentNeighbor(row, col, rowSpan, colSpan, nextBoard)) {
             return false;
         }
         
-        // Apply State: Insert the piece
-        for (int i = x; i < x + pieceWidth; i++) {
-            for (int j = y; j < y + pieceHeight; j++) {
+        // Apply State: Insert the piece marking it with the current step depth
+        for (int i = row; i < row + rowSpan; i++) {
+            for (int j = col; j < col + colSpan; j++) {
                 nextBoard[i][j] = depth + 1;
             }
         }
@@ -128,36 +148,36 @@ class BoardState extends Node {
     /**
      * Evaluates if the proposed placement touches an existing piece on the board.
      */
-    private boolean hasAdjacentNeighbor(int x, int y, int width, int height, int[][] nextBoard) {
+    private boolean hasAdjacentNeighbor(int row, int col, int rowSpan, int colSpan, int[][] nextBoard) {
         // Check Bottom Edge
-        if (x + width < nextBoard.length) {
-            for (int k = y; k < y + height; k++) {
-                if (nextBoard[x + width][k] != 0) return true;
+        if (row + rowSpan < nextBoard.length) {
+            for (int j = col; j < col + colSpan; j++) {
+                if (nextBoard[row + rowSpan][j] != 0) return true;
             }
         }
         // Check Top Edge
-        if (x > 0) {
-            for (int k = y; k < y + height; k++) {
-                if (nextBoard[x - 1][k] != 0) return true;
+        if (row > 0) {
+            for (int j = col; j < col + colSpan; j++) {
+                if (nextBoard[row - 1][j] != 0) return true;
             }
         }
         // Check Left Edge
-        if (y > 0) {
-            for (int k = x; k < x + width; k++) {
-                if (nextBoard[k][y - 1] != 0) return true;
+        if (col > 0) {
+            for (int i = row; i < row + rowSpan; i++) {
+                if (nextBoard[i][col - 1] != 0) return true;
             }
         }
         // Check Right Edge
-        if (y + height < nextBoard.length) {
-            for (int k = x; k < x + width; k++) {
-                if (nextBoard[k][y + height] != 0) return true;
+        if (col + colSpan < nextBoard.length) {
+            for (int i = row; i < row + rowSpan; i++) {
+                if (nextBoard[i][col + colSpan] != 0) return true;
             }
         }
         return false;
     }
 
     /**
-     * Creates a deep copy of the 2D board matrix.
+     * Creates a deep copy of the 2D board matrix to preserve parent state.
      */
     private int[][] copyBoard() {
         int[][] copy = new int[board.length][board.length];
@@ -173,18 +193,18 @@ class BoardState extends Node {
      */
     @Override
     public void calculateHeuristicValue() {
-        int minX = Integer.MAX_VALUE, maxX = -1;
-        int minY = Integer.MAX_VALUE, maxY = -1;
+        int minRow = Integer.MAX_VALUE, maxRow = -1;
+        int minCol = Integer.MAX_VALUE, maxCol = -1;
         boolean isEmpty = true;
 
         for (int i = 0; i < board.length; i++) {
             for (int j = 0; j < board.length; j++) {
                 if (board[i][j] != 0) {
                     isEmpty = false;
-                    minY = Math.min(minY, i);
-                    maxY = Math.max(maxY, i);
-                    minX = Math.min(minX, j);
-                    maxX = Math.max(maxX, j);
+                    minRow = Math.min(minRow, i);
+                    maxRow = Math.max(maxRow, i);
+                    minCol = Math.min(minCol, j);
+                    maxCol = Math.max(maxCol, j);
                 }
             }
         }
@@ -192,14 +212,14 @@ class BoardState extends Node {
         if (isEmpty) {
             this.heuristicValue = 0;
         } else {
-            this.heuristicValue = (maxX - minX + 1) * (maxY - minY + 1);
+            this.heuristicValue = (maxRow - minRow + 1) * (maxCol - minCol + 1);
         }
     }
 
     /**
      * Determines whether the current node represents a fully resolved configuration.
      *
-     * @return <code>true</code> if all pieces have been placed; <code>false</code> otherwise.
+     * @return <code>true</code> if all pieces have been successfully placed.
      */
     @Override
     public boolean isSolution() {
