@@ -72,6 +72,7 @@ public class Fibonacci {
     }
 
     private long tailHelper(long n1, long n2, int n) {
+    		if (n == 0) return n1; //with n = 0
         if (n == 1) return n2;
         return tailHelper(n2, n1 + n2, n - 1);
     }
