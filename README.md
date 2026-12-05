@@ -51,7 +51,7 @@ algorithms/
 │   └── topics/                         # Implementations, tests, and benchmarks
 │       ├── foundation/                 # Getting started, search, max pairwise product, data structures
 │       │   └── structures/             # Java Collections examples (ArrayList, ArrayDeque, LinkedList, Stack, TreeSet…)
-│       ├── sorting/                    # Sorting algorithms (Bubble, Mergesort, Quicksort, Heapsort, Radix, Shell…)
+│       ├── sorting/                    # Sorting algorithms (Bubble, Insertion, Selection, Quicksort, Mergesort)
 │       │   └── utils/                  # Shared sorting utilities & interface
 │       ├── divideconquer/              # Divide & Conquer strategies
 │       ├── dynamic/                    # Dynamic Programming
@@ -106,11 +106,8 @@ algorithms/
 - Bubble Sort with Sentinel
 - Direct Insertion Sort
 - Direct Selection Sort
-- Heapsort
 - Mergesort
 - Quicksort (Median-of-Three)
-- Radix Sort (LSD - Least Significant Digit)
-- Shellsort
 
 **📖 Learn more:** See [Sorting Algorithms](https://learnalgorithms.dev/concepts/foundamental-problem-domains/sorting-algorithms)
 
