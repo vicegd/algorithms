@@ -34,7 +34,7 @@ public class MajorityElement {
         
         // We only need to check the first half. If the majority element hasn't 
         // appeared by the midpoint, it's mathematically impossible for it to be the majority.
-        for (int i = 0; i < n / 2 + 1; i++) {
+        for (int i = 0; i < n / 2; i++) {
             int counter = 0; 
             for (int j = i; j < n; j++) {
                 if (v[j] == v[i]) counter++;
