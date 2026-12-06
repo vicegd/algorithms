@@ -212,12 +212,13 @@ If you use this repository in your work, please cite it (GitHub also offers the 
 > García-Díaz, V. (2015). *Algorithms: Java implementations for the Algorithmics course* [Computer software]. https://github.com/vicegd/algorithms
 
 ```bibtex
-@software{garciadiaz2015algorithms,
-  author  = {Garc{\'i}a-D{\'i}az, Vicente},
-  title   = {Algorithms: Java Implementations for the Algorithmics Course},
-  year    = {2015},
-  url     = {https://github.com/vicegd/algorithms},
-  license = {MIT}
+@software{Garcia-Diaz_Algorithms_Java_implementations_2015,
+author = {García-Díaz, Vicente},
+license = {MIT},
+month = aug,
+title = {{Algorithms: Java implementations for the Algorithmics course}},
+url = {https://github.com/vicegd/algorithms},
+year = {2015}
 }
 ```
 
