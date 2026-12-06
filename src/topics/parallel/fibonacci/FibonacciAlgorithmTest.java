@@ -2,6 +2,7 @@ package topics.parallel.fibonacci;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -67,6 +68,7 @@ class FibonacciAlgorithmTest {
      * In an automated CI/CD environment, consider adding @Disabled to prevent pipeline freezing.</em></p>
      */
     @Test
+    @Disabled
     void shouldComputeFibonacciForLargeSizeAndDemonstrateBottleneck() {
         int n = 50;
         var calculator = new FibonacciAlgorithm(n);
