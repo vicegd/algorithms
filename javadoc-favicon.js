@@ -1,4 +1,4 @@
-// Added to every Javadoc page (javadoc --add-script): use the site icon in the browser tab.
+// Adds the site icon to the browser tab (used by the landing page and, through javadoc --add-script, by every Javadoc page).
 (function () {
   var link = document.createElement('link');
   link.rel = 'icon';
