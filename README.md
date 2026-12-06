@@ -209,14 +209,13 @@ School of Computer Science, University of Oviedo
 
 If you use this repository in your work, please cite it (GitHub also offers the citation through the **Cite this repository** button, from [CITATION.cff](CITATION.cff)):
 
-> García-Díaz, V. (2026). *Algorithms: Java implementations for the Algorithmics course* (Version 1.0.3) [Computer software]. https://github.com/vicegd/algorithms
+> García-Díaz, V. (2015). *Algorithms: Java implementations for the Algorithmics course* [Computer software]. https://github.com/vicegd/algorithms
 
 ```bibtex
-@software{garciadiaz2026algorithms,
+@software{garciadiaz2015algorithms,
   author  = {Garc{\'i}a-D{\'i}az, Vicente},
   title   = {Algorithms: Java Implementations for the Algorithmics Course},
-  year    = {2026},
-  version = {1.0.3},
+  year    = {2015},
   url     = {https://github.com/vicegd/algorithms},
   license = {MIT}
 }

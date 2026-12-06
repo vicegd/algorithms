@@ -7,8 +7,7 @@ authors:
   - family-names: "García-Díaz"
     given-names: "Vicente"
     affiliation: "University of Oviedo"
-version: "1.0.3"
-date-released: "2026-12-05"
+date-released: "2015-08-24"
 license: MIT
 url: "https://vicegd.github.io/algorithms/"
 repository-code: "https://github.com/vicegd/algorithms"
