@@ -225,5 +225,5 @@ If you use this repository in your work, please cite it (GitHub also offers the 
 
 ## License
 
-MIT License — Copyright (c) 2016 Vicente García Díaz  
+MIT License — Copyright (c) 2015 Vicente García Díaz  
 See [LICENSE](LICENSE) for details.
