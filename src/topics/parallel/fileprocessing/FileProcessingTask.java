@@ -33,7 +33,6 @@ public class FileProcessingTask extends RecursiveAction {
     private static final int THRESHOLD = 5;
     
     // Path is non-serializable, but this ForkJoinTask is never serialized across JVMs.
-    @SuppressWarnings("serial")
     private final List<Path> filesToProcess;
 
     /**
