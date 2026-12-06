@@ -4,7 +4,7 @@ type: software
 title: "Algorithms: Java implementations for the Algorithmics course"
 abstract: "Tested Java implementations of the algorithms of the Algorithmics course of the University of Oviedo: sorting, divide and conquer, greedy algorithms, dynamic programming, backtracking, branch and bound and parallel algorithms."
 authors:
-  - family-names: "García Díaz"
+  - family-names: "García-Díaz"
     given-names: "Vicente"
     affiliation: "University of Oviedo"
 version: "1.0.3"
