@@ -40,6 +40,11 @@
           <show>package</show>
           <additionalJOption>-Xdoclint:-html,-missing</additionalJOption>
           <encoding>UTF-8</encoding>
+          <!-- Site icon in the browser tab of every Javadoc page -->
+          <additionalOptions>
+            <additionalOption>--add-script</additionalOption>
+            <additionalOption>${basedir}/docs/javadoc-favicon.js</additionalOption>
+          </additionalOptions>
           <!-- src/ is the correct sourcepath root: topics.sorting.bubble -> src/topics/sorting/bubble/ -->
           <sourcepath>${basedir}/src</sourcepath>
         </configuration>
