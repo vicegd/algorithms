@@ -1,17 +1,17 @@
 # Code of Conduct
 
-Welcome to the Algorithms repository! 
+This repository is an educational space for students and developers learning and implementing algorithms. To keep discussions and contributions constructive, all participants are expected to follow these guidelines.
 
-This is, first and foremost, an educational space. Our primary goal is to help students and developers learn, understand, and implement algorithms. To keep this environment productive and welcoming, we ask all contributors to follow a few simple, common-sense rules.
+## Expected Behavior
 
-## ✅ Expected Behavior (The "Do's")
-* **Be Respectful:** Treat everyone with kindness and professional courtesy, regardless of their experience level.
-* **Be Patient:** Remember that everyone starts somewhere. If someone makes a beginner mistake in a Pull Request, guide them constructively.
-* **Focus on Education:** When reviewing code or answering issues, explain the *why* behind your suggestions. 
-* **Welcome Questions:** There are no stupid questions when learning computer science.
+- **Be respectful:** Treat everyone with courtesy, regardless of experience level.
+- **Be patient:** Beginners are welcome; if someone makes a mistake in an issue or pull request, explain it constructively.
+- **Focus on learning:** When reviewing code or answering questions, explain the reasoning behind your suggestions.
+- **Welcome questions:** Encourage curiosity and clear explanations.
 
-## ❌ Unacceptable Behavior (The "Don'ts")
-* **Gatekeeping or Elitism:** Avoid condescending language (e.g., "RTFM" or "this is trivial"). 
-* **Harassment:** Any form of insults, discrimination, or public/private harassment is strictly prohibited.
-* **Plagiarism:** As an educational repository, academic integrity matters. Do not submit code stripped from other repositories without proper attribution.
-* **Destructive Behavior:** Trolling, spamming, or deliberately sabotaging discussions.
+## Unacceptable Behavior
+
+- **Gatekeeping or elitism:** Avoid condescending remarks (e.g., "RTFM" or "this is trivial").
+- **Harassment:** Insults, discrimination, or harassment of any kind are not tolerated.
+- **Plagiarism:** Do not submit code copied from other sources without proper attribution.
+- **Disruptive behavior:** Trolling, spamming, or derailing discussions.

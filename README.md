@@ -1,48 +1,46 @@
-# Algorithms: An Educational Repository
+# Algorithms
 
 [![CI](https://github.com/vicegd/algorithms/actions/workflows/ci.yml/badge.svg)](https://github.com/vicegd/algorithms/actions/workflows/ci.yml) [![Javadoc](https://github.com/vicegd/algorithms/actions/workflows/javadoc.yml/badge.svg)](https://vicegd.github.io/algorithms/) ![Java 25](https://img.shields.io/badge/Java-25-blue) ![JUnit 6](https://img.shields.io/badge/JUnit-6-green)
 
-A collection of **algorithm implementations** covering fundamental computer science concepts. This project is designed as an educational resource for students learning algorithmic problem-solving through practical code examples.
+Java implementations, unit tests, and timing benchmarks for the *Algorithmics* course at the [School of Computer Science](https://ingenieriainformatica.uniovi.es/), [University of Oviedo](https://www.uniovi.es).
 
-**Course:** Algorithmics | **Institution:** [School of Computer Science](https://ingenieriainformatica.uniovi.es/) | [University of Oviedo](http://www.uniovi.es)
+Companion theory website: [learnalgorithms.dev](https://learnalgorithms.dev)  
+API documentation: [vicegd.github.io/algorithms/javadoc](https://vicegd.github.io/algorithms/javadoc/index.html)
 
 ---
 
-## 🚀 Quick Start
+## Getting Started
 
 ### Prerequisites
-- **Java 25+** (project compiles with Java 25)
-- **Maven 3.6+** (tested with 3.9+, uses plugins requiring 3.6+)
-- **JUnit 6** (managed automatically by Maven)
-- Git (optional)
 
-### Installation, Setup & Testing
+- **Java 25+**
+- **Maven 3.6+** (tested with 3.9+)
+- **JUnit 6** (managed by Maven)
+- **Git** (optional)
 
-The project includes **unit tests** using **JUnit**.
+### Build and Test
 
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone https://github.com/vicegd/algorithms.git
 cd algorithms
 
-# Build the project
+# Compile the project
 mvn clean compile
 
-# Run all tests
+# Run all tests (also generates the JaCoCo report at target/site/jacoco/index.html)
 mvn test
 
 # Run a specific test class
 mvn test -Dtest=YourTestClassName
 
-# Run tests for specific topic
+# Run all tests for a specific topic
 mvn test -Dtest="topics/sorting/**/*Test"
-
-# Tests also write the JaCoCo coverage report to target/site/jacoco/index.html
 ```
 
 ### Project Structure
 
-```
+```text
 algorithms/
 ├── src/
 │   ├── log4j.properties                # Logging configuration (SLF4J with reload4j)
@@ -61,44 +59,42 @@ algorithms/
 │       │       └── threads/            # Thread-safe B&B variants (BranchAndBoundThreads, HeapThreads, WorkerThread)
 │       └── parallel/                   # Parallel algorithms (Fork/Join)
 ├── docs/                               # GitHub Pages landing page
-├── .github/                            # GitHub configuration
-│   ├── workflows/                      # CI/CD pipelines
+├── .github/
+│   ├── workflows/
 │   │   ├── ci.yml                      # Run tests and verify Javadoc on push/PR
 │   │   └── javadoc.yml                 # Publish Javadoc to GitHub Pages
 │   ├── ISSUE_TEMPLATE/                 # Issue templates (bug report, feature request, custom)
-│   └── dependabot.yml                  # Dependabot version updates (Maven)
+│   └── dependabot.yml                  # Dependabot updates (Maven and GitHub Actions)
 ├── .editorconfig                       # Editor formatting rules
-├── .gitignore                          # Git ignore patterns
+├── .gitignore
 ├── pom.xml                             # Maven configuration
-├── README.md                           # This file
-├── CONTRIBUTING.md                     # Contribution guidelines
-├── CHANGELOG.md                        # Release history
-├── CODE_OF_CONDUCT.md                  # Code of conduct
-├── SECURITY.md                         # Security policy
-└── LICENSE                             # MIT License
+├── README.md
+├── CONTRIBUTING.md
+├── CHANGELOG.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+└── LICENSE
 ```
 
 ---
 
-## 📚 Core Topics & Algorithms
+## Topics and Implementations
 
-### 1. **Principles of Algorithmics**
-**Main implementations:**
-- Hello World (the minimal structure of a class)
+### 1. Principles of Algorithmics
+
+- Hello World (minimal class structure)
 - Sum of a List
 - Maximum of a List
 - Factorial (safe and unsafe recursion)
 - Maximum Pairwise Product (6 versions, from an overflow bug to a single pass)
 - Random Dataset Generator (for the maximum pairwise product)
 - Searching (sequential, with sentinel, and binary)
-- Java Collections examples (ArrayList, ArrayDeque, HashSet, LinkedHashSet, LinkedList, PriorityQueue, Stack, TreeSet, Vector)
+- Java Collections examples (`ArrayList`, `ArrayDeque`, `HashSet`, `LinkedHashSet`, `LinkedList`, `PriorityQueue`, `Stack`, `TreeSet`, `Vector`)
 
-**📖 Learn more:** See [Principles of Algorithmics](https://learnalgorithms.dev/concepts/principles-of-algorithmics)
+Theory: [Principles of Algorithmics](https://learnalgorithms.dev/concepts/principles-of-algorithmics)
 
----
+### 2. Sorting
 
-### 2. **Sorting**
-**Main implementations:**
 - Bidirectional Bubble Sort (Cocktail Shaker Sort)
 - Binary Insertion Sort
 - Bubble Sort
@@ -108,12 +104,10 @@ algorithms/
 - Mergesort
 - Quicksort (Median-of-Three)
 
-**📖 Learn more:** See [Sorting](https://learnalgorithms.dev/concepts/sorting)
+Theory: [Sorting](https://learnalgorithms.dev/concepts/sorting)
 
----
+### 3. Divide and Conquer
 
-### 3. **Divide & Conquer**
-**Main implementations:**
 - Binary Search
 - Factorial Calculation
 - Fibonacci Sequence
@@ -126,12 +120,10 @@ algorithms/
 - String Interleaving
 - Vector Summation
 
-**📖 Learn more:** See [Divide and Conquer](https://learnalgorithms.dev/concepts/divide-and-conquer)
+Theory: [Divide and Conquer](https://learnalgorithms.dev/concepts/divide-and-conquer)
 
----
+### 4. Greedy Algorithms
 
-### 4. **Greedy Algorithms**
-**Main implementations:**
 - 0/1 Knapsack
 - Agent-Task Assignment
 - Coin Change
@@ -145,12 +137,10 @@ algorithms/
 - String Interleaving
 - Traveling Salesman (Nearest Neighbor)
 
-**📖 Learn more:** See [Greedy Algorithms](https://learnalgorithms.dev/concepts/greedy-algorithms)
+Theory: [Greedy Algorithms](https://learnalgorithms.dev/concepts/greedy-algorithms)
 
----
+### 5. Dynamic Programming
 
-### 5. **Dynamic Programming**
-**Main implementations:**
 - 0/1 Knapsack
 - Cheaper Travel on the River
 - Coin Change
@@ -159,14 +149,12 @@ algorithms/
 - Floyd-Warshall (All-Pairs Shortest Path)
 - String Interleaving
 
-**📖 Learn more:** See [Dynamic Programming](https://learnalgorithms.dev/concepts/dynamic-programming)
+Theory: [Dynamic Programming](https://learnalgorithms.dev/concepts/dynamic-programming)
 
----
+### 6. Backtracking
 
-### 6. **Backtracking**
-**Main implementations:**
 - Agent-Task Assignment
-- Paths in a Graph (all, simple, shortest and longest; with and without pruning)
+- Paths in a Graph (all, simple, shortest, and longest; with and without pruning)
 - Permutations Generation
 - Subset Sum
 - Knight's Tour (All Solutions)
@@ -176,24 +164,20 @@ algorithms/
 - String Interleaving Generator
 - Traveling Salesman (with and without pruning)
 
-**📖 Learn more:** See [Backtracking](https://learnalgorithms.dev/concepts/backtracking)
+Theory: [Backtracking](https://learnalgorithms.dev/concepts/backtracking)
 
----
+### 7. Branch and Bound
 
-### 7. **Branch & Bound**
-**Main implementations:**
 - Agent-Task Assignment
 - The 8-Puzzle
 - Optimal Placement of Rectangles
 - Optimal Placement of Rectangles (Concurrent Execution)
 - String Interleaving Generator
 
-**📖 Learn more:** See [Branch and Bound](https://learnalgorithms.dev/concepts/branch-and-bound)
+Theory: [Branch and Bound](https://learnalgorithms.dev/concepts/branch-and-bound)
 
----
+### 8. Parallel Algorithms
 
-### 8. **Parallel Algorithms**
-**Main implementations:**
 - Naive Recursive Fibonacci
 - Parallel Array Transformation (Fork/Join)
 - Parallel Array Squaring (Fork/Join)
@@ -201,37 +185,27 @@ algorithms/
 - Parallel Fibonacci (Fork/Join)
 - Parallel File Processing (Fork/Join)
 
-**📖 Learn more:** See [Parallel Algorithms](https://learnalgorithms.dev/concepts/parallel-algorithms)
+Theory: [Parallel Algorithms](https://learnalgorithms.dev/concepts/parallel-algorithms)
 
 ---
 
-## 📖 Additional Resources
+## Documentation
 
-- **API Documentation:** [vicegd.github.io/algorithms/javadoc](https://vicegd.github.io/algorithms/javadoc/index.html) — Javadoc for all packages and classes in this repository
-- **Learn Algorithms:** [learnalgorithms.dev](https://learnalgorithms.dev) — In-depth explanations of the algorithms and related topics
-
----
-
-## 📚 Documentation & Resources
-
-To keep the repository organized and secure, our documentation is divided into the following files:
-
-* 📖 **[Contributing Guide](CONTRIBUTING.md):** Coding standards and how to participate.
-* 🤝 **[Code of Conduct](CODE_OF_CONDUCT.md):** Guidelines for a healthy and welcoming educational environment.
-* 🛡️ **[Security Policy](SECURITY.md):** Possible algorithmic vulnerabilities and how to report them.
-* ⏱️ **[Changelog](CHANGELOG.md):** Version history and the evolution of the codebase since 2015.
+- [Contributing Guide](CONTRIBUTING.md) — coding standards, testing, and pull request workflow.
+- [Code of Conduct](CODE_OF_CONDUCT.md) — guidelines for discussions and contributions.
+- [Security & Reliability Policy](SECURITY.md) — how to report bugs, overflows, or concurrency issues.
+- [Changelog](CHANGELOG.md) — release history since 2015.
 
 ---
 
-## 👨‍💼 Author
+## Author
 
-[Vicente García Díaz](http://www.vicentegarciadiaz.com)  
-School of Computer Science    
-University of Oviedo
+[Vicente García Díaz](https://www.vicentegarciadiaz.com)  
+School of Computer Science, University of Oviedo
 
 ---
 
-## 📜 License
+## License
 
 MIT License — Copyright (c) 2016 Vicente García Díaz  
-See [LICENSE](LICENSE) file for details
+See [LICENSE](LICENSE) for details.

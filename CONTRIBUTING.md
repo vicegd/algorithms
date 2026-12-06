@@ -1,130 +1,50 @@
-# Contributing to the Algorithms repository
+# Contributing to `algorithms`
 
-Thank you for your interest in contributing! This repository is an educational hub designed to help university students master classical, sequential, and parallel algorithms through clean, modern, and elegant Java code.
+Contributions are welcome, from typo fixes and clearer Javadocs to new tests or algorithm implementations. Please read these guidelines before opening an issue or pull request.
 
-This document contains the complete guidelines, standards, and templates required to contribute effectively. We welcome everything from typo fixes to advanced parallel optimizations!
+## Code of Conduct
 
----
-
-## 📋 Table of Contents
-
-1. [Code of Conduct](#-code-of-conduct)
-2. [Ways to Contribute](#-ways-to-contribute)
-3. [Getting Started](#%EF%B8%8F-getting-started)
-4. [Development Workflow](#-development-workflow)
-5. [Coding Standards](#-coding-standards)
-6. [Pull Request Process](#-pull-request-process)
-7. [Testing Requirements](#-testing-requirements)
-8. [Documentation Standards](#-documentation-standards)
-9. [Commit Message Guidelines](#-commit-message-guidelines)
+All contributors are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Keep reviews and discussions respectful and focused on learning.
 
 ---
 
-## 🤝 Code of Conduct
+## Ways to Contribute
 
-### Our Commitment
-
-We are committed to providing a **welcoming, safe, and inclusive environment** for all contributors, regardless of their experience level or background.
-
-### Expected Behavior
-
-- ✅ **Be Respectful:** Treat fellow contributors and students with professional courtesy.
-- ✅ **Welcome Perspectives:** Encourage constructive discussions and diverse technical approaches.
-- ✅ **Focus on Learning:** Remember that this repository is primarily an educational tool for university students.
-
-### Unacceptable Behavior
-
-- ❌ Harassment, derogatory comments, or personal insults.
-- ❌ Plagiarism, copyright violations, or submitting code without proper attribution.
+- **Report issues:** Found a bug, an integer overflow, or an edge-case failure? Open an issue with the expected vs. actual behavior, a minimal reproducer, and your JDK/OS version.
+- **Improve documentation:** Fix typos, clarify Javadoc descriptions, or add complexity notes where missing.
+- **Add or refine tests:** Add JUnit 6 tests for edge cases (empty arrays, single-element inputs, negative values, boundary conditions).
+- **Add new algorithms:** Open an issue first to confirm scope. When useful for teaching, include both a naive version and an optimized version to illustrate the bottleneck.
 
 ---
 
-## 🗺️ Ways to Contribute
-
-### 1. Report Issues 🐛
-
-Found a bug, an integer overflow, or an edge-case failure? Please open an Issue.
-
-**Issue Template:**
-
-```text
-Title: [Component] Clear, descriptive title of the anomaly
-
-Description:
-- What is the current unexpected behavior?
-- What is the expected mathematical/algorithmic outcome?
-
-Code Example:
-[Provide a minimal code snippet or input data that reproduces the failure]
-
-Environment Context:
-- JDK Version: 25+
-- OS: (Windows / macOS / Linux)
-```
-
-### 2. Improve Documentation 📚
-
-Clear explanations are just as important as clean code. You can contribute by:
-
-- Fixing typos in comments, console logs, or markdown files.
-- Clarifying complex Javadoc descriptions.
-- Adding Big-O complexity analysis blocks to undocumented methods.
-
-### 3. Write or Enhance Tests 🧪
-
-Help us make sure our algorithm implementations are completely bulletproof:
-
-- Add unit tests covering tricky edge cases (e.g., empty arrays, single-element structures, negative values).
-- Update legacy test classes to use modern JUnit Jupiter assertions.
-
-### 4. Add New Algorithms 🆕
-
-If you want to introduce a new algorithm to the repository:
-
-- **Educational Approach:** Where applicable, provide both a naive/brute-force version (to illustrate the structural bottleneck to students) and the optimized version.
-- **Process:** Open an Issue first to discuss the algorithm's scope with the maintainers before writing code.
-
----
-
-## 🛠️ Getting Started
-
-### Setup Your Development Environment
+## Development Setup
 
 ```bash
-# 1. Fork the repository on GitHub to your personal account
-# 2. Clone your personal fork locally
+# 1. Fork the repository on GitHub and clone your fork
 git clone https://github.com/YOUR_USERNAME/algorithms.git
 cd algorithms
 
-# 3. Add the original repository as the 'upstream' remote
+# 2. Add the original repository as upstream
 git remote add upstream https://github.com/vicegd/algorithms.git
 
-# 4. Create a clean, isolated branch for your changes
-git checkout -b feature/your-feature-name
+# 3. Create a branch for your changes
+git checkout -b fix/short-description
 
-# 5. Build the project and run the baseline test suite
+# 4. Build and run the test suite
 mvn clean test
 ```
 
----
+### Branch Naming
 
-## 🔄 Development Workflow
+Use a short prefix describing the change:
 
-### Branch Naming Conventions
+- `feature/short-description` (e.g., `feature/add-dijkstra-greedy`)
+- `fix/short-description` (e.g., `fix/integer-overflow-factorial`)
+- `docs/short-description` (e.g., `docs/refine-forkjoin-javadoc`)
+- `test/short-description` (e.g., `test/add-sorting-edge-cases`)
+- `refactor/short-description` (e.g., `refactor/simplify-board-state`)
 
-Keep branch names clean, descriptive, and prefixed by the type of change:
-
-```text
-feature/short-description      (e.g., feature/add-dijkstra-greedy)
-fix/short-description          (e.g., fix/integer-overflow-factorial)
-docs/short-description         (e.g., docs/refine-forkjoin-javadoc)
-test/short-description         (e.g., test/add-hash-table-edge-cases)
-refactor/short-description     (e.g., refactor/optimize-matrix-loops)
-```
-
-### Keeping Branches Synchronized
-
-To maintain a clean, linear Git history and avoid merge conflicts, always rebase your active branch on top of the upstream master before pushing:
+Before pushing, rebase your branch on top of `upstream/master` to keep history linear:
 
 ```bash
 git fetch upstream
@@ -133,199 +53,88 @@ git rebase upstream/master
 
 ---
 
-## 🎨 Coding Standards
+## Coding Standards
 
-### 1. Layout & Indentation
+### Formatting and Style
 
-- **Indent Size:** Use 4 spaces per indentation level. Do not use raw tab characters.  
-  (4 spaces ensure code is clearly visible on classroom projectors and presentation slides).
-- **Line Width:** Maximum 120 characters per line to support modern displays.
-- **Brace Style:** Use K&R style braces (opening brace remains on the same line as the declaration statement).
+- **Indentation:** 4 spaces per level (no tabs), as configured in `.editorconfig`.
+- **Line length:** 120 characters maximum.
+- **Braces:** K&R style (opening brace on the same line).
+- **Naming:** `PascalCase` for classes/interfaces, `camelCase` for methods/variables, `UPPER_CASE_WITH_UNDERSCORES` for constants.
 
-```java
-public class ArrayUtility {
-    public void process(int[] data) {
-        if (data == null) {
-            throw new IllegalArgumentException("Dataset cannot be null.");
-        }
+### Modern Java
 
-        for (int i = 0; i < data.length; i++) {
-            if (data[i] > 0) {
-                executeCoreLogic(data[i]);
-            }
-        }
-    }
-}
-```
+- Target **Java 25**.
+- Use `var` when the concrete type is obvious from the right-hand side.
+- Prefer modern standard APIs (`List.of()`, `Instant`, `Duration`, Streams) over legacy alternatives when they improve readability.
 
-### 2. Naming Typography
+### Input Validation
 
-- **Classes & Interfaces:** PascalCase (e.g., `MaxPairWiseProduct`, `RecursiveTaskSum`).
-- **Methods & Variables:** camelCase (e.g., `computeProduct()`, `currentIndex`).
-- **Constants:** UPPER_CASE_WITH_UNDERSCORES (e.g., `SEQUENTIAL_THRESHOLD`).
-
-### 3. Modern Java Features
-
-- Use local type inference (`var`) when the concrete type is clearly obvious from the right-hand side of the assignment.
-- Prefer modern Java features (such as `List.of()`, `Instant`, `Duration`, and Java Streams) over legacy alternatives.
-
-### 4. Input Validation & Error Handling
-
-Be defensive. Check for null values, empty structures, or boundary violations at the entry point of your algorithms, throwing descriptive runtime exceptions instead of failing silently.
-
-```java
-if (capacity < 0) {
-    throw new IllegalArgumentException("Capacity metrics must be strictly non-negative.");
-}
-```
+Check for `null` inputs, empty structures, or invalid bounds at public entry points and throw descriptive runtime exceptions (e.g., `IllegalArgumentException`) rather than failing silently.
 
 ---
 
-## 📥 Pull Request Process
+## Testing Requirements
 
-### 1. Before Submitting
+All unit tests use **JUnit Jupiter (JUnit 6)**.
 
-- Ensure all local tests pass via `mvn clean test`.
-- Double-check that your branch has been rebased on the latest `upstream/master`.
-- Verify that Javadocs compile cleanly via `mvn javadoc:javadoc`.
-
-### 2. Pull Request Template
-
-When opening a Pull Request, please fill out the following details:
-
-```markdown
-## 📝 Description
-Provide a concise overview of the changes introduced and the problem they solve.
-
-## ⚙️ Type of Change
-- [ ] New Algorithm Implementation
-- [ ] Bug / Vulnerability Fix
-- [ ] Documentation / Javadoc Improvement
-- [ ] Test Suite Enhancement
-- [ ] Code Refactoring
-
-## ✅ Checklist
-- [ ] Code strictly follows the 4-space indentation standard.
-- [ ] Javadoc multi-line blocks include proper HTML formatting tags.
-- [ ] Code compiles completely without warnings.
-- [ ] All unit tests pass successfully.
-```
+- **Heavy fixtures:** If a test allocates large arrays or a `ForkJoinPool`, initialize them once in `@BeforeAll` and clean them up in `@AfterAll` instead of `@BeforeEach`.
+- **Logging:** Avoid logging inside large loops; guard trace messages with `log.isTraceEnabled()`.
+- **Preconditions vs. validation:** Do not add tests that require an algorithm to verify an expensive precondition. For example, binary search assumes its input is already sorted; checking sortedness would cost `O(N)` and defeat its `O(log N)` complexity.
 
 ---
 
-## 🧪 Testing Requirements
+## Javadoc Standards
 
-We use **JUnit Jupiter (JUnit 6)** exclusively for all validation suites.
+Public classes and methods should include valid Javadoc using standard HTML tags so `mvn javadoc:javadoc` succeeds without warnings:
 
-### Performance & Memory Guardrails
-
-- **Massive Datasets:**  
-  If your test initializes massive arrays (e.g., 10,000,000 elements) or structures like `ForkJoinPool`, handle them statically inside `@BeforeAll` and release them cleanly in `@AfterAll`.  
-  Do not use `@BeforeEach` for heavy operations, as it slows down testing and wastes system memory.
-- **Defensive Logging:**  
-  Do not dump large loops or massive array listings into the logging stream.  
-  Use `log.isTraceEnabled()` conditional guards or clamp string outputs to a small number of sample entries.
-- **Preconditions vs Validation:**  
-  Do not write unit tests that violate algorithmic preconditions.  
-  For example, do not test whether binary search throws an exception when given an unsorted array; verifying sortedness costs $O(N)$, which defeats the $O(\log N)$ design goal of binary search.
-
-### Unit Test Structural Template
-
-```java
-package topics.parallel;
-
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
-import java.util.concurrent.ForkJoinPool;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-class SearchEngineTest {
-    private static ForkJoinPool threadPool;
-
-    @BeforeAll
-    static void setup() {
-        threadPool = new ForkJoinPool();
-    }
-
-    @AfterAll
-    static void teardown() {
-        if (threadPool != null) {
-            threadPool.shutdown();
-        }
-    }
-
-    @Test
-    void shouldLocateElementUsingValidBounds() {
-        int[] sortedData = {-1, 0, 3, 10, 15};
-        int targetElement = 10;
-
-        assertEquals(3, mockSearchExecution(sortedData, targetElement),
-            "The search engine failed to isolate the correct target index location.");
-    }
-}
-```
-
----
-
-## 📖 Documentation Standards
-
-### Javadoc Structural Format
-
-Every public method and class must feature a clean Javadoc block using standard HTML formatting tags so that the generated webpage documentation renders correctly.
-
-| Purpose                 | HTML Tag                      |
-|-------------------------|-------------------------------|
-| Paragraph Breaks        | `<p>`                         |
-| Headings (classes)      | `<h2>`, `<h3>`                |
-| Headings (methods)      | `<h4>`, `<h5>`                |
-| Lists                   | `<ul>` and `<li>`             |
-| Monospaced Code Formats | `<code>` or `{@code ...}`     |
-| Strong Emphasis         | `<strong>`                    |
+| Purpose | Tag |
+| --- | --- |
+| Paragraphs | `<p>` |
+| Class headings | `<h2>`, `<h3>` |
+| Method headings | `<h4>`, `<h5>` |
+| Lists | `<ul>`, `<ol>`, `<li>` |
+| Code / complexity | `<code>` or `{@code ...}` |
+| Emphasis | `<strong>` |
 
 ```java
 /**
  * <h4>Recursive Factorial</h4>
  * <p>
- * Computes the factorial of an integer recursively.
+ * Computes the factorial of a non-negative integer recursively.
  * </p>
  * <ul>
- *   <li><strong>Time Complexity:</strong> <code>O(N)</code> - N recursive calls.</li>
- *   <li><strong>Space Complexity:</strong> <code>O(N)</code> - N stack frames.</li>
+ *   <li><strong>Time Complexity:</strong> <code>O(N)</code> — N recursive calls.</li>
+ *   <li><strong>Space Complexity:</strong> <code>O(N)</code> — N stack frames.</li>
  * </ul>
  *
- * @param n The number whose factorial is computed.
- * @return The factorial of n.
+ * @param n the number whose factorial is computed
+ * @return the factorial of {@code n}
  */
 ```
 
 ---
 
-## 💬 Commit Message Guidelines
+## Pull Requests and Commit Messages
 
-We enforce clean, professional Git logs following conventional styles to track changes transparently.
+Before opening a pull request:
 
-### Message Structural Format
+1. Run `mvn clean test` and make sure all tests pass.
+2. Run `mvn javadoc:javadoc` and verify there are no Javadoc errors or warnings.
+3. Rebase onto the latest `upstream/master`.
+
+Use conventional commit messages when possible:
 
 ```text
-<type>(<scope>): <subject>
-
-<body>
+<type>(<scope>): <short description>
 ```
 
-### Commit Types
+Common types: `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`.
 
-- `feat`: A new algorithm implementation or framework addition.
-- `fix`: A fix for a bug, arithmetic overflow, or logic flaw.
-- `docs`: Documentation-only updates (README, Javadoc).
-- `test`: Adding or refining test suites.
-- `refactor`: Structural changes that neither fix bugs nor add new features.
-- `perf`: Changes aimed at improving processing speeds or reducing memory footprint.
-
-### Examples
+Examples:
 
 ```text
-feat(parallel): add forkjoin recursive task for array sum
-fix(factorial): resolve potential integer overflow using BigInteger
+feat(parallel): add ForkJoin recursive task for array sum
+fix(factorial): avoid integer overflow using BigInteger
+docs(sorting): clarify Quicksort space complexity in Javadoc
 ```

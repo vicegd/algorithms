@@ -1,21 +1,19 @@
 # Security & Reliability Policy
 
-This is an educational repository containing fundamental algorithm implementations. It is not a production library, and it does not handle network requests, authentication, or sensitive user data.
+This is an educational repository of algorithm implementations. It is not a production library and does not handle network requests, authentication, or sensitive user data, so a private disclosure process is not required.
 
-Therefore, we do not require complex or private disclosure processes.
+## What Counts as a Reliability Issue
 
-### What we consider a "Security" or "Reliability" flaw:
-In the context of algorithmic engineering, we care deeply about computational stability. We consider the following to be critical issues:
-* **Arithmetic Overflows:** Operations exceeding 32-bit/64-bit bounds.
-* **Resource Exhaustion:** Infinite loops, severe memory leaks, or recursive stack overflows.
-* **Concurrency Deadlocks:** Thread freezing in parallel implementations.
+In the context of this repository, critical issues include:
 
-### How to report an issue
-**Just open a standard GitHub Issue!** We believe that discussing algorithmic flaws, edge-case failures, and memory limits openly is a fantastic learning opportunity for all. 
+- **Arithmetic overflows:** Operations exceeding 32-bit or 64-bit bounds.
+- **Resource exhaustion:** Infinite loops, memory leaks, or unintended stack overflows.
+- **Concurrency bugs:** Deadlocks or race conditions in parallel implementations.
 
-1. Go to the **Issues** tab.
-2. Create a new issue describing the flaw.
-3. Provide a minimal code snippet or the array of numbers that causes the algorithm to break.
-4. If you have a fix in mind, feel free to open a Pull Request directly referencing the issue.
+## Reporting an Issue
 
-Thank you for helping us keep these foundations stable and mathematically sound!
+Open a standard [GitHub Issue](https://github.com/vicegd/algorithms/issues):
+
+1. Describe the flaw and the affected class or method.
+2. Include a minimal code snippet or input dataset that reproduces the problem.
+3. If you already have a fix, feel free to open a pull request referencing the issue.
