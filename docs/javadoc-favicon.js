@@ -1,8 +1,16 @@
-// Adds the site icon to the browser tab (used by the landing page and, through javadoc --add-script, by every Javadoc page).
+// Added to every Javadoc page (javadoc --add-script): use the site icon in the browser tab.
+// ICO/PNG first for Safari, which does not support SVG favicons.
 (function () {
-  var link = document.createElement('link');
-  link.rel = 'icon';
-  link.type = 'image/svg+xml';
-  link.href = '/algorithms/favicon.svg';
-  document.head.appendChild(link);
+  [
+    {href: '/algorithms/favicon.ico', sizes: '48x48'},
+    {href: '/algorithms/favicon-32.png', sizes: '32x32', type: 'image/png'},
+    {href: '/algorithms/favicon.svg', sizes: 'any', type: 'image/svg+xml'},
+  ].forEach(function (icon) {
+    var link = document.createElement('link');
+    link.rel = 'icon';
+    link.href = icon.href;
+    link.sizes = icon.sizes;
+    if (icon.type) link.type = icon.type;
+    document.head.appendChild(link);
+  });
 })();
