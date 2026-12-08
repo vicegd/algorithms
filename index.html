@@ -45,7 +45,12 @@
                    Helvetica, Arial, sans-serif;
       line-height: 1.6;
       overflow-x: hidden;
+      /* Keep the footer at the bottom of the window when the page is short */
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
+    body > .fam-footer { margin-top: auto; }
 
     /* ── Noise texture overlay ── */
     body::before {
