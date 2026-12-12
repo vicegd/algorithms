@@ -62,8 +62,7 @@ public class Combinations {
 
         // Fill the table using the recurrence relation
         for (int i = 1; i <= n; i++) {
-            // We only need to calculate up to 'k' or 'i', whichever is smaller
-            for (int j = 1; j <= Math.min(i - 1, k); j++) {
+            for (int j = 1; j <= k; j++) {
                 table[i][j] = table[i - 1][j - 1] + table[i - 1][j];
             }
         }
