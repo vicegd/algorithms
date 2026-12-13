@@ -36,14 +36,14 @@ public class Permutations {
      * @param setSize The total number of elements (N) in the domain.
      */
     public Permutations(int setSize) {
-        this.setSize = setSize;
+        this.setSize = setSize; //n
         
         // Populate the domain with sequential integers [0, 1, 2, ..., N-1]
-        this.elementDomain = IntStream.range(0, setSize).toArray();
+        this.elementDomain = IntStream.range(0, setSize).toArray(); //v
         
-        this.currentPermutation = new int[setSize];
-        this.isElementUsed = new boolean[setSize];
-        this.permutationCount = 0;
+        this.currentPermutation = new int[setSize]; //sol
+        this.isElementUsed = new boolean[setSize]; //marked
+        this.permutationCount = 0; //nsol
     }
 
     /**
@@ -59,7 +59,7 @@ public class Permutations {
      * @param depthLevel The current depth in the state space tree, representing the 
      * position in the permutation vector being filled.
      */
-    private void backtrack(int depthLevel) {
+    private void backtrack(int depthLevel) { //level
         // Base Case: A complete permutation of size N has been assembled
         if (depthLevel == setSize) {
             permutationCount++;
