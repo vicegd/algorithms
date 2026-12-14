@@ -114,11 +114,11 @@ public abstract class BranchAndBound {
             return;
         } 
         
-        List<Node> pathLineage = nodeHeap.extractUsedNodesFrom(bestNode);
+        List<Node> pathToSolution = nodeHeap.extractUsedNodesFrom(bestNode);
 
         // Iterate backwards through the lineage list to print chronologically from root to leaf
-        for (int i = 0; i < pathLineage.size(); i++) {
-            Node chronologicalStep = pathLineage.get(pathLineage.size() - 1 - i);
+        for (int i = 0; i < pathToSolution.size(); i++) {
+            Node chronologicalStep = pathToSolution.get(pathToSolution.size() - 1 - i);
             
             if (i == 0) {
                 log.debug("Original State:");

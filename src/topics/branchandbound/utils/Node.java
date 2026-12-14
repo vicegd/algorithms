@@ -111,11 +111,6 @@ public abstract class Node implements Comparable<Node> {
         return Objects.equals(this.toString(), other.toString());
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(toString());
-    }
-
     /**
      * Establishes the preliminary upper-bound limit to trigger the initial pruning phase.
      * <p>
