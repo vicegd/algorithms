@@ -112,6 +112,16 @@ public abstract class Node implements Comparable<Node> {
     }
 
     /**
+     * Consistent with {@link #equals(Object)}: two nodes that represent the same state have the same hash.
+     * The heap keeps the explored states in a {@code HashSet}; without this method, repeated states are
+     * never recognised, the search explores them again and again, and it runs out of memory.
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(toString());
+    }
+
+    /**
      * Establishes the preliminary upper-bound limit to trigger the initial pruning phase.
      * <p>
      * By default, this assumes no prior domain knowledge, returning the maximum 
