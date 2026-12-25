@@ -47,7 +47,7 @@ algorithms/
 │   └── topics/                         # Implementations, tests, and benchmarks
 │       ├── foundation/                 # Getting started, search, max pairwise product, data structures
 │       │   └── structures/             # Java Collections examples (ArrayList, ArrayDeque, LinkedList, Stack, TreeSet…)
-│       ├── datastructures/             # Data structures and recursion from scratch (list, queue, hash set, tree, heap, graph, topological order, union-find)
+│       ├── datastructures/             # Data structures and recursion from scratch (list, queue, hash set, tree, heap, graph, topological order, union-find), and advanced ones (AVL, B-tree, Fenwick, segment tree, trie, strong components, maximum flow)
 │       ├── sorting/                    # Sorting algorithms (Bubble, Insertion, Selection, Shellsort, Quicksort, Mergesort, Heapsort, Counting, Radix)
 │       │   └── utils/                  # Shared sorting utilities & interface
 │       ├── bruteforce/                 # Avoiding repeated work (prefix sums, two pointers, sliding windows)
@@ -59,7 +59,12 @@ algorithms/
 │       ├── branchandbound/             # Branch & Bound methods
 │       │   └── utils/                  # Core B&B framework (BranchAndBound, Heap, Node…)
 │       │       └── threads/            # Thread-safe B&B variants (BranchAndBoundThreads, HeapThreads, WorkerThread)
-│       └── parallel/                   # Parallel algorithms (Fork/Join)
+│       ├── parallel/                   # Parallel algorithms (Fork/Join)
+│       ├── largedata/                  # External sorting, data streams, Bloom filter, LRU cache
+│       ├── strings/                    # Searching in text (Knuth-Morris-Pratt, Rabin-Karp)
+│       ├── geometry/                   # Convex hull and closest pair of points
+│       ├── randomized/                 # Shuffle and Miller-Rabin
+│       └── approximation/              # Sharing work, traveling salesman from the tree, local search
 ├── docs/                               # GitHub Pages landing page
 ├── .github/
 │   ├── workflows/
@@ -97,6 +102,48 @@ algorithms/
 - Union-Find (disjoint sets)
 
 Theory: [First Steps](https://learnalgorithms.dev/concepts/first-steps) and [Trees and Graphs](https://learnalgorithms.dev/concepts/trees-and-graphs)
+
+### Advanced Data Structures
+
+- AVL Tree
+- B-Tree
+- Fenwick Tree
+- Segment Tree
+- Trie
+
+Theory: [Advanced Data Structures](https://learnalgorithms.dev/concepts/advanced-data-structures)
+
+### Graphs, Text and Geometry
+
+- Bipartite Matching
+- Closest Pair of Points
+- Convex Hull (Andrew)
+- Knuth-Morris-Pratt
+- Maximum Flow (Edmonds-Karp)
+- Rabin-Karp
+- Strongly Connected Components (Kosaraju)
+
+Theory: [Graphs, Text and Geometry](https://learnalgorithms.dev/concepts/graphs-text-and-geometry)
+
+### Large Data and Online Decisions
+
+- Bloom Filter
+- External Sorting (merge of sorted runs)
+- Frequent Elements (Misra-Gries)
+- LRU Cache
+- Reservoir Sampling
+
+Theory: [Large Data and Online Decisions](https://learnalgorithms.dev/concepts/large-data-and-online-decisions)
+
+### Randomness and Approximation
+
+- Fisher-Yates Shuffle
+- Local Search for the Traveling Salesman (2-opt and simulated annealing)
+- Miller-Rabin (primality)
+- Sharing Work among Machines
+- Traveling Salesman from the Spanning Tree
+
+Theory: [Randomness and Approximation](https://learnalgorithms.dev/concepts/randomness-and-approximation)
 
 ### Principles of Algorithmics
 
@@ -180,21 +227,24 @@ Theory: [Greedy Algorithms](https://learnalgorithms.dev/concepts/greedy-algorith
 - Combinations
 - Fibonacci Sequence
 - Floyd-Warshall (All-Pairs Shortest Path)
+- Matrix Chain Multiplication
 - String Interleaving
+- Traveling Salesman with Subsets (Held-Karp)
 
 Theory: [Dynamic Programming](https://learnalgorithms.dev/concepts/dynamic-programming)
 
 ### Backtracking
 
 - Agent-Task Assignment
-- Paths in a Graph (all, simple, shortest, and longest; with and without pruning)
-- Permutations Generation
-- Subset Sum
 - Knight's Tour (All Solutions)
 - Knight's Tour (First Solution)
 - N-Queens (All Solutions)
 - N-Queens (First Solution)
+- Paths in a Graph (all, simple, shortest, and longest; with and without pruning)
+- Permutations Generation
 - String Interleaving Generator
+- Subset Sum
+- Tic-tac-toe (minimax and alpha-beta pruning)
 - Traveling Salesman (with and without pruning)
 
 Theory: [Backtracking](https://learnalgorithms.dev/concepts/backtracking)

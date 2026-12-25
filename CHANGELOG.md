@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.0.8] - 2026-12-25
+
+### Added
+
+- **Advanced data structures:** `AvlTree`, `BTree`, `FenwickTree`, `SegmentTree` and `Trie`.
+- **Graphs:** `StrongComponents` (Kosaraju), `MaximumFlow` (Edmonds-Karp) and `BipartiteMatching`.
+- **Text and geometry:** New packages `topics.strings` (`KnuthMorrisPratt`, `RabinKarp`) and `topics.geometry` (`ConvexHull`, `ClosestPair`).
+- **Large data:** New package `topics.largedata` with `ExternalSort`, `Streams`, `BloomFilter` and `LruCache`.
+- **Randomness and approximation:** New packages `topics.randomized` (`Shuffle`, `MillerRabin`) and `topics.approximation` (`LoadBalancing`, `TourFromTree`, `LocalSearch`).
+- **Dynamic programming and backtracking:** `MatrixChain`, `HeldKarp`, and `TicTacToe` with minimax and alpha-beta pruning.
+
 ## [1.0.7] - 2026-12-25
 
 ### Added
