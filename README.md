@@ -122,7 +122,7 @@ Theory: [Principles of Algorithmics](https://learnalgorithms.dev/concepts/princi
 - Direct Selection Sort
 - Heapsort
 - Mergesort
-- Quicksort (Median-of-Three)
+- Quicksort (Median-of-Three, and with a three-way partition)
 - Radix Sort (LSD - Least Significant Digit)
 - Shellsort
 

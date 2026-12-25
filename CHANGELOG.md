@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.0.7] - 2026-12-25
+
+### Added
+
+- **Quicksort with a three-way partition:** `QuicksortThreeWay`, which is not quadratic when there are many repeated elements.
+
+### Changed
+
+- **Greedy Change:** `calculateCoins` returns `null` when the greedy choices do not manage to pay the amount. Before, it returned an incomplete solution that looked like a complete one.
+
 ## [1.0.6] - 2026-12-25
 
 ### Added

@@ -45,7 +45,8 @@ public class Change {
      *
      * @param amount The target amount to return (must be non-negative).
      * @param coins  The available coin denominations, <strong>sorted in descending order</strong>.
-     * @return An array of the same length as <code>coins</code>, representing the count of each coin used.
+     * @return An array of the same length as <code>coins</code>, representing the count of each coin used,
+     *         or <code>null</code> if the greedy choices do not manage to pay the whole amount.
      */
     public int[] calculateCoins(int amount, int[] coins) {
         if (amount < 0) {
@@ -74,7 +75,7 @@ public class Change {
             log.trace("Target amount: {}. Remaining unresolved amount: {}", amount, remainingAmount);
         }
 
-        // Note: If remainingAmount > 0 here, it means the given coins cannot make exact change.
-        return solution;
+        // Something is left to pay: the greedy choices did not reach a solution
+        return remainingAmount == 0 ? solution : null;
     }
 }

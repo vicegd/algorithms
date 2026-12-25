@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * <h2>Validation Suite for Greedy Coin Change</h2>
@@ -68,5 +69,13 @@ class ChangeTest {
         
         log.trace("Demonstrating Greedy Trap 2. Target: {}. Greedy used 4 coins. Optimal is 3.", amount);
         assertArrayEquals(expectedGreedySolution, result, "Algorithm behavior deviated from standard Greedy path.");
+    }
+
+    @Test
+    @DisplayName("Should return null when the greedy choices cannot pay the amount")
+    void shouldReturnNullWhenItDoesNotReachASolution() {
+        // Greedy takes 50 and cannot pay the other 10, although 20 + 20 + 20 is a solution
+        assertNull(changeCalculator.calculateCoins(60, new int[] {50, 20}));
+        assertArrayEquals(new int[] {0, 0}, changeCalculator.calculateCoins(0, new int[] {50, 20}));
     }
 }
