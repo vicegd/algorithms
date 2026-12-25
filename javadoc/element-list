@@ -1,4 +1,6 @@
+topics.approximation
 topics.backtracking.agents
+topics.backtracking.games
 topics.backtracking.knighttour
 topics.backtracking.nqueens
 topics.backtracking.paths
@@ -38,8 +40,10 @@ topics.dynamic.combinations
 topics.dynamic.fibonacci
 topics.dynamic.floyd
 topics.dynamic.knapsack
+topics.dynamic.matrixchain
 topics.dynamic.river
 topics.dynamic.stringinterleaving
+topics.dynamic.tsp
 topics.foundation.factorial
 topics.foundation.helloworld
 topics.foundation.maximum
@@ -47,6 +51,7 @@ topics.foundation.maxpairwise
 topics.foundation.search
 topics.foundation.structures
 topics.foundation.sum
+topics.geometry
 topics.greedy.activities
 topics.greedy.agents
 topics.greedy.change
@@ -58,12 +63,14 @@ topics.greedy.rapiddefense
 topics.greedy.shortestpaths
 topics.greedy.stringinterleaving
 topics.greedy.tsp
+topics.largedata
 topics.parallel.cuberoot
 topics.parallel.fibonacci
 topics.parallel.fileprocessing
 topics.parallel.square
 topics.parallel.sum
 topics.parallel.utils
+topics.randomized
 topics.sorting.bubble
 topics.sorting.counting
 topics.sorting.heapsort
@@ -74,3 +81,4 @@ topics.sorting.radix
 topics.sorting.selection
 topics.sorting.shellsort
 topics.sorting.utils
+topics.strings
