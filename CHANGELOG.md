@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.0.4] - 2026-12-25
+
+### Added
+
+- **Data Structures:** New package `topics.datastructures` with the structures explained in chapter 0 of [learnalgorithms.dev](https://learnalgorithms.dev/concepts/before-you-start), written from scratch and with tests: dynamic array, linked list, circular queue, balanced brackets, hash set, binary search tree, min-heap, graph search and union-find, plus a first look at recursion.
+
 ## [1.0.3] - 2026-12-05
 
 ### Maintenance

@@ -47,6 +47,7 @@ algorithms/
 │   └── topics/                         # Implementations, tests, and benchmarks
 │       ├── foundation/                 # Getting started, search, max pairwise product, data structures
 │       │   └── structures/             # Java Collections examples (ArrayList, ArrayDeque, LinkedList, Stack, TreeSet…)
+│       ├── datastructures/             # Data structures and recursion from scratch (list, queue, hash set, tree, heap, graph, union-find)
 │       ├── sorting/                    # Sorting algorithms (Bubble, Insertion, Selection, Quicksort, Mergesort)
 │       │   └── utils/                  # Shared sorting utilities & interface
 │       ├── divideconquer/              # Divide & Conquer strategies
@@ -79,6 +80,21 @@ algorithms/
 ---
 
 ## Topics and Implementations
+
+### 0. Data Structures and Recursion
+
+- Balanced Brackets (with a stack)
+- Binary Search Tree
+- Circular Queue
+- Dynamic Array (with amortized growth)
+- Graph Search (breadth-first, depth-first, and connected components)
+- Hash Set (with chaining)
+- Linked List
+- Min-Heap (priority queue)
+- Recursion (factorial, order of the calls, and climbing stairs)
+- Union-Find (disjoint sets)
+
+Theory: [Before You Start](https://learnalgorithms.dev/concepts/before-you-start)
 
 ### 1. Principles of Algorithmics
 
