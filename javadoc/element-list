@@ -12,6 +12,15 @@ topics.branchandbound.rectangles
 topics.branchandbound.stringinterleaving
 topics.branchandbound.utils
 topics.branchandbound.utils.threads
+topics.datastructures.arrays
+topics.datastructures.disjointsets
+topics.datastructures.graphs
+topics.datastructures.hashing
+topics.datastructures.heaps
+topics.datastructures.lists
+topics.datastructures.queues
+topics.datastructures.recursion
+topics.datastructures.trees
 topics.divideconquer.factorial
 topics.divideconquer.fibonacci
 topics.divideconquer.gcd
