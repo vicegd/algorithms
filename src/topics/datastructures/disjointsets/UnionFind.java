@@ -13,7 +13,7 @@ package topics.datastructures.disjointsets;
  * </ul>
  *
  * @author vicegd
- * @see <a href="https://learnalgorithms.dev/concepts/before-you-start/disjoint-sets">Lesson at learnalgorithms.dev</a>
+ * @see <a href="https://learnalgorithms.dev/concepts/trees-and-graphs/disjoint-sets">Lesson at learnalgorithms.dev</a>
  */
 public class UnionFind {
 

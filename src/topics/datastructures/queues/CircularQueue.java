@@ -13,7 +13,7 @@ package topics.datastructures.queues;
  * </ul>
  *
  * @author vicegd
- * @see <a href="https://learnalgorithms.dev/concepts/before-you-start/stacks-and-queues">Lesson at learnalgorithms.dev</a>
+ * @see <a href="https://learnalgorithms.dev/concepts/first-steps/stacks-and-queues">Lesson at learnalgorithms.dev</a>
  */
 public class CircularQueue {
 

@@ -16,7 +16,7 @@ import java.util.Arrays;
  * </ul>
  *
  * @author vicegd
- * @see <a href="https://learnalgorithms.dev/concepts/before-you-start/arrays-and-linked-lists">Lesson at learnalgorithms.dev</a>
+ * @see <a href="https://learnalgorithms.dev/concepts/first-steps/arrays-and-linked-lists">Lesson at learnalgorithms.dev</a>
  */
 public class DynamicArray {
 

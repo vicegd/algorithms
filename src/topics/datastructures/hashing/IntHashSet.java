@@ -16,7 +16,7 @@ import java.util.List;
  * </ul>
  *
  * @author vicegd
- * @see <a href="https://learnalgorithms.dev/concepts/before-you-start/hash-tables">Lesson at learnalgorithms.dev</a>
+ * @see <a href="https://learnalgorithms.dev/concepts/first-steps/hash-tables">Lesson at learnalgorithms.dev</a>
  */
 public class IntHashSet {
 

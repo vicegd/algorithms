@@ -19,7 +19,7 @@ import java.util.Queue;
  * </ul>
  *
  * @author vicegd
- * @see <a href="https://learnalgorithms.dev/concepts/before-you-start/graphs">Lesson at learnalgorithms.dev</a>
+ * @see <a href="https://learnalgorithms.dev/concepts/trees-and-graphs/graphs">Lesson at learnalgorithms.dev</a>
  */
 public final class GraphSearch {
 

@@ -13,7 +13,7 @@ package topics.datastructures.recursion;
  * </ul>
  *
  * @author vicegd
- * @see <a href="https://learnalgorithms.dev/concepts/before-you-start/recursion">Lesson at learnalgorithms.dev</a>
+ * @see <a href="https://learnalgorithms.dev/concepts/first-steps/recursion">Lesson at learnalgorithms.dev</a>
  */
 public final class Recursion {
 

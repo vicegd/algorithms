@@ -94,7 +94,7 @@ algorithms/
 - Recursion (factorial, order of the calls, and climbing stairs)
 - Union-Find (disjoint sets)
 
-Theory: [Before You Start](https://learnalgorithms.dev/concepts/before-you-start)
+Theory: [First Steps](https://learnalgorithms.dev/concepts/first-steps) and [Trees and Graphs](https://learnalgorithms.dev/concepts/trees-and-graphs)
 
 ### 1. Principles of Algorithmics
 
