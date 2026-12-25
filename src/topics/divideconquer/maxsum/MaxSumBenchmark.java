@@ -7,7 +7,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * <p>
  * This benchmarking utility shows the performance differences 
  * between algorithmic complexities: Cubic O(N&sup3;), Quadratic O(N&sup2;), 
- * and Linearithmic O(N log N).
+ * Linearithmic O(N log N), and Linear O(N).
  * </p>
  *
  * <h3>Educational Note</h3>
@@ -24,9 +24,9 @@ public class MaxSumBenchmark {
         MaxSum engine = new MaxSum();
 
         System.out.println("=======================================================================");
-        System.out.println("   BENCHMARKING MAXIMUM SUBARRAY SUM: O(N³) vs O(N²) vs O(N log N) ");
+        System.out.println("   BENCHMARKING MAXIMUM SUBARRAY SUM: O(N³) vs O(N²) vs O(N log N) vs O(N)");
         System.out.println("=======================================================================");
-        System.out.printf("%-12s | %-15s | %-15s | %-15s%n", "Array Size", "Cubic O(N³)", "Quadratic O(N²)", "D&C O(N log N)");
+        System.out.printf("%-12s | %-15s | %-15s | %-15s | %-15s%n", "Array Size", "Cubic O(N³)", "Quadratic O(N²)", "D&C O(N log N)", "Kadane O(N)");
         System.out.println("-----------------------------------------------------------------------");
 
         // Capped at 4096 to prevent the Cubic algorithm from freezing the execution environment.
@@ -53,9 +53,14 @@ public class MaxSumBenchmark {
             engine.maxSubarrayDivideAndConquer(v);
             long t6 = System.currentTimeMillis();
 
+            // 4. Measure Linear Time O(N)
+            long t7 = System.currentTimeMillis();
+            engine.maxSubarrayLinear(v);
+            long t8 = System.currentTimeMillis();
+
             // Output formatted results
-            System.out.printf("N = %-8d | %-12d ms | %-12d ms | %-12d ms%n", 
-                              n, (t2 - t1), (t4 - t3), (t6 - t5));
+            System.out.printf("N = %-8d | %-12d ms | %-12d ms | %-12d ms | %-12d ms%n", 
+                              n, (t2 - t1), (t4 - t3), (t6 - t5), (t8 - t7));
         }
         System.out.println("=======================================================================");
     }

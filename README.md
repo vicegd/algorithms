@@ -47,9 +47,10 @@ algorithms/
 │   └── topics/                         # Implementations, tests, and benchmarks
 │       ├── foundation/                 # Getting started, search, max pairwise product, data structures
 │       │   └── structures/             # Java Collections examples (ArrayList, ArrayDeque, LinkedList, Stack, TreeSet…)
-│       ├── datastructures/             # Data structures and recursion from scratch (list, queue, hash set, tree, heap, graph, union-find)
+│       ├── datastructures/             # Data structures and recursion from scratch (list, queue, hash set, tree, heap, graph, topological order, union-find)
 │       ├── sorting/                    # Sorting algorithms (Bubble, Insertion, Selection, Shellsort, Quicksort, Mergesort, Heapsort, Counting, Radix)
 │       │   └── utils/                  # Shared sorting utilities & interface
+│       ├── bruteforce/                 # Avoiding repeated work (prefix sums, two pointers, sliding windows)
 │       ├── divideconquer/              # Divide & Conquer strategies
 │       ├── dynamic/                    # Dynamic Programming
 │       ├── greedy/                     # Greedy Algorithms
@@ -92,6 +93,7 @@ algorithms/
 - Linked List
 - Min-Heap (priority queue)
 - Recursion (factorial, order of the calls, and climbing stairs)
+- Topological Order (Kahn and depth-first, with cycle detection)
 - Union-Find (disjoint sets)
 
 Theory: [First Steps](https://learnalgorithms.dev/concepts/first-steps) and [Trees and Graphs](https://learnalgorithms.dev/concepts/trees-and-graphs)
@@ -126,6 +128,14 @@ Theory: [Principles of Algorithmics](https://learnalgorithms.dev/concepts/princi
 
 Theory: [Sorting](https://learnalgorithms.dev/concepts/sorting)
 
+### Brute Force
+
+- Prefix Sums
+- Sliding Window (fixed and variable size)
+- Two Pointers (pair with a given sum)
+
+Theory: [Brute Force](https://learnalgorithms.dev/concepts/brute-force)
+
 ### Divide and Conquer
 
 - Binary Search
@@ -133,7 +143,7 @@ Theory: [Sorting](https://learnalgorithms.dev/concepts/sorting)
 - Fibonacci Sequence
 - Greatest Common Divisor
 - Majority Element
-- Maximum Subarray Sum
+- Maximum Subarray Sum (from cubic to linear)
 - Median Calculation
 - Mode Calculation
 - Sequential Search
@@ -145,6 +155,7 @@ Theory: [Divide and Conquer](https://learnalgorithms.dev/concepts/divide-and-con
 ### Greedy Algorithms
 
 - 0/1 Knapsack
+- Activity Selection
 - Agent-Task Assignment
 - Coin Change
 - Dijkstra (Shortest Paths)

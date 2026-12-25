@@ -1,5 +1,6 @@
 package topics.divideconquer.maxsum;
 
+import java.util.Random;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -9,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /**
  * <h2>Validation Suite for Maximum Subarray Sum</h2>
  * <p>
- * Ensures all three algorithmic paradigms produce identical 
+ * Ensures all the algorithmic paradigms produce identical 
  * results, including handling edge cases like all-negative arrays.
  * </p>
  *
@@ -56,5 +57,19 @@ class MaxSumTest {
         assertEquals(expected, max.maxSubarrayCubic(v), "Cubic failed on negatives");
         assertEquals(expected, max.maxSubarrayQuadratic(v), "Quadratic failed on negatives");
         assertEquals(expected, max.maxSubarrayDivideAndConquer(v), "D&C failed on negatives");
+        assertEquals(expected, max.maxSubarrayLinear(v), "Linear failed on negatives");
+    }
+
+    @Test
+    @DisplayName("All algorithms agree on random arrays")
+    void shouldAgreeOnRandomArrays() {
+        var random = new Random(1);
+        for (int round = 0; round < 500; round++) {
+            int[] v = random.ints(1 + random.nextInt(12), -10, 11).toArray();
+            int expected = max.maxSubarrayCubic(v);
+            assertEquals(expected, max.maxSubarrayQuadratic(v));
+            assertEquals(expected, max.maxSubarrayDivideAndConquer(v));
+            assertEquals(expected, max.maxSubarrayLinear(v));
+        }
     }
 }

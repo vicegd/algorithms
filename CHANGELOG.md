@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.0.6] - 2026-12-25
+
+### Added
+
+- **Topological Order:** `TopologicalOrder`, with a queue (Kahn) and with a depth-first search, and cycle detection.
+- **Avoiding Repeated Work:** New package `topics.bruteforce.repeatedwork` with prefix sums, two pointers and sliding windows.
+- **Activity Selection:** `ActivitySelection`, the greedy algorithm that takes the activity that ends first.
+- **Maximum Subarray:** Linear version (Kadane's algorithm) in `MaxSum`, also in its benchmark.
+
 ## [1.0.5] - 2026-12-25
 
 ### Added

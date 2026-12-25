@@ -4,10 +4,12 @@ package topics.divideconquer.maxsum;
  * <h2>Maximum Subarray Sum</h2>
  * <p>
  * Finds the contiguous subsequence with the largest sum. The class goes from a
- * cubic brute-force approach to an <code>O(N log N)</code> Divide &amp; Conquer approach.
+ * cubic brute-force approach to an <code>O(N log N)</code> Divide &amp; Conquer approach,
+ * and to a single pass in <code>O(N)</code> (Kadane's algorithm).
  * </p>
  *
  * @author vicegd
+ * @see <a href="https://learnalgorithms.dev/concepts/divide-and-conquer/maximum-subarray">Lesson at learnalgorithms.dev</a>
  */
 public class MaxSum {
 
@@ -123,5 +125,27 @@ public class MaxSum {
      */
     private int biggest(int a, int b, int c) { 
         return Math.max(a, Math.max(b, c));
+    }
+
+    /**
+     * <h4>4. Kadane's Algorithm O(N)</h4>
+     * <p>
+     * The best subarray that ends at each position either extends the best one that
+     * ends at the previous position, or starts again here.
+     * </p>
+     *
+     * @param v Array of integers.
+     * @return The maximum contiguous sum.
+     */
+    public int maxSubarrayLinear(int[] v) {
+        if (v == null || v.length == 0) return 0;
+
+        int endingHere = v[0];
+        int best = v[0];
+        for (int i = 1; i < v.length; i++) {
+            endingHere = Math.max(v[i], endingHere + v[i]);
+            best = Math.max(best, endingHere);
+        }
+        return best;
     }
 }
