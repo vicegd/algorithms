@@ -12,6 +12,7 @@ topics.branchandbound.rectangles
 topics.branchandbound.stringinterleaving
 topics.branchandbound.utils
 topics.branchandbound.utils.threads
+topics.bruteforce.repeatedwork
 topics.datastructures.arrays
 topics.datastructures.disjointsets
 topics.datastructures.graphs
@@ -46,6 +47,7 @@ topics.foundation.maxpairwise
 topics.foundation.search
 topics.foundation.structures
 topics.foundation.sum
+topics.greedy.activities
 topics.greedy.agents
 topics.greedy.change
 topics.greedy.disk
