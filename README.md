@@ -48,7 +48,7 @@ algorithms/
 │       ├── foundation/                 # Getting started, search, max pairwise product, data structures
 │       │   └── structures/             # Java Collections examples (ArrayList, ArrayDeque, LinkedList, Stack, TreeSet…)
 │       ├── datastructures/             # Data structures and recursion from scratch (list, queue, hash set, tree, heap, graph, union-find)
-│       ├── sorting/                    # Sorting algorithms (Bubble, Insertion, Selection, Quicksort, Mergesort)
+│       ├── sorting/                    # Sorting algorithms (Bubble, Insertion, Selection, Shellsort, Quicksort, Mergesort, Heapsort, Counting, Radix)
 │       │   └── utils/                  # Shared sorting utilities & interface
 │       ├── divideconquer/              # Divide & Conquer strategies
 │       ├── dynamic/                    # Dynamic Programming
@@ -81,7 +81,7 @@ algorithms/
 
 ## Topics and Implementations
 
-### 0. Data Structures and Recursion
+### Data Structures and Recursion
 
 - Balanced Brackets (with a stack)
 - Binary Search Tree
@@ -96,7 +96,7 @@ algorithms/
 
 Theory: [First Steps](https://learnalgorithms.dev/concepts/first-steps) and [Trees and Graphs](https://learnalgorithms.dev/concepts/trees-and-graphs)
 
-### 1. Principles of Algorithmics
+### Principles of Algorithmics
 
 - Hello World (minimal class structure)
 - Sum of a List
@@ -109,20 +109,24 @@ Theory: [First Steps](https://learnalgorithms.dev/concepts/first-steps) and [Tre
 
 Theory: [Principles of Algorithmics](https://learnalgorithms.dev/concepts/principles-of-algorithmics)
 
-### 2. Sorting
+### Sorting
 
 - Bidirectional Bubble Sort (Cocktail Shaker Sort)
 - Binary Insertion Sort
 - Bubble Sort
 - Bubble Sort with Sentinel
+- Counting Sort
 - Direct Insertion Sort
 - Direct Selection Sort
+- Heapsort
 - Mergesort
 - Quicksort (Median-of-Three)
+- Radix Sort (LSD - Least Significant Digit)
+- Shellsort
 
 Theory: [Sorting](https://learnalgorithms.dev/concepts/sorting)
 
-### 3. Divide and Conquer
+### Divide and Conquer
 
 - Binary Search
 - Factorial Calculation
@@ -138,11 +142,12 @@ Theory: [Sorting](https://learnalgorithms.dev/concepts/sorting)
 
 Theory: [Divide and Conquer](https://learnalgorithms.dev/concepts/divide-and-conquer)
 
-### 4. Greedy Algorithms
+### Greedy Algorithms
 
 - 0/1 Knapsack
 - Agent-Task Assignment
 - Coin Change
+- Dijkstra (Shortest Paths)
 - Disk Packing
 - Fractional Knapsack
 - Knight's Tour
@@ -155,9 +160,10 @@ Theory: [Divide and Conquer](https://learnalgorithms.dev/concepts/divide-and-con
 
 Theory: [Greedy Algorithms](https://learnalgorithms.dev/concepts/greedy-algorithms)
 
-### 5. Dynamic Programming
+### Dynamic Programming
 
 - 0/1 Knapsack
+- Bellman-Ford (Shortest Paths with Negative Weights)
 - Cheaper Travel on the River
 - Coin Change
 - Combinations
@@ -167,7 +173,7 @@ Theory: [Greedy Algorithms](https://learnalgorithms.dev/concepts/greedy-algorith
 
 Theory: [Dynamic Programming](https://learnalgorithms.dev/concepts/dynamic-programming)
 
-### 6. Backtracking
+### Backtracking
 
 - Agent-Task Assignment
 - Paths in a Graph (all, simple, shortest, and longest; with and without pruning)
@@ -182,7 +188,7 @@ Theory: [Dynamic Programming](https://learnalgorithms.dev/concepts/dynamic-progr
 
 Theory: [Backtracking](https://learnalgorithms.dev/concepts/backtracking)
 
-### 7. Branch and Bound
+### Branch and Bound
 
 - Agent-Task Assignment
 - The 8-Puzzle
@@ -192,7 +198,7 @@ Theory: [Backtracking](https://learnalgorithms.dev/concepts/backtracking)
 
 Theory: [Branch and Bound](https://learnalgorithms.dev/concepts/branch-and-bound)
 
-### 8. Parallel Algorithms
+### Parallel Algorithms
 
 - Naive Recursive Fibonacci
 - Parallel Array Transformation (Fork/Join)

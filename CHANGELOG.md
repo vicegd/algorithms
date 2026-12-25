@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.0.5] - 2026-12-25
+
+### Added
+
+- **Sorting:** Shellsort, Heapsort and Radix Sort are back, together with the new Counting Sort, now that the course goes further than the subject it comes from.
+- **Shortest Paths:** `Dijkstra` (greedy) and `BellmanFord` (dynamic programming), next to the existing `FloydWarshall`.
+
+### Changed
+
+- **README:** The topics are no longer numbered, because their numbers did not match the chapters of learnalgorithms.dev.
+
 ## [1.0.4] - 2026-12-25
 
 ### Added
