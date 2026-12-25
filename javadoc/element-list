@@ -31,6 +31,7 @@ topics.divideconquer.mode
 topics.divideconquer.search
 topics.divideconquer.stringinterleaving
 topics.divideconquer.vectorsum
+topics.dynamic.bellmanford
 topics.dynamic.change
 topics.dynamic.combinations
 topics.dynamic.fibonacci
@@ -52,6 +53,7 @@ topics.greedy.knapsack
 topics.greedy.knighttour
 topics.greedy.plumber
 topics.greedy.rapiddefense
+topics.greedy.shortestpaths
 topics.greedy.stringinterleaving
 topics.greedy.tsp
 topics.parallel.cuberoot
@@ -61,8 +63,12 @@ topics.parallel.square
 topics.parallel.sum
 topics.parallel.utils
 topics.sorting.bubble
+topics.sorting.counting
+topics.sorting.heapsort
 topics.sorting.insertion
 topics.sorting.mergesort
 topics.sorting.quicksort
+topics.sorting.radix
 topics.sorting.selection
+topics.sorting.shellsort
 topics.sorting.utils
