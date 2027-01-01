@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algorithms: Java, JavaScript and Python</title>
+  <meta name="author" content="Vicente García Díaz" />
+  <meta name="description" content="Tested Java, JavaScript and Python implementations of the algorithms of the Algorithmics course: data structures, sorting, divide and conquer, greedy algorithms, dynamic programming, backtracking, branch and bound, parallel algorithms, graphs, text, geometry, and randomized and approximation algorithms." />
+  <meta name="theme-color" content="#0d1117" />
+  <!-- Safari does not support SVG favicons: it uses the ICO/PNG; other browsers use the SVG -->
+  <link rel="icon" href="/algorithms/favicon.ico?v=3" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/algorithms/favicon-32.png?v=3" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/algorithms/favicon.svg?v=3" />
+  <link rel="apple-touch-icon" href="/algorithms/apple-touch-icon.png?v=3" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Algorithms: Java, JavaScript and Python" />
+  <meta property="og:description" content="Tested Java, JavaScript and Python implementations of the algorithms of the Algorithmics course." />
+  <meta property="og:url" content="https://vicegd.github.io/algorithms/" />
+  <meta property="og:image" content="https://vicegd.github.io/algorithms/social-card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d1117;
+      --surface:   #161b22;
+      --border:    #30363d;
+      --accent:    #238636;
+      --accent2:   #c2410c;
+      --text:      #e6edf3;
+      --muted:     #8b949e;
+      --glow1:     #fb923c;
+      --glow2:     #3fb950;
+      --card-bg:   #161b22;
+      --radius:    12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      /* Keep the footer at the bottom of the window when the page is short */
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    body > .fam-footer { margin-top: auto; }
+
+    /* ── Noise texture overlay ── */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center;
+      padding: 2rem 1.5rem 2rem;
+      overflow: hidden;
+    }
+
+    /* Animated radial gradient blobs */
+    .hero-logo { position: relative; z-index: 1; margin: 1.25rem 0 0.5rem; border-radius: 20px; box-shadow: 0 8px 30px rgba(194,65,12,.35); }
+
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute; border-radius: 50%;
+      filter: blur(120px); opacity: 0.25; pointer-events: none;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .hero::before {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, #c2410c 0%, transparent 70%);
+      top: -200px; left: -200px;
+    }
+    .hero::after {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #238636 0%, transparent 70%);
+      bottom: -150px; right: -150px;
+      animation-delay: -6s;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(60px, 40px) scale(1.08); }
+    }
+
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      background: linear-gradient(135deg, #e6edf3 30%, #fb923c 70%, #ffd166 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+
+    /* CTA buttons */
+    .cta-group {
+      display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 1rem; font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+      position: relative; z-index: 1;
+    }
+    .btn:hover { transform: translateY(-3px); }
+
+    .btn-primary {
+      background: var(--accent2);
+      color: #fff;
+      box-shadow: 0 0 24px rgba(194, 65, 12, 0.45);
+    }
+    .btn-primary:hover {
+      background: #388bfd;
+      box-shadow: 0 0 36px rgba(56, 139, 253, 0.6);
+    }
+
+    .btn-secondary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 24px rgba(35, 134, 54, 0.4);
+    }
+    .btn-secondary:hover {
+      background: #2ea043;
+      box-shadow: 0 0 36px rgba(46, 160, 67, 0.6);
+    }
+
+    .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* ── Stats strip ── */
+    .stats {
+      position: relative; z-index: 1;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem;
+      padding: 1.5rem 1.5rem 2.5rem;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 2rem;
+      text-align: center;
+      min-width: 120px;
+    }
+    .stat-value {
+      font-size: 1.8rem; font-weight: 700;
+      color: var(--glow1);
+    }
+    .stat-label {
+      font-size: 0.8rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+
+    /* ── Section wrapper ── */
+    .section {
+      position: relative; z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem; font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .section-desc {
+      color: var(--muted); font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    /* ── Topic grid ── */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .topic-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.6rem;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+    .topic-card:hover {
+      border-color: var(--accent2);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(194, 65, 12, 0.15);
+    }
+
+    .topic-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+
+    .topic-name {
+      font-weight: 700; font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .topic-desc {
+      font-size: 0.8rem; color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .topic-badge {
+      display: inline-block;
+      margin-top: 0.7rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .badge-blue  { background: rgba(31,111,235,.15); color: #58a6ff; }
+    .badge-green { background: rgba(35,134,54,.15);  color: #3fb950; }
+    .badge-amber { background: rgba(210,153,34,.15); color: #d29922; }
+    .badge-red   { background: rgba(248,81,73,.15);  color: #f85149; }
+    .badge-purple{ background: rgba(163,113,247,.15);color: #a371f7; }
+
+    /* ── Language cards ── */
+    .lang-section { width: 100%; }
+    .lang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .lang-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.5rem 1.6rem; display: flex; flex-direction: column; gap: 0.6rem;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .lang-card:hover { border-color: var(--accent2); transform: translateY(-4px); box-shadow: 0 8px 32px rgba(194, 65, 12, 0.15); }
+    .lang-card .topic-badge { align-self: flex-start; margin-top: 0; }
+    .lang-card .topic-name { font-size: 1.05rem; margin: 0.2rem 0 0; }
+    .lang-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; padding-top: 0.6rem; }
+    .lang-links .btn { padding: 9px 16px; font-size: 0.9rem; }
+
+    /* ── Divider ── */
+    .divider {
+      position: relative; z-index: 1;
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+      margin: 0 1.5rem;
+    }
+
+    /* ── Footer ── */
+    /* Footer shared by the family of sites (same look as learnalgorithms.dev) */
+    .fam-footer { position: relative; z-index: 1; background: #303846; color: #ebedf0; padding: 2rem 1rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+    .fam-credit { font-size: 0.9rem; margin: 0; }
+    .fam-credit a { color: #fb923c; text-decoration: none; }
+    .fam-credit a:hover { color: #ffffff; }
+    .fam-tech { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; font-size: 0.78rem; opacity: 0.75; }
+    .fam-tech a { color: inherit; text-decoration: none; }
+    .fam-tech a:hover { text-decoration: underline; }
+    .fam-family { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.25rem; font-size: 0.78rem; border-top: 1px solid rgb(255 255 255 / 12%); padding-top: 0.9rem; max-width: 960px; width: 100%; }
+    .fam-family a { display: inline-flex; align-items: center; gap: 0.4rem; color: #cbd5e1; text-decoration: none; }
+    .fam-family a:hover { color: #ffffff; }
+    .fam-family a[aria-current] { color: #ffffff; font-weight: 600; }
+    .fam-family img { border-radius: 4px; box-shadow: 0 0 0 1px rgb(255 255 255 / 25%); }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .btn { padding: 12px 20px; font-size: 0.9rem; }
+      .topic-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+    <!-- Visitas sin cookies: el contador propio de stats.garcia.at -->
+    <script src="https://stats.garcia.at/s.js" defer></script>
+</head>
+<body>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <img class="hero-logo" src="favicon.svg" width="88" height="88" alt="" />
+  <h1>Algorithms Repository</h1>
+
+  <p class="hero-sub">
+    <strong>Open-source educational repositories</strong> (MIT License) with tested implementations
+    of fundamental algorithms and design techniques, <strong>from</strong> data structures, sorting, greedy algorithms
+    and divide &amp; conquer <strong>to</strong> dynamic programming, backtracking,
+    branch &amp; bound, and parallel computing, in <strong>Java, JavaScript and Python</strong>.
+  </p>
+
+  <div class="cta-group">
+    <a href="https://learnalgorithms.dev" class="btn btn-secondary">
+      Companion Course ↗
+    </a>
+  </div>
+
+</section>
+
+<!-- ══════════════ LANGUAGES ══════════════ -->
+<section class="section lang-section" aria-labelledby="languages-title">
+  <h2 class="section-title" id="languages-title">Choose a language</h2>
+  <p class="section-desc">The same algorithms of the Algorithmics course, implemented and tested in three languages.</p>
+
+  <div class="lang-grid">
+    <div class="lang-card">
+      <span class="topic-badge badge-amber">Java</span>
+      <h3 class="topic-name">vicegd/algorithms-java</h3>
+      <p class="topic-desc">Java implementations with JUnit tests, timing benchmarks and Javadoc documentation.</p>
+      <div class="lang-links">
+        <a href="https://github.com/vicegd/algorithms-java" class="btn btn-primary"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repository</a>
+        <a href="https://vicegd.github.io/algorithms-java/" class="btn btn-secondary">Docs</a>
+      </div>
+    </div>
+
+    <div class="lang-card">
+      <span class="topic-badge badge-blue">JavaScript</span>
+      <h3 class="topic-name">vicegd/algorithms-javascript</h3>
+      <p class="topic-desc">The same algorithms implemented and tested in JavaScript.</p>
+      <div class="lang-links">
+        <a href="https://github.com/vicegd/algorithms-javascript" class="btn btn-primary"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repository</a>
+        <a href="https://vicegd.github.io/algorithms-javascript/" class="btn btn-secondary">Docs</a>
+      </div>
+    </div>
+
+    <div class="lang-card">
+      <span class="topic-badge badge-green">Python</span>
+      <h3 class="topic-name">vicegd/algorithms-python</h3>
+      <p class="topic-desc">The same algorithms implemented and tested in Python.</p>
+      <div class="lang-links">
+        <a href="https://github.com/vicegd/algorithms-python" class="btn btn-primary"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repository</a>
+        <a href="https://vicegd.github.io/algorithms-python/" class="btn btn-secondary">Docs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ STATS ══════════════ -->
+<div class="stats">
+  <div class="stat"><div class="stat-value">13</div><div class="stat-label">Topics</div></div>
+  <div class="stat"><div class="stat-value">3</div><div class="stat-label">Languages</div></div>
+  <div class="stat"><div class="stat-value">Tested</div><div class="stat-label">Code</div></div>
+  <div class="stat"><div class="stat-value">MIT</div><div class="stat-label">License</div></div>
+</div>
+
+<hr class="divider" />
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="fam-footer">
+  <p class="fam-credit">&copy; 2015&ndash;2026 vicegd.github.io/algorithms &middot; Created by <a href="https://www.vicentegarciadiaz.com" target="_blank" rel="noopener noreferrer">Vicente García Díaz</a></p>
+  <nav class="fam-tech" aria-label="About the repository">
+    <a href="https://github.com/vicegd/algorithms/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+  </nav>
+  <nav class="fam-family" aria-label="Related sites"><a href="https://algorithmscourse.com/"><img src="family/algorithmscourse.svg" width="18" height="18" alt="">algorithmscourse.com</a><a href="https://learnalgorithms.dev/"><img src="family/learnalgorithms.svg" width="18" height="18" alt="">learnalgorithms.dev</a><a href="https://vicegd.github.io/algorithms/" aria-current="page"><img src="family/algorithms.svg" width="18" height="18" alt="">vicegd.github.io/algorithms</a><a href="https://trustworthy-algorithms.com/"><img src="family/trustworthy.svg" width="18" height="18" alt="">trustworthy-algorithms.com</a></nav>
+</footer>
+
+</body>
+</html>
