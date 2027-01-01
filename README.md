@@ -24,8 +24,6 @@ Until January 2027 this repository held the Java implementations. They now live,
 git remote set-url origin https://github.com/vicegd/algorithms-java.git
 ```
 
-Old links to the Javadoc (`vicegd.github.io/algorithms/javadoc/...`) redirect to the same page in the new site.
-
 ---
 
 ## Technical Stack
