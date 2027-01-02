@@ -34,12 +34,7 @@ git remote set-url origin https://github.com/vicegd/algorithms-java.git
 
 ---
 
-## Author
-
-[Vicente García Díaz](https://www.vicentegarciadiaz.com)
-
----
-
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details.
+MIT License · Copyright (c) 2015 [Vicente García Díaz](https://www.vicentegarciadiaz.com)  
+See [LICENSE](LICENSE) for details.
