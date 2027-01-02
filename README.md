@@ -13,7 +13,7 @@ Live site: [vicegd.github.io/algorithms](https://vicegd.github.io/algorithms/)
 | Java | [vicegd/algorithms-java](https://github.com/vicegd/algorithms-java) | [vicegd.github.io/algorithms-java](https://vicegd.github.io/algorithms-java/) |
 | JavaScript | [vicegd/algorithms-javascript](https://github.com/vicegd/algorithms-javascript) | [vicegd.github.io/algorithms-javascript](https://vicegd.github.io/algorithms-javascript/) |
 | Python | [vicegd/algorithms-python](https://github.com/vicegd/algorithms-python) | [vicegd.github.io/algorithms-python](https://vicegd.github.io/algorithms-python/) |
-| Llano | [vicegd/algorithms-llano](https://github.com/vicegd/algorithms-llano) | [learnalgorithms.dev/llano](https://learnalgorithms.dev/llano) (the language) |
+| Llano | [vicegd/algorithms-llano](https://github.com/vicegd/algorithms-llano) | [The language](https://github.com/vicegd/algorithms-llano/blob/main/SPEC.md) |
 
 
 ### Moved from this repository
