@@ -1,6 +1,6 @@
 # Algorithms
 
-Tested implementations of the algorithms of [learnalgorithms.dev](https://learnalgorithms.dev) in three languages, and in [Llano](https://learnalgorithms.dev/llano), a pseudocode that anyone can read.
+Tested implementations of the algorithms of [learnalgorithms.dev](https://learnalgorithms.dev) in three languages and in the [Llano](https://learnalgorithms.dev/llano) pseudocode.
 
 Live site: [vicegd.github.io/algorithms](https://vicegd.github.io/algorithms/)
 
